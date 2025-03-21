@@ -10,7 +10,7 @@ LIBFT_DIR = ./libft
 all : $(NAME)
 
 $(NAME): $(M_OBJ) $(LIBFT)
-	$(CC) $(CFLAGS) $(M_OBJ) -o $(NAME) $(LIBFT)
+	$(CC) $(CFLAGS) $(M_OBJ) -o $(NAME) $(LIBFT) -lreadline
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@

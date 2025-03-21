@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pipex_bonus.h                                      :+:      :+:    :+:   */
+/*   pipex.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 19:08:48 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/05 20:07:49 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/03/21 22:47:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,15 @@ typedef struct s_cmd
 	char	*limiter;
 }			t_cmd;
 
-void	freesplit(char **temp);
+pid_t	*main_process(int ac, char **av, t_cmd *cmd, char **env);
+
 void	process(t_cmd *cmd, int idx, char **env, int size);
+void	pipe_setting(t_cmd *cmd, int idx, char **av, int size);
 void	limit_pipe_close(int fd_1, int fd_2);
 void	pipe_close(t_cmd *cmd, int size);
-void	pipe_setting(t_cmd *cmd, int idx, char **av, int size);
+
+void	freesplit(char **temp);
 void	free_limit_double(char *a, char *b);
-pid_t	*main_process(int ac, char **av, t_cmd *cmd, char **env);
 void	cmd_free(t_cmd *cmd, int size);
 void	exit_on_error(t_cmd *cmd, int size, char *prefix);
 

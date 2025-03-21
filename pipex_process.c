@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   pipex_process.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 16:43:06 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/21 21:58:09 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/03/21 22:08:37 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
 
-void	dup_setting(int fd1, int fd2)
+static void	dup_setting(int fd1, int fd2)
 {
 	dup2(fd1, STDIN_FILENO);
 	dup2(fd2, STDOUT_FILENO);
@@ -102,7 +102,7 @@ pid_t	*main_process(int ac, char **av, t_cmd *cmd, char **env)
 				pipe_setting(cmd, i, av, (ac - 3));
 			process(cmd, i, env, (ac - 3));
 		}
-		else if (i != 0)
+		else
 			limit_pipe_close(cmd[i - 1].pipe_des[0], cmd[i - 1].pipe_des[1]);
 	}
 	pipe_close(cmd, (ac - 3));
