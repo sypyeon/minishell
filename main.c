@@ -6,38 +6,49 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/21 23:01:29 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/21 23:53:32 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	str_cmp_exit(char *line, char *eof)
+int	str_cmp_exit(char *line, char *exit)
 {
 	int	i;
 
 	i = 0;
-	while (line[i] && eof[i])
+	while (line[i] && exit[i])
 	{
-		if (line[i] != eof[i])
-			return (line[i] - eof[i]);
+		if (line[i] != exit[i])
+			return (line[i] - exit[i]);
 		i++;
 	}
-	return (line[i] - eof[i]);
+	return (line[i] - exit[i]);
+}
+
+void	check_line(char *line)
+{
+	int	i;
+
+	i = 0;
+	while (line[i])
+	{
+		if ()
+	}
 }
 
 int main()
 {
-    char* input;
+    char* line;
 
-    while (input)
+    while (line)
 	{
-    	// readline을 사용하여 사용자 입력 받기
-		input = readline("minishell ");
-		if (str_cmp_exit(input, "exit") == 0)
+		line = readline("minishell ");
+		if (str_cmp_exit(line, "exit") == 0)
 		{
-	        free(input);  // exit하기 전에 free.
+	        free(line);
 			return(0);
 		}
-        free(input);  // readline으로 할당된 메모리는 해제.
+		check_line(line);
+        free(line);
     }
     return 0;
 }
