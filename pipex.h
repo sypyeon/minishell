@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   pipex.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 19:08:48 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/21 22:47:02 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/22 14:18:08 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PIPEX_BONUS_H
-# define PIPEX_BONUS_H
+#ifndef PIPEX_H
+# define PIPEX_H
 
-# include "./libft.h"
+# include "./libft/libft.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <stdio.h>
@@ -37,6 +37,7 @@ void	process(t_cmd *cmd, int idx, char **env, int size);
 void	pipe_setting(t_cmd *cmd, int idx, char **av, int size);
 void	limit_pipe_close(int fd_1, int fd_2);
 void	pipe_close(t_cmd *cmd, int size);
+int		ft_strcmp(char *s1, char *s2);
 
 void	freesplit(char **temp);
 void	free_limit_double(char *a, char *b);

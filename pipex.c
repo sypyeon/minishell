@@ -3,14 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   pipex.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 19:08:31 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/21 22:11:11 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/22 15:31:31 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
+
+static void	heardoc_pipe_setting(char **av, t_cmd *cmd, int index)
+{
+	cmd->heredoc = 1;
+	cmd->limiter = ft_strjoin(av[index + 1], "\n"); // invalied read
+	pipe(cmd[index].hd_pipe_des);
+}
 
 static int	find_path_index(char **env)
 {
@@ -59,21 +66,17 @@ static void	cmd_init(int ac, char **av, t_cmd *cmd, char **env)
 	int		i;
 	char	**res;
 
-	i = 1;
-	if (ac == 6 && ft_strncmp(av[1], "here_doc", 9) == 0)
-	{
-		cmd->heredoc = 1;
-		cmd->limiter = ft_strjoin(av[2], "\n");
-		pipe(cmd->hd_pipe_des);
-		i++;
-	}
+	i = 2;
 	res = ft_split(env[find_path_index(env)] + 5, ':');
-	while (++i < ac - 1)
+	while (i < ac - 1)
 	{
-		if (cmd->heredoc)
-			cmd[i - 3].cmd = path_setting(av[i], res);
-		else
-			cmd[i - 2].cmd = path_setting(av[i], res);
+		if (ft_strcmp(av[i], ">>") == 0 || ft_strcmp(av[i], "<<") == 0)
+		{
+			heardoc_pipe_setting(av, cmd, i);
+			i++;
+		}
+		cmd[i - 2].cmd = path_setting(av[i], res);
+		i++;
 	}
 	freesplit(res);
 }
@@ -85,7 +88,7 @@ int	main(int ac, char **av, char **env)
 	int		i;
 
 	i = ac - 3;
-	if (ac < 5)
+	if (ac < 3)
 		return (write(2, "Not enough argument\n", 21));
 	cmd = (t_cmd *)ft_calloc(ac - 3, sizeof(t_cmd));
 	if (cmd == NULL)

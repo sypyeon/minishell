@@ -1,7 +1,7 @@
 CC = cc
 CFLAGS = -Wall -Werror -Wextra -g
 NAME = minishell
-M_SRC =
+M_SRC = pipex.c pipex_close.c pipex_free.c pipex_process.c pipex_utils.c
 M_OBJ = $(M_SRC:.c=.o)
 
 LIBFT = $(LIBFT_DIR)/libft.a

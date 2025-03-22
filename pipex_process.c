@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipex_process.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 16:43:06 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/21 22:08:37 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/22 15:29:27 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,11 @@ void	pipe_setting(t_cmd *cmd, int idx, char **av, int size)
 		fd = open(av[1], O_RDONLY);
 		if (fd < 0)
 			exit_on_error(cmd, size, av[1]);
-		dup_setting(fd, cmd[idx].pipe_des[1]);
+		if (size == 1)
+			dup_setting(fd, \
+			open(av[size + 2], O_CREAT | O_WRONLY | O_TRUNC, 0644));
+		else
+			dup_setting(fd, cmd[idx].pipe_des[1]);
 		close(fd);
 	}
 	else if (idx == size - 1)
