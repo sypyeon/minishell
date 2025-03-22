@@ -1,7 +1,5 @@
 CC = cc
-
 CFLAGS = -Wall -Wextra -Werror
-
 NAME = libft.a
 
 SOURCES = ft_isalpha.c \
