@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/12 16:43:06 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/22 15:29:27 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/03/22 17:08:41 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	hd_pipe_setting(t_cmd *cmd, int idx, char **av, int size)
 	}
 	else if (idx == 1)
 	{
-		fd = open(av[size + 2], O_CREAT | O_WRONLY | O_APPEND, 0644);
+		fd = open(av[size * 2], O_CREAT | O_WRONLY | O_APPEND, 0644);
 		if (fd < 0)
 			exit_on_error(cmd, size, av[size + 2]);
 		dup_setting(cmd[idx - 1].pipe_des[0], fd);
@@ -86,14 +86,14 @@ void	process(t_cmd *cmd, int idx, char **env, int size)
 		exit_on_error(cmd, size, cmd[idx].cmd[0]);
 }
 
-pid_t	*main_process(int ac, char **av, t_cmd *cmd, char **env)
+pid_t	*main_process(int loop_count, char **av, t_cmd *cmd, char **env)
 {
 	int		i;
 	pid_t	*pid;
 
-	i = -1;
-	pid = (pid_t *)ft_calloc(ac - 3, sizeof(pid_t));
-	while (++i < ac - 3)
+	i = 0;
+	pid = (pid_t *)ft_calloc(loop_count, sizeof(pid_t));
+	while (i < loop_count)
 	{
 		pipe(cmd[i].pipe_des);
 		pid[i] = fork();
@@ -101,14 +101,15 @@ pid_t	*main_process(int ac, char **av, t_cmd *cmd, char **env)
 		{
 			free(pid);
 			if (cmd->heredoc == 1)
-				hd_pipe_setting(cmd, i, av, (ac - 3));
+				hd_pipe_setting(cmd, i, av, loop_count);
 			else
-				pipe_setting(cmd, i, av, (ac - 3));
-			process(cmd, i, env, (ac - 3));
+				pipe_setting(cmd, i, av, loop_count);
+			process(cmd, i, env, loop_count);
 		}
 		else
 			limit_pipe_close(cmd[i - 1].pipe_des[0], cmd[i - 1].pipe_des[1]);
+		i++;
 	}
-	pipe_close(cmd, (ac - 3));
+	pipe_close(cmd, loop_count);
 	return (pid);
 }
