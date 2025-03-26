@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/22 23:42:14 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/27 01:58:12 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	ms_strcmp(char *str, char *cmp)
 {
 	int	i;
 
+	if (!str || !cmp)
+		return (0);
 	i = 0;
 	while (str[i] && cmp[i])
 	{
@@ -26,110 +28,153 @@ int	ms_strcmp(char *str, char *cmp)
 	return (str[i] - cmp[i]);
 }
 
-char	*ms_strdup(char const *src, size_t size)
+char	**find_path(char **envp)
 {
-	size_t		i;
-	char		*dup;
+	int		i;
+	char	*path;
+	char	**path_split;
 
-	dup = (char *)malloc(sizeof(char) * (size + 1));
-	if (!dup)
-		return (NULL);
 	i = 0;
-	while (i < size)
+	while (envp[i])
 	{
-		dup[i] = src[i];
+		if (ms_strcmp(envp[i], "PATH=") == envp[i][5])
+			path = ft_substr(envp[i], 5, ft_strlen(envp[i]));
 		i++;
 	}
-	dup[i] = '\0';
-	return (dup);
+	path_split = ft_split(path, ':');
+	free(path);
+	return (path_split);
 }
 
 int	ms_arg_count(char const *s)
 {
 	int	i;
 	int	ac;
+	int	quote;
 
 	i = 0;
 	ac = 0;
-	if (s[0] != ' ' || s[0] != '\t')
-		ac++;
 	while (s[i])
 	{
+		while (s[i] == ' ' || s[i] == '\t')
+			i++;
+		if (s[i] == '\0')
+			break ;
+		ac++;
 		if (s[i] == '\'' || s[i] == '\"')
 		{
+			quote = s[i];
 			i++;
-			while ((s[i] != '\'' || s[i] != '\"') && s[i])
+			while (s[i] && s[i] != quote)
 				i++;
-			ac++;
+			if (!s[i])
+				return (-1);
+			i++;
 		}
-		if (s[i - 1] == ' ' && (s[i] != ' ' || s[i] != '\t'))
-			ac++;
-		else if (s[i - 1] == '\t' && (s[i] != ' ' || s[i] != '\t'))
-			ac++;
-		i++;
+		else
+		{
+			while (s[i] && s[i] != ' ' && s[i] != '\t' && s[i] != '\'' && s[i] != '\"')
+				i++;
+		}
 	}
 	return (ac);
 }
 
-char	*ms_get_quote_arg(char *str, char c, int *i)
+char	*ms_strdup_range(const char *str, int start, int end)
 {
-	int	idx;
+	char	*word;
+	int		i;
 
-	idx = 0;
-	while (str[idx] && str[idx] != c)
-		idx++;
-	*i += idx;
-	return (ms_strdup(str, idx));
+	word = (char *)malloc(sizeof(char) * (end - start + 1));
+	if (!word)
+		return (NULL);
+	i = 0;
+	while (start < end)
+		word[i++] = str[start++];
+	word[i] = '\0';
+	return (word);
 }
 
-char	*ms_get_arg(char *str, int *i)
+char	**ms_split_args(char const *input)
 {
-	int	idx;
+	char	**result;
+	int		i;
+	int		j;
+	int		start;
+	char	quote;
 
-	idx = 0;
-	while (str[idx] && (str[idx] != ' ' || str[idx] == '\t'))
-		idx++;
-	*i += idx;
-	return (ms_strdup(str, idx));
+	result = (char **)malloc(sizeof(char *) * (ms_arg_count(input) + 1));
+	if (!result)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (input[i])
+	{
+		while (input[i] == ' ' || input[i] == '\t')
+			i++;
+		if (input[i] == '\0')
+			break;
+		start = i;
+		if (input[i] == '\'' || input[i] == '\"')
+		{
+			quote = input[i++];
+			start = i;
+			while (input[i] && input[i] != quote)
+				i++;
+			result[j++] = ms_strdup_range(input, start, i);
+			if (input[i] == quote)
+				i++;
+		}
+		else
+		{
+			while (input[i] && input[i] != ' ' && input[i] != '\t' && input[i] != '\'' && input[i] != '\"')
+				i++;
+			result[j++] = ms_strdup_range(input, start, i);
+		}
+	}
+	result[j] = NULL;
+	return (result);
 }
 
-char	**ms_split_arg(char *str)
+char	*access_check(char **args, char **path)
 {
 	int		i;
-	int		ac;
-	int		arg_i;
-	char	**av;
+	char	*cmd;
+	char	*temp;
 
-	if (!str)
-		return (NULL);
-	ac = ms_arg_count(str);
-	av = (char **)malloc(sizeof(char *) * (ac + 1));
 	i = 0;
-	arg_i = 0;
-	while (arg_i < ac)
+	while (path[i])
 	{
-		while (str[i])
+		temp = ft_strjoin("/", args[0]);
+		cmd = ft_strjoin(path[i], temp);
+		free(temp);
+		if (access(cmd, X_OK) == 0)
 		{
-			if (str[i] == '\'')
-				av[arg_i] = ms_get_quote_arg(str + i, '\'', &i);
-			else if (str[i] == '\"')
-				av[arg_i] = ms_get_quote_arg(str + i, '\"', &i);
-			else if (str[i] == ' ' || str[i] == '\t')
-				av[arg_i] = ms_get_arg(str + i, &i);
-			i++;
+			free(args[0]);
+			printf("PATH=%s\n", cmd);
+			args[0] = cmd;
 		}
-		arg_i++;
+		else
+			free(cmd);
+		i++;
 	}
-	return (av);
+	free(args[0]);
+	return (NULL);
 }
 
 
-void	ms_run_input(char *input)
+void	ms_run_input(char *input, char **path)
 {
 	char	**args;
 
-	args = ms_split_arg(input);
-	
+	args = ms_split_args(input);
+	int i = 0;
+	while (args[i])
+	{
+		printf("%s\n", args[i]);
+		i++;
+	}
+	args[0] = access_check(args, path);
 }
 
 int	ft_isblank(char c)
@@ -151,7 +196,7 @@ int	ft_is_empty(char *input)
 	return (1);
 }
 
-void	ms_prompt_loop()
+void	ms_prompt_loop(char **path)
 {
     char	*input;
 
@@ -165,7 +210,7 @@ void	ms_prompt_loop()
 		}
 		else if (!ft_is_empty(input))
 		{
-			ms_run_input(input);
+			ms_run_input(input, path);
 			add_history(input);
 		}
 		free(input);
@@ -175,10 +220,12 @@ void	ms_prompt_loop()
 
 int main(int ac, char **av, char **envp)
 {
+	char	**path;
+
 	(void) ac;
 	(void) av;
-	(void) envp;
-	ms_prompt_loop();
+	path = find_path(envp);
+	ms_prompt_loop(path);
     return 0;
 }
 
