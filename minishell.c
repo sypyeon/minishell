@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/27 01:58:12 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/27 14:46:01 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,7 +136,7 @@ char	**ms_split_args(char const *input)
 	return (result);
 }
 
-char	*access_check(char **args, char **path)
+void	access_check(char **args, char **path)
 {
 	int		i;
 	char	*cmd;
@@ -158,23 +158,32 @@ char	*access_check(char **args, char **path)
 			free(cmd);
 		i++;
 	}
-	free(args[0]);
-	return (NULL);
 }
 
+void	ms_execute_cmd(char **args, char **envp)
+{
+	pid_t	pid;
 
-void	ms_run_input(char *input, char **path)
+	pid	= fork();
+	if (pid == 0)
+	{
+		if (execve(args[0], args, envp) == -1)
+		{
+			perror(args[0]);
+			exit(errno);
+		}
+	}
+	else
+		waitpid(pid, NULL, 0);
+}
+
+void	ms_run_input(char *input, char **path, char **envp)
 {
 	char	**args;
 
 	args = ms_split_args(input);
-	int i = 0;
-	while (args[i])
-	{
-		printf("%s\n", args[i]);
-		i++;
-	}
-	args[0] = access_check(args, path);
+	access_check(args, path);
+	ms_execute_cmd(args, envp);
 }
 
 int	ft_isblank(char c)
@@ -196,7 +205,7 @@ int	ft_is_empty(char *input)
 	return (1);
 }
 
-void	ms_prompt_loop(char **path)
+void	ms_prompt_loop(char **path, char **envp)
 {
     char	*input;
 
@@ -210,7 +219,7 @@ void	ms_prompt_loop(char **path)
 		}
 		else if (!ft_is_empty(input))
 		{
-			ms_run_input(input, path);
+			ms_run_input(input, path, envp);
 			add_history(input);
 		}
 		free(input);
@@ -225,7 +234,7 @@ int main(int ac, char **av, char **envp)
 	(void) ac;
 	(void) av;
 	path = find_path(envp);
-	ms_prompt_loop(path);
+	ms_prompt_loop(path, envp);
     return 0;
 }
 
