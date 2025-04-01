@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/22 23:44:05 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/29 01:39:54 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@
 typedef struct s_cmd
 {
 	char			**cmd;
+	int				redir;
+	int				cmd_idx;
 	int				fd[2];
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
@@ -46,6 +48,8 @@ typedef struct s_cmd_info
 	int		in_fd;
 	int		out_fd;
 	int		here_doc;
+	char	**args;
+	char	**envp;
 	char	**path;
 	char	*limiter;
 	t_cmd	*head;
