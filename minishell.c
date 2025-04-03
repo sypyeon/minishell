@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/31 01:16:18 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/03 16:16:08 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,9 @@ void	px_free_info(t_cmd_info *list)
 		px_free_node(to_free);
 		node = node->next;
 		free(to_free);
+		if ((node->limiter))
+			free(node->limiter);
 	}
-	free(list->limiter);
 	i = 0;
 	while (list->path[i])
 	{
@@ -51,16 +52,16 @@ void	px_free_info(t_cmd_info *list)
 	free(list->path);
 }
 
-void	px_close_fd(t_cmd *node, t_cmd_info *list)
+void	ms_close_fd(t_cmd *node)
 {
 	if (node->fd[0])
 		close(node->fd[0]);
 	if (node->fd[1])
 		close(node->fd[1]);
-	if (list->in_fd)
-		close(list->in_fd);
-	if (list->out_fd)
-		close(list->out_fd);
+	if (node->in_fd)
+		close(node->in_fd);
+	if (node->out_fd)
+		close(node->out_fd);
 }
 
 
@@ -104,6 +105,8 @@ int	ms_arg_count(char const *s)
 	int	ac;
 	int	quote;
 
+	if (!s)
+		return (0);
 	i = 0;
 	ac = 0;
 	while (s[i])
@@ -157,6 +160,8 @@ char	**ms_split_args(char const *input)
 
 	result = (char **)malloc(sizeof(char *) * (ms_arg_count(input) + 1));
 	if (!result)
+		return (NULL);
+	if (!input)
 		return (NULL);
 	i = 0;
 	j = 0;
@@ -243,8 +248,8 @@ void	ms_child_execve(t_cmd *cmd, t_cmd_info *info)
 		close(cmd->prev->fd[1]);
 	}
 	else
-		dup2(info->in_fd, STDIN_FILENO);
-	close(info->in_fd);
+		dup2(cmd->in_fd, STDIN_FILENO);
+	close(cmd->in_fd);
 	if (cmd->next)
 	{
 		dup2(cmd->fd[1], STDOUT_FILENO);
@@ -252,8 +257,8 @@ void	ms_child_execve(t_cmd *cmd, t_cmd_info *info)
 		close(cmd->fd[1]);
 	}
 	else
-		dup2(info->out_fd, STDOUT_FILENO);
-	close(info->out_fd);
+		dup2(cmd->out_fd, STDOUT_FILENO);
+	close(cmd->out_fd);
 	if (execve(cmd->cmd[0], cmd->cmd, info->envp) == -1)
 	{
 		perror(cmd->cmd[0]);
@@ -287,12 +292,12 @@ void	ms_cmd_child(t_cmd *cmd, t_cmd_info *info, pid_t *pid)
 	}
 }
 
-void	ms_wait_child(t_cmd_info *list, pid_t *pid)
+void	ms_wait_child(t_cmd_info *info, pid_t *pid)
 {
 	int	i;
 
 	i = 0;
-	while (i < list->size)
+	while (i < info->size)
 	{
 		waitpid(pid[i], NULL, 0);
 		i++;
@@ -306,7 +311,7 @@ void	ms_run_input(t_cmd_info *info)
 	pid = (pid_t *)ft_calloc(sizeof(pid_t), info->size);
 	access_check(info, info->path);
 	ms_cmd_child(info->head, info, pid);
-	ms
+	ms_wait_child(info, pid);
 }
 
 int	ft_isblank(char c)
@@ -344,14 +349,19 @@ int	ms_check_pipe(char *input)
 	return (pipe_line);
 }
 
-t_cmd	*new_cmd(char **cmd)
+void	ms_input_cmd_check(t_cmd cmd)
+{
+	
+}
+
+t_cmd	*new_cmd(char **input)
 {
 	t_cmd	*new;
 
 	new = (t_cmd *)ft_calloc(sizeof(t_cmd), 1);
 	if (!new)
 		return (NULL);
-	new->cmd = cmd;
+	new->cmd = input;
 	return (new);
 }
 
@@ -365,35 +375,13 @@ void	cmd_add_back(t_cmd_info *list, t_cmd *new)
 		new->prev = list->tail;
 	}
 	list->tail = new;
-	list->size++;
-}
-
-void	save_cmd(t_cmd_info *info)
-{
-	int		i;
-	t_cmd	*new;
-
-	i = 0;
-	if (info->here_doc)
-		i++;
-	while (i < info->size)
-	{
-		new = new_cmd(ms_split_args(info->args[i]));
-		if (!new->cmd[0])
-		{
-			free(new->cmd);
-			new->cmd = (char **)ft_calloc(2, sizeof(char *));
-			new->cmd[0] = ft_strdup("");
-		}
-		cmd_add_back(info, new);
-		i++;
-	}
 }
 
 void	ms_cmd_info_init(t_cmd_info *info, char *input, char **envp)
 {
 	int		i;
 	t_cmd	*cmd;
+	char	*to_split;
 
 	info->path = find_path(envp);
 	info->envp = envp;
@@ -404,7 +392,8 @@ void	ms_cmd_info_init(t_cmd_info *info, char *input, char **envp)
 	i = 0;
 	while (i < info->size)
 	{
-		cmd = new_cmd(ms_split_args(info->args[i]));
+		to_split = ft_strdup(info->args[i]);
+		cmd = new_cmd(ms_split_args(to_split));
 		cmd_add_back(info, cmd);
 		i++;
 	}
@@ -417,22 +406,22 @@ void	ms_print_info(t_cmd_info *info)
 	i = 0;
 	while (info->args[i])
 	{
-		printf("%s\n", info->args[i]);
+		ft_printf("%s\n", info->args[i]);
 		i++;
 	}
-	i = 0;
-	while (info->envp[i])
-	{
-		printf("%s\n", info->envp[i]);
-		i++;
-	}
-	i = 0;
-	while (info->path[i])
-	{
-		printf("%s\n", info->path[i]);
-		i++;
-	}
-	printf("%d\n", info->size);
+	// i = 0;
+	// while (info->envp[i])
+	// {
+	// 	printf("%s\n", info->envp[i]);
+	// 	i++;
+	// }
+	// i = 0;
+	// while (info->path[i])
+	// {
+	// 	printf("%s\n", info->path[i]);
+	// 	i++;
+	// }
+	ft_printf("%d\n", info->size);
 }
 
 void	ms_prompt_loop(char **envp)
@@ -444,7 +433,7 @@ void	ms_prompt_loop(char **envp)
 	{
 		input = readline("minishell$ ");
 		info = (t_cmd_info *)ft_calloc(sizeof(t_cmd_info), 1);
-		if (!input)
+		if (!input || !ms_strcmp(input, "exit"))
 		{
 			printf("\n");
 			break ;
@@ -453,7 +442,7 @@ void	ms_prompt_loop(char **envp)
 		{
 			ms_cmd_info_init(info, input, envp);
 			add_history(input);
-			ms_print_info(info);
+			// ms_print_info(info);
 			ms_run_input(info);
 		}
 		free(input);
