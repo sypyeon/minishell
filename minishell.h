@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/02 12:42:52 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/05 18:44:32 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,15 @@
 
 typedef struct s_cmd
 {
-	char			**cmd;
+	char			**x_cmd;
+	char			**args;
 	int				redir;
 	int				cmd_idx;
 	int				fd[2];
 	int				in_fd;
 	int				out_fd;
 	int				here_doc;
+	int				append_redir;
 	char			*limiter;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
@@ -55,5 +57,7 @@ typedef struct s_cmd_info
 	t_cmd	*head;
 	t_cmd	*tail;
 }				t_cmd_info;
+
+int		ft_strcmp(char *str, char *cmp);
 
 #endif

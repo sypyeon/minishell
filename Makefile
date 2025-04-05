@@ -15,7 +15,7 @@ OBJS		=	$(SOURCES_OBJ)	\
 # $(HASH_OBJ)		\
 # $(SIGNAL_OBJ)
 
-SOURCES		= 	minishell.c
+SOURCES		= 	minishell.c ms_utils.c
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
 
 # PIPEX_DIR	=	./sy_pipex
