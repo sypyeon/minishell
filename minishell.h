@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/05 18:44:32 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/06 19:22:46 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ typedef struct s_cmd
 	char			**x_cmd;
 	char			**args;
 	int				redir;
-	int				cmd_idx;
+	int				file_idx;
 	int				fd[2];
 	int				in_fd;
 	int				out_fd;
@@ -58,6 +58,29 @@ typedef struct s_cmd_info
 	t_cmd	*tail;
 }				t_cmd_info;
 
+void	access_check(t_cmd *cmd, char **path);
+void	ms_execute_cmd(char **args, char **envp);
+void	ms_child_execve(t_cmd *cmd, t_cmd_info *info);
+void	ms_cmd_child(t_cmd *cmd, t_cmd_info *info, pid_t *pid);
+void	ms_wait_child(t_cmd_info *info, pid_t *pid);
+void	ms_run_input(t_cmd_info *info);
+
+int		ms_check_pipe(char *input);
+void	ms_check_cmd(t_cmd_info *info, t_cmd *cmd);
+void	ms_cmd_info_init(t_cmd_info *info, char *input, char **envp);
+
+void	ms_free_node(t_cmd *cmd);
+void	px_free_info(t_cmd_info *info);
+void	ms_close_fd(t_cmd *node);
+
 int		ft_strcmp(char *str, char *cmp);
+int		ms_is_quote(char c);
+int		ms_next_quote(char *line, int i);
+int		ms_check_pipe(char *input);
+
+char	*ms_strdup_range(const char *str, int start, int end);
+char	**ms_split(char *to_split, char delimiter);
+
+void	ms_print_info(t_cmd_info *info);
 
 #endif

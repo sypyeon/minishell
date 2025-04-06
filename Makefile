@@ -15,13 +15,10 @@ OBJS		=	$(SOURCES_OBJ)	\
 # $(HASH_OBJ)		\
 # $(SIGNAL_OBJ)
 
-SOURCES		= 	minishell.c ms_utils.c
+SOURCES		= 	minishell.c	\
+				ms_cmd_info_init.c	ms_debug.c	ms_free_func.c		\
+				ms_run_input.c		ms_split.c	ms_string_utils.c	\
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
-
-# PIPEX_DIR	=	./sy_pipex
-# PIPEX_SRC	=	px_main.c		px_cmd_utils.c	px_path_utils.c \
-# 				px_ft_free.c	px_heredoc.c
-# PIPEX_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PIPEX_SRC:.c=.o))
 
 # BUILTIN_DIR	=	./builtin
 # BUILTIN_SRC =	ms_builtin_cd.c		ms_builtin_echo.c	ms_builtin_env.c	\

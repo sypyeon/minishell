@@ -1,29 +1,38 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ms_utils.c                                         :+:      :+:    :+:   */
+/*   ms_debug.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/05 13:57:09 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/05 14:13:27 by sipyeon          ###   ########.fr       */
+/*   Created: 2025/04/06 18:03:00 by sipyeon           #+#    #+#             */
+/*   Updated: 2025/04/06 18:03:10 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	ft_strcmp(char *str, char *cmp)
+void	ms_print_info(t_cmd_info *info)
 {
 	int	i;
 
-	if (!str || !cmp)
-		return (0);
 	i = 0;
-	while (str[i] && cmp[i])
+	while (info->args[i])
 	{
-		if (str[i] != cmp[i])
-			return (str[i] - cmp[i]);
+		ft_printf("%s\n", info->args[i]);
 		i++;
 	}
-	return (str[i] - cmp[i]);
+	// i = 0;
+	// while (info->envp[i])
+	// {
+	// 	printf("%s\n", info->envp[i]);
+	// 	i++;
+	// }
+	// i = 0;
+	// while (info->path[i])
+	// {
+	// 	printf("%s\n", info->path[i]);
+	// 	i++;
+	// }
+	ft_printf("%d\n", info->size);
 }
