@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/11 13:42:09 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/22 16:18:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	px_free_node(t_cmd *node)
 	free(node->cmd);
 }
 
-void	px_free_info(t_cmd_info *list)
+void	px_free_info(t_ms_info *list)
 {
 	int		i;
 	t_cmd	*node;
@@ -51,7 +51,7 @@ void	px_free_info(t_cmd_info *list)
 	free(list->path);
 }
 
-void	px_close_fd(t_cmd *node, t_cmd_info *list)
+void	px_close_fd(t_cmd *node, t_ms_info *list)
 {
 	if (node->fd[0])
 		close(node->fd[0]);

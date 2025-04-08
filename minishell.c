@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/06 19:27:39 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,12 +152,12 @@ int	ft_is_empty(char *input)
 void	ms_prompt_loop(char **envp)
 {
     char		*input;
-	t_cmd_info	*info;
+	t_ms_info	*info;
 
     while (1)
 	{
 		input = readline("minishell$ ");
-		info = (t_cmd_info *)ft_calloc(sizeof(t_cmd_info), 1);
+		info = (t_ms_info *)ft_calloc(sizeof(t_ms_info), 1);
 		if (!input || !ms_strcmp(input, "exit"))
 		{
 			printf("\n");

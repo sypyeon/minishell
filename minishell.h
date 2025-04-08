@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/06 19:22:46 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:47:59 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,11 @@
 # include <sys/wait.h>
 # include <signal.h>
 
+# define	INPUT	1
+# define	OUTPUT	2
+# define	HEREDOC	3
+# define	APPEND	4
+
 typedef struct s_cmd
 {
 	char			**x_cmd;
@@ -42,13 +47,13 @@ typedef struct s_cmd
 	int				in_fd;
 	int				out_fd;
 	int				here_doc;
-	int				append_redir;
+	int				append;
 	char			*limiter;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
 }				t_cmd;
 
-typedef struct s_cmd_info
+typedef struct s_ms_info
 {
 	int		size;
 	char	**args;
@@ -56,21 +61,21 @@ typedef struct s_cmd_info
 	char	**path;
 	t_cmd	*head;
 	t_cmd	*tail;
-}				t_cmd_info;
+}				t_ms_info;
 
 void	access_check(t_cmd *cmd, char **path);
 void	ms_execute_cmd(char **args, char **envp);
-void	ms_child_execve(t_cmd *cmd, t_cmd_info *info);
-void	ms_cmd_child(t_cmd *cmd, t_cmd_info *info, pid_t *pid);
-void	ms_wait_child(t_cmd_info *info, pid_t *pid);
-void	ms_run_input(t_cmd_info *info);
+void	ms_child_execve(t_cmd *cmd, t_ms_info *info);
+void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid);
+void	ms_wait_child(t_ms_info *info, pid_t *pid);
+void	ms_run_input(t_ms_info *info);
 
 int		ms_check_pipe(char *input);
-void	ms_check_cmd(t_cmd_info *info, t_cmd *cmd);
-void	ms_cmd_info_init(t_cmd_info *info, char *input, char **envp);
+void	ms_check_cmd(t_ms_info *info, t_cmd *cmd);
+void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp);
 
 void	ms_free_node(t_cmd *cmd);
-void	px_free_info(t_cmd_info *info);
+void	px_free_info(t_ms_info *info);
 void	ms_close_fd(t_cmd *node);
 
 int		ft_strcmp(char *str, char *cmp);
@@ -81,6 +86,6 @@ int		ms_check_pipe(char *input);
 char	*ms_strdup_range(const char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);
 
-void	ms_print_info(t_cmd_info *info);
+void	ms_print_info(t_ms_info *info);
 
 #endif

@@ -6,14 +6,14 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/29 17:37:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/22 17:07:55 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <errno.h>
 #include "pipex.h"
 
-void	px_parent(t_cmd_info *list, pid_t *pid)
+void	px_parent(t_ms_info *list, pid_t *pid)
 {
 	int	i;
 
@@ -25,7 +25,7 @@ void	px_parent(t_cmd_info *list, pid_t *pid)
 	}
 }
 
-void	px_child_execve(t_cmd *node, t_cmd_info *list, char **envp)
+void	px_child_execve(t_cmd *node, t_ms_info *list, char **envp)
 {
 	if (node->prev)
 	{
@@ -53,7 +53,7 @@ void	px_child_execve(t_cmd *node, t_cmd_info *list, char **envp)
 	}
 }
 
-void	px_child(t_cmd *node, t_cmd_info *list, char **envp, pid_t *pid)
+void	px_child(t_cmd *node, t_ms_info *list, char **envp, pid_t *pid)
 {
 	int	i;
 
@@ -80,13 +80,13 @@ void	px_child(t_cmd *node, t_cmd_info *list, char **envp, pid_t *pid)
 
 int	pipex(int ac, char **av, char **envp)
 {
-	t_cmd_info	list;
+	t_ms_info	list;
 	t_cmd		*node;
 	pid_t		*pid;
 
 	if (ac < 3)
 		return (write(2, "Insufficient argument", 22));
-	px_init_cmd_info(&list, ac, av);
+	px_init_ms_info(&list, ac, av);
 	save_cmd(&list, ac, av);
 	list.path = find_path(envp);
 	access_check(&list);

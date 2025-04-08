@@ -6,14 +6,14 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 20:19:41 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/22 16:18:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
 #include <errno.h>
 
-void	px_init_heredoc_info(t_cmd_info *cmd_info, int ac, char **av)
+void	px_init_heredoc_info(t_ms_info *cmd_info, int ac, char **av)
 {
 	cmd_info->limiter = ft_strjoin(av[2], "\n");
 	cmd_info->here_doc = 1;
@@ -23,9 +23,9 @@ void	px_init_heredoc_info(t_cmd_info *cmd_info, int ac, char **av)
 			perror("outfile");
 }
 
-void	px_init_cmd_info(t_cmd_info *cmd_info, int ac, char **av)
+void	px_init_ms_info(t_ms_info *cmd_info, int ac, char **av)
 {
-	ft_bzero(cmd_info, sizeof(t_cmd_info));
+	ft_bzero(cmd_info, sizeof(t_ms_info));
 	if ((ac == 6) && (!ft_strncmp(av[1], "here_doc", 9)))
 		px_init_heredoc_info(cmd_info, ac, av);
 	else
@@ -61,7 +61,7 @@ t_cmd	*new_cmd(char **cmd)
 	return (new);
 }
 
-void	cmd_add_back(t_cmd_info *list, t_cmd *new)
+void	cmd_add_back(t_ms_info *list, t_cmd *new)
 {
 	if (!list->head)
 		list->head = new;
@@ -74,7 +74,7 @@ void	cmd_add_back(t_cmd_info *list, t_cmd *new)
 	list->size++;
 }
 
-void	save_cmd(t_cmd_info *list, int ac, char **av)
+void	save_cmd(t_ms_info *list, int ac, char **av)
 {
 	int		i;
 	t_cmd	*new;

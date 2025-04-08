@@ -6,13 +6,13 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:03:00 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/06 18:03:10 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	ms_print_info(t_cmd_info *info)
+void	ms_print_info(t_ms_info *info)
 {
 	int	i;
 

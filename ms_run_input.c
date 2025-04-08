@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/06 13:39:48 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	ms_execute_cmd(char **args, char **envp)
 		waitpid(pid, NULL, 0);
 }
 
-void	ms_child_execve(t_cmd *cmd, t_cmd_info *info)
+void	ms_child_execve(t_cmd *cmd, t_ms_info *info)
 {
 	if (cmd->prev)
 	{
@@ -78,7 +78,7 @@ void	ms_child_execve(t_cmd *cmd, t_cmd_info *info)
 	}
 }
 
-void	ms_cmd_child(t_cmd *cmd, t_cmd_info *info, pid_t *pid)
+void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid)
 {
 	int	i;
 
@@ -103,7 +103,7 @@ void	ms_cmd_child(t_cmd *cmd, t_cmd_info *info, pid_t *pid)
 	}
 }
 
-void	ms_wait_child(t_cmd_info *info, pid_t *pid)
+void	ms_wait_child(t_ms_info *info, pid_t *pid)
 {
 	int	i;
 
@@ -115,7 +115,7 @@ void	ms_wait_child(t_cmd_info *info, pid_t *pid)
 	}
 }
 
-void	ms_run_input(t_cmd_info *info)
+void	ms_run_input(t_ms_info *info)
 {
 	pid_t	*pid;
 

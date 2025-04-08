@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/03 20:21:18 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/22 16:18:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ char	**find_path(char **envp)
 	return (path_split);
 }
 
-void	access_check(t_cmd_info *list)
+void	access_check(t_ms_info *list)
 {
 	int		i;
 	char	*cmd;

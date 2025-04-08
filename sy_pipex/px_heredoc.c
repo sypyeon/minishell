@@ -6,14 +6,14 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/04 17:00:49 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/03/22 16:18:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
 #include <errno.h>
 
-void	px_grand_child(int *fd, t_cmd *node, t_cmd_info *list)
+void	px_grand_child(int *fd, t_cmd *node, t_ms_info *list)
 {
 	int		read_len;
 	char	buf[100000];
@@ -33,7 +33,7 @@ void	px_grand_child(int *fd, t_cmd *node, t_cmd_info *list)
 	exit(0);
 }
 
-void	px_new_child(t_cmd *node, t_cmd_info *list)
+void	px_new_child(t_cmd *node, t_ms_info *list)
 {
 	int		hd_fd[2];
 	pid_t	hd_pid;
@@ -48,7 +48,7 @@ void	px_new_child(t_cmd *node, t_cmd_info *list)
 	waitpid(hd_pid, NULL, 0);
 }
 
-void	px_hd_child(t_cmd *node, t_cmd_info *list, char **envp)
+void	px_hd_child(t_cmd *node, t_ms_info *list, char **envp)
 {
 	if (node->prev)
 	{
@@ -75,7 +75,7 @@ void	px_hd_child(t_cmd *node, t_cmd_info *list, char **envp)
 	}
 }
 
-void	px_here_doc(t_cmd *node, t_cmd_info *list, char **envp, pid_t *pid)
+void	px_here_doc(t_cmd *node, t_ms_info *list, char **envp, pid_t *pid)
 {
 	int	i;
 
