@@ -17,7 +17,7 @@ OBJS		=	$(SOURCES_OBJ)	\
 
 SOURCES		= 	minishell.c	\
 				ms_cmd_info_init.c	ms_debug.c	ms_free_func.c		\
-				ms_run_input.c		ms_split.c	ms_string_utils.c	\
+				ms_run_input.c		ms_split.c	ms_string_utils.c
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
 
 # BUILTIN_DIR	=	./builtin

@@ -6,13 +6,13 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/06 19:06:35 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/09 22:08:59 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	ft_strcmp(char *str, char *cmp)
+int	ms_strcmp(char *str, char *cmp)
 {
 	int	i;
 

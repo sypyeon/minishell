@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 21:55:02 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/09 22:47:54 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ char	**find_path(char **envp)
 	i = 0;
 	while (envp[i])
 	{
-		if (ft_strcmp(envp[i], "PATH=") == envp[i][5])
+		if (ms_strcmp(envp[i], "PATH=") == envp[i][5])
 			path = ft_substr(envp[i], 5, ft_strlen(envp[i]));
 		i++;
 	}
@@ -30,7 +30,7 @@ char	**find_path(char **envp)
 	return (path_split);
 }
 
-int	ms_arg_count(char const *s)
+int	ms_arg_count(char *s)
 {
 	int	i;
 	int	ac;
@@ -59,14 +59,13 @@ int	ms_arg_count(char const *s)
 	return (ac);
 }
 
-char	**ms_split_cmd(char const *input)
+char	**ms_split_cmd(char *input)
 {
 	char	**cmd;
 	char	*result;
 	int		i;
 	int		j;
 	int		start;
-	char	quote;
 
 	cmd = (char **)malloc(sizeof(char *) * (ms_arg_count(input) + 1));
 	if (!cmd)
@@ -121,10 +120,11 @@ int	ms_skip_quote(char *str, char quote, int i)
 void	ms_is_input_redirection(t_cmd *cmd)
 {
 	int	i;
-	
+
+	i = 0;
 	while (cmd->args[i])
 	{
-		if (ft_strcmp(cmd->args[i], "<"))
+		if (ms_strcmp(cmd->args[i], "<"))
 			cmd->in_fd = 1;
 		i++;
 	}
@@ -135,7 +135,7 @@ int	ms_is_blank(char c)
 	return (c == ' ' || c == '\t');
 }
 
-int	ft_is_empty(char *input)
+int	ms_is_empty(char *input)
 {
 	int	i;
 
@@ -154,16 +154,17 @@ void	ms_prompt_loop(char **envp)
     char		*input;
 	t_ms_info	*info;
 
-    while (1)
+	info = (t_ms_info *)ft_calloc(sizeof(t_ms_info), 1);
+	while (1)
 	{
 		input = readline("minishell$ ");
-		info = (t_ms_info *)ft_calloc(sizeof(t_ms_info), 1);
+		ft_bzero(info, sizeof(t_ms_info));
 		if (!input || !ms_strcmp(input, "exit"))
 		{
 			printf("\n");
 			break ;
 		}
-		else if (!ft_is_empty(input))
+		else if (!ms_is_empty(input))
 		{
 			add_history(input);
 			ms_cmd_info_init(info, input, envp);
@@ -171,7 +172,7 @@ void	ms_prompt_loop(char **envp)
 			ms_run_input(info);
 		}
 		free(input);
-    }
+	}
 	printf("exit\n");
 }
 
@@ -182,4 +183,3 @@ int main(int ac, char **av, char **envp)
 	ms_prompt_loop(envp);
     return 0;
 }
-

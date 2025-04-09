@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 21:15:09 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/09 22:30:17 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_cmd
 {
 	char			**x_cmd;
 	char			**args;
+	char			*redir_info;
 	int				redir;
 	int				redir_idx;
 	int				fd[2];
@@ -78,14 +79,14 @@ void	ms_free_node(t_cmd *cmd);
 void	px_free_info(t_ms_info *info);
 void	ms_close_fd(t_cmd *node);
 
-int		ft_strcmp(char *str, char *cmp);
+int		ms_strcmp(char *str, char *cmp);
 int		ms_is_quote(char c);
 int		ms_next_quote(char *line, int i);
 int		ms_check_pipe(char *input);
 
 int		ms_is_blank(char c);
 
-char	*ms_strdup_range(const char *str, int start, int end);
+char	*ms_strdup_range(char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);
 
 void	ms_print_info(t_ms_info *info);
