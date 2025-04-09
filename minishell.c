@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 13:47:18 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/09 20:17:38 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -191,16 +191,27 @@ t_cmd_info *tmp_func()
 
 void	ms_run_input(char *input, char **path, char **envp)
 {
-	// char		**args;
+	char		**args;
 	t_cmd_info	*cmd_info;
 	t_cmd_info	*tmp = tmp_func();
 
 	cmd_info = (t_cmd_info *)ft_calloc(1, sizeof(t_cmd_info));
 	cmd_info = &tmp[atoi(input)];
+	args = ms_split_args(input);
+	if (ms_strcmp(args[0], "cd") == 0)
+	{
+		if (args[1] != NULL)
+			ms_builtin_cd(args[1]);
+		return ;
+	}
+	else if (ms_strcmp(args[0], "pwd") == 0)
+	{
+		ms_builtin_pwd(args[0]);
+		return ;
+	}
 	access_check(cmd_info->head->cmd, path);
 	access_check(cmd_info->head->next->cmd, path);
 	main_pipe(cmd_info, envp);
-	// args = ms_split_args(input);
 	// save_cmd(cmd_info, args);
 	// ms_execute_cmd(args, envp);
 	(void)envp;
@@ -228,8 +239,6 @@ int	ft_is_empty(char *input)
 void	ms_prompt_loop(char **path, char **envp)
 {
 	char	*input;
-	int		res_i;
-	char	*res_s;
 
 	while (1)
 	{
@@ -239,10 +248,6 @@ void	ms_prompt_loop(char **path, char **envp)
 			printf("\n");
 			break ;
 		}
-		else if (ft_strncmp(input, "cd ", 3) == 0)
-			res_i = ms_builtin_cd(input);
-		else if (ms_strcmp(input, "pwd") == 0)
-			res_s = ms_builtin_pwd(input);
 		else if (!ft_is_empty(input))
 		{
 			ms_run_input(input, path, envp);
