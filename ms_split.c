@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 17:50:29 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 08:52:43 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,23 +40,20 @@ static int	ms_split_count(char *str, char delimiter)
 	return (count);
 }
 
-static int	ms_next_delimiter(char *line, char delimiter, int i)
-{
-	char	quote;
+// static int	ms_next_delimiter(char *line, char delimiter, int i)
+// {
+// 	i++;
+// 	while (line[i])
+// 	{
+// 		if (line[i] != delimiter)
+// 			i++;
+// 		else
+// 			break ;
+// 	}
+// 	return (i);
+// }
 
-	quote = line[i];
-	i++;
-	while (line[i])
-	{
-		if (line[i] != quote)
-			i++;
-		else
-			break ;
-	}
-	return (i);
-}
-
-char	*ms_strdup_range(const char *str, int start, int end)
+char	*ms_strdup_range(char *str, int start, int end)
 {
 	int		i;
 	char	*dup;

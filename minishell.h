@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 08:29:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 08:53:53 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp);
 char	**find_path(char **envp);
 
 void	ms_free_node(t_cmd *cmd);
-void	px_free_info(t_ms_info *info);
+void	ms_free_info(t_ms_info *info);
 void	ms_close_fd(t_cmd *node);
 
 int		ms_strcmp(char *str, char *cmp);

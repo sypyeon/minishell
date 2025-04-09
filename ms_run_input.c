@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 08:30:47 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 08:53:08 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,17 @@
 void	access_check(t_cmd *cmd, char **path)
 {
 	int		path_idx;
-	int		args_idx;
 	char	*command;
 	char	*temp;
 
 	path_idx = 0;
 	while (path[path_idx])
 	{
-		temp = ft_strjoin("/", cmd->args[args_idx]);
+		temp = ft_strjoin("/", cmd->args[0]);
 		command = ft_strjoin(path[path_idx], temp);
 		free(temp);
 		if (access(command, X_OK) == 0)
-			cmd->args[args_idx] = command;
+			cmd->args[0] = command;
 		else
 		free(command);
 		path_idx++;
@@ -73,7 +72,7 @@ void	ms_child_execve(t_cmd *cmd, t_ms_info *info)
 	if (execve(cmd->args[0], cmd->args, info->envp) == -1)
 	{
 		perror(cmd->args[0]);
-		px_free_info(info);
+		ms_free_info(info);
 		exit(errno);
 	}
 }
