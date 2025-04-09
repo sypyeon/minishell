@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/06 18:05:08 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/09 10:47:45 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define MINISHELL_H
 
 # include "./libft/libft.h"
+# include "./builtin/ms_builtin.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>
@@ -56,5 +57,6 @@ void	cmd_add_back(t_cmd_info *list, t_cmd *new);
 void	save_cmd(t_cmd_info *list, char **args);
 int		ms_strcmp(char *str, char *cmp);
 void	main_pipe(t_cmd_info *cmd_info, char **env);
+void	dup_setting(t_cmd *cmd);
 
 #endif

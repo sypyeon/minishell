@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/05 22:50:43 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/09 10:51:14 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -228,6 +228,8 @@ int	ft_is_empty(char *input)
 void	ms_prompt_loop(char **path, char **envp)
 {
 	char	*input;
+	int		res_i;
+	char	*res_s;
 
 	while (1)
 	{
@@ -237,6 +239,13 @@ void	ms_prompt_loop(char **path, char **envp)
 			printf("\n");
 			break ;
 		}
+		else if (ft_strncmp(input, "cd ", 3) == 0)
+		{
+			res_i = ms_builtin_cd(input);
+			printf("%d", res_i);
+		}
+		else if (ms_strcmp(input, "pwd") == 0)
+			res_s = ms_builtin_pwd(input);
 		else if (!ft_is_empty(input))
 		{
 			ms_run_input(input, path, envp);
