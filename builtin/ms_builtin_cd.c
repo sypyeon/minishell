@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/09 10:45:34 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/09 13:46:56 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,23 +14,26 @@
 #include "ms_builtin.h"
 #include <stdio.h>
 
-int ms_builtin_cd(char *path)
+int ms_builtin_cd(char *command)
 {
-	int	i;
-	int	res;
+	int		res;
+	char	*path;
+	char	*error_char;
 
-	i = 0;
-	if (ft_strncmp(path, "cd ", 3) == 0)
+	error_char = NULL;
+	if (ft_strncmp(command, "cd ", 3) == 0)
 	{
-		res = chdir("/usr/bin"); // 절대 주소를 입력해서 넣어야함 환경변수(파싱 필요)
-		if (res == 0)
-			ft_putendl_fd("성공", 1); // 주소가 잘못 입력됐을때 예외처리 구문
-		else
-			perror(path);
+		path = ft_strdup(command + 3);
+		res = chdir(command); // 따옴표로 주소가 들어올때 처리 필요
+		if (res == -1)
+		{
+			error_char = ft_strjoin("minishell :", command);
+			perror(error_char);
+		}
+		free(error_char);
+		free(path);
 	}
 	else
-	{
 		return (0); // "cd "까지 안 들어왔을때 예외처리 구문
-	}
-	return (0);
+	return (1);
 }
