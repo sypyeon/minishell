@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 08:30:47 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,8 +120,8 @@ void	ms_run_input(t_ms_info *info)
 	pid_t	*pid;
 
 	pid = (pid_t *)ft_calloc(sizeof(pid_t), info->size);
-	ms_check_cmd(info->head);
-	access_check(info, info->path);
+	// ms_check_cmd(info->head);
+	access_check(info->head, info->path);
 	ms_cmd_child(info->head, info, pid);
 	ms_wait_child(info, pid);
 }

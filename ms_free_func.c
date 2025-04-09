@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_free_func.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:43:42 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 08:30:04 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	ms_free_node(t_cmd *cmd)
 	free(cmd->args);
 }
 
-void	px_free_info(t_ms_info *info)
+void	ms_free_info(t_ms_info *info)
 {
 	int		i;
 	t_cmd	*node;
@@ -37,7 +37,7 @@ void	px_free_info(t_ms_info *info)
 	while (node)
 	{
 		to_free = node;
-		px_free_node(to_free);
+		ms_free_node(to_free);
 		node = node->next;
 		free(to_free);
 		if ((node->limiter))

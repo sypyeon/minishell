@@ -3,24 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 21:56:11 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 08:29:38 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	ms_check_cmd(t_ms_info *info, t_cmd *cmd)
-{
-	while (cmd)
-	{
-		ms_redirection_check(cmd);
-		ms_heredoc_check(cmd);
-		cmd = cmd->next;
-	}
-}
+// void	ms_check_cmd(t_ms_info *info, t_cmd *cmd)
+// {
+// 	while (cmd)
+// 	{
+// 		ms_redirection_check(cmd);
+// 		ms_heredoc_check(cmd);
+// 		cmd = cmd->next;
+// 	}
+// }
 
 static t_cmd	*new_cmd(char **input)
 {
@@ -152,7 +152,7 @@ char	*ms_redir_check(char *arg, t_cmd *cmd)
 	cmd->redir = ms_valid_redir(arg, cmd);
 	if (cmd->redir > 0)
 	{
-		trim_end = ms_redir_trim(arg, cmd->redir_idx);
+		trim_end = ms_find_redir_file(arg, cmd->redir_idx);
 		new_arg = ms_strdup_range(arg, cmd->redir_idx, trim_end);
 		free(arg);
 		return (new_arg);
@@ -181,8 +181,6 @@ char	*ms_convert_tab_to_space(char *str)
 void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
 {
 	int		i;
-	char	*to_split;
-	char	**x_cmd;
 	t_cmd	*cmd;
 
 	input = ms_convert_tab_to_space(input);

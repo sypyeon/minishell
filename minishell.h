@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 22:30:17 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 08:29:01 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,10 @@ void	ms_wait_child(t_ms_info *info, pid_t *pid);
 void	ms_run_input(t_ms_info *info);
 
 int		ms_check_pipe(char *input);
-void	ms_check_cmd(t_ms_info *info, t_cmd *cmd);
+// void	ms_check_cmd(t_ms_info *info, t_cmd *cmd);
 void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp);
+
+char	**find_path(char **envp);
 
 void	ms_free_node(t_cmd *cmd);
 void	px_free_info(t_ms_info *info);
