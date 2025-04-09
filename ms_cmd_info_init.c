@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 17:36:02 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/09 21:56:11 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static void	cmd_add_back(t_ms_info *list, t_cmd *new)
 	list->tail = new;
 }
 
-int	ms_is_out_redir(char *str, int index)
+int	ms_is_in_redir(char *str, int index)
 {
 	if (str[index] == '<')
 	{
@@ -64,7 +64,7 @@ int	ms_is_out_redir(char *str, int index)
 	return (0);
 }
 
-int	ms_is_in_redir(char *str, int index)
+int	ms_is_out_redir(char *str, int index)
 {
 	if (str[index] == '>')
 	{
@@ -83,20 +83,26 @@ int	ms_is_in_redir(char *str, int index)
 	return (0);
 }
 
-int	ms_is_redir(char *str, int index)
+int	ms_is_redir(char *str, int index, t_cmd *cmd)
 {
 	int	redir;
 
-	redir = ms_is_in_redir;
+	redir = ms_is_in_redir(str, index);
 	if (redir != 0)
+	{
+		cmd->redir_idx = index;
 		return (redir);
-	redir = ms_is_out_redir;
+	}
+	redir = ms_is_out_redir(str, index);
 	if (redir != 0)
+	{
+		cmd->redir_idx = index;
 		return (redir);
+	}
 	return (0);
 }
 
-int	ms_valid_redir(char *str)
+int	ms_valid_redir(char *str, t_cmd *cmd)
 {
 	int	i;
 	int	redir;
@@ -105,11 +111,12 @@ int	ms_valid_redir(char *str)
 	
 	i = 0;
 	redir_count = 0;
+	save_redir = 0;
 	while (str[i])
 	{
 		if (ms_is_quote(str[i]))
 			i = ms_next_quote(str, i);
-		redir = ms_is_redir(str, i);
+		redir = ms_is_redir(str, i, cmd);
 		if (redir != 0 && redir_count == 0)
 		{
 			redir_count++;
@@ -119,51 +126,66 @@ int	ms_valid_redir(char *str)
 			return (-1);
 		i++;
 	}
-	return (redir);
+	return (save_redir);
 }
 
-int	ms_redir_trim(char *str)
+int	ms_find_redir_file(char *str, int idx)
 {
-	int	i;
-
 	if (!str)
 		return (0);
-	i = 0;
-	while (str[i])
+	idx++;
+	while (str[idx])
 	{
-		if (ms_is_redir(str[i]))
-		{
-			i++;
-			if (str[i] == '<' || str[i] == '>')
-			{
-				
-			}
-			else
-				return ();
-		}
+		if (ms_is_blank(str[idx]))
+			return (idx);
 		else
-			i++;
+			idx++;
 	}
 	return (0);
 }
 
 char	*ms_redir_check(char *arg, t_cmd *cmd)
 {
-	cmd->redir = ms_valid_redir(arg);
-	if (cmd->redir != 0)
+	char	*new_arg;
+	int		trim_end;
+
+	cmd->redir = ms_valid_redir(arg, cmd);
+	if (cmd->redir > 0)
 	{
-		if ()
+		trim_end = ms_redir_trim(arg, cmd->redir_idx);
+		new_arg = ms_strdup_range(arg, cmd->redir_idx, trim_end);
+		free(arg);
+		return (new_arg);
 	}
 	return (arg);
+}
+
+char	*ms_convert_tab_to_space(char *str)
+{
+	int i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (ms_is_quote(str[i]))
+			i = ms_next_quote(str, i);
+		if (str[i] == '\0')
+			return (str);
+		if (str[i] == '\t')
+			str[i] = ' ';
+		i++;
+	}
+	return (str);
 }
 
 void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
 {
 	int		i;
-	char	**x_cmd;
 	char	*to_split;
+	char	**x_cmd;
 	t_cmd	*cmd;
 
+	input = ms_convert_tab_to_space(input);
 	info->path = find_path(envp);
 	info->envp = envp;
 	info->size = ms_check_pipe(input) + 1;
@@ -173,9 +195,9 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
 	i = 0;
 	while (i < info->size)
 	{
-		cmd = new_cmd(NULL);
+		cmd = new_cmd(ms_split(info->args[i], ' '));
 		info->args[i] = ms_redir_check(info->args[i], cmd);
-		x_cmd = ms_split_args(info->args[i]);
+		cmd->x_cmd = ms_split(info->args[i], ' ');
 		cmd_add_back(info, cmd);
 		i++;
 	}
