@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 08:29:38 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 20:16:48 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,6 +109,8 @@ int	ms_valid_redir(char *str, t_cmd *cmd)
 	int	save_redir;
 	int	redir_count;
 	
+	if (!str)
+		return (-1);
 	i = 0;
 	redir_count = 0;
 	save_redir = 0;
@@ -175,6 +177,7 @@ char	*ms_convert_tab_to_space(char *str)
 			str[i] = ' ';
 		i++;
 	}
+	printf("converting: %s\n", str);
 	return (str);
 }
 
@@ -193,6 +196,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
 	i = 0;
 	while (i < info->size)
 	{
+		printf("initial args: %s\n", info->args[i]);
 		cmd = new_cmd(ms_split(info->args[i], ' '));
 		info->args[i] = ms_redir_check(info->args[i], cmd);
 		cmd->x_cmd = ms_split(info->args[i], ' ');

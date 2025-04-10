@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 08:52:43 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 21:11:54 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,21 +16,17 @@ static int	ms_split_count(char *str, char delimiter)
 {
 	int		i;
 	int		count;
-	char	quote;
 
 	if (!str)
 		return (0);
-	i = 0;
 	count = 0;
+	if (str[0] && str[0] != delimiter)
+		count++;
+	i = 1;
 	while (str[i])
 	{
 		if (ms_is_quote(str[i]))
-		{
-			quote = str[i];
-			i++;
-			while (str[i] && str[i] != quote)
-				i++;
-		}
+			i = ms_next_quote(str, i);
 		if (!str[i])
 			break ;
 		if (str[i] == delimiter)
@@ -39,19 +35,6 @@ static int	ms_split_count(char *str, char delimiter)
 	}
 	return (count);
 }
-
-// static int	ms_next_delimiter(char *line, char delimiter, int i)
-// {
-// 	i++;
-// 	while (line[i])
-// 	{
-// 		if (line[i] != delimiter)
-// 			i++;
-// 		else
-// 			break ;
-// 	}
-// 	return (i);
-// }
 
 char	*ms_strdup_range(char *str, int start, int end)
 {
@@ -82,18 +65,18 @@ static char	**ms_split_line(char *line, char delim, int i, int j, int s_count)
 		return (NULL);
 	while (j < s_count)
 	{
-		while (line[i])
+		while (ms_is_blank(line[i]))
+			i++;
+		start = i;
+		while (line[i] && line[i] != delim)
 		{
-			while (line[i] == ' ' || line[i] == '\t')
-				i++;
-			if (line[i] == '\0')
-				break ;
-			start = i;
 			if (ms_is_quote(line[i]))
 				i = ms_next_quote(line, i);
-			if (line[i] == delim)
-				result[j++] = ms_strdup_range(line, start, i);
+			i++;
 		}
+		result[j] = ms_strdup_range(line, start, i);
+		printf("spliting [%d]: %s\n", j, result[j]);
+		j++;
 	}
 	result[j] = NULL;
 	return (result);
