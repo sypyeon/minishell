@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:36:38 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/09 19:38:12 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/10 20:39:24 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,4 +18,5 @@ void	ms_builtin_pwd()
 	
 	curr_dir = getcwd(NULL, 0);
 	ft_putendl_fd(curr_dir, 1);
+	free(curr_dir);
 }
