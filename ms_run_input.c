@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 08:53:08 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/10 21:23:44 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,9 @@ void	ms_child_execve(t_cmd *cmd, t_ms_info *info)
 	else
 		dup2(cmd->out_fd, STDOUT_FILENO);
 	close(cmd->out_fd);
-	if (execve(cmd->args[0], cmd->args, info->envp) == -1)
+	if (execve(cmd->x_cmd[0], cmd->x_cmd, info->envp) == -1)
 	{
-		perror(cmd->args[0]);
+		perror(cmd->x_cmd[0]);
 		ms_free_info(info);
 		exit(errno);
 	}

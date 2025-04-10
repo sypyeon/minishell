@@ -7,9 +7,9 @@ OBJS_DIR	=	./obj
 OBJS		=	$(SOURCES_OBJ)	\
 				# $(PIPEX_OBJ)
 
-# $(EXEC_OBJ)	\
-# $(PARSE_OBJ)	\
-# $(UTILS_OBJ)	\
+# $(EXEC_OBJ)		\
+# $(PARSE_OBJ)		\
+# $(UTILS_OBJ)		\
 # $(BUILTIN_OBJ)	\
 # $(ENV_OBJ)		\
 # $(HASH_OBJ)		\
