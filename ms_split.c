@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/11 14:32:06 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/11 21:37:18 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ char	*ms_strdup_range(char *str, int start, int end)
 	{
 		start++;
 		end--;
-	}	
+	}
 	dup = (char *)malloc(sizeof(char) * (end - start + 1));
 	if (!dup)
 		return (NULL);
@@ -87,12 +87,52 @@ static char	**ms_split_line(char *line, char delim, int i, int j, int s_count)
 	return (result);
 }
 
+int	ft_is_upper(int c)
+{
+	if ('A' <= c && c <= 'Z')
+		return (c);
+	else
+		return (0);
+}
+
+int	ms_find_env(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] == '\'');
+		{
+			while (str[i] && str[i] != '\'')
+				i++;
+		}
+		if (str[i] == '$')
+		{
+			i++;
+			while (ft_is_upper(str[i]))
+				
+		}
+		i++;
+	}
+}
+
+char	*set_env_val_if_dollar_sign(char *str)
+{
+	int		i;
+	char	*env_str;
+
+	i = 0;
+	while (str[i])
+}
+
 char	**ms_split(char *to_split, char delimiter)
 {
 	int		split_count;
 
 	if (!to_split)
 		return (NULL);
+	to_split = set_env_val_if_dollar_sign(to_split);
  	split_count = ms_split_count(to_split, delimiter);
 	return (ms_split_line(to_split, delimiter, 0, 0, split_count));
 }
