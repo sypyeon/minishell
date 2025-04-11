@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 20:16:48 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/11 15:18:33 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -177,7 +177,6 @@ char	*ms_convert_tab_to_space(char *str)
 			str[i] = ' ';
 		i++;
 	}
-	printf("converting: %s\n", str);
 	return (str);
 }
 
@@ -196,7 +195,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
 	i = 0;
 	while (i < info->size)
 	{
-		printf("initial args: %s\n", info->args[i]);
+		info->args[i] = ft_strtrim(info->args[i], " \t");
 		cmd = new_cmd(ms_split(info->args[i], ' '));
 		info->args[i] = ms_redir_check(info->args[i], cmd);
 		cmd->x_cmd = ms_split(info->args[i], ' ');

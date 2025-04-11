@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:03:00 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/08 14:21:22 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/11 14:43:40 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	ms_print_info(t_ms_info *info)
 	i = 0;
 	while (info->args[i])
 	{
-		ft_printf("%s\n", info->args[i]);
+		ft_printf("info->args[%d]%s\n", i, info->args[i]);
 		i++;
 	}
 	// i = 0;
@@ -34,5 +34,5 @@ void	ms_print_info(t_ms_info *info)
 	// 	printf("%s\n", info->path[i]);
 	// 	i++;
 	// }
-	ft_printf("%d\n", info->size);
+	// ft_printf("%d\n", info->size);
 }

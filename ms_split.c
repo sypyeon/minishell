@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 21:52:50 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/11 14:32:06 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,11 +76,10 @@ static char	**ms_split_line(char *line, char delim, int i, int j, int s_count)
 		while (line[i] && line[i] != delim)
 		{
 			if (ms_is_quote(line[i]))
-				i = ms_next_quote(line, i) - 1;
+				i = ms_next_quote(line, i);
 			i++;
 		}
 		result[j] = ms_strdup_range(line, start, i);
-		printf("spliting [%d]: %s\n", j, result[j]);
 		i++;
 		j++;
 	}
