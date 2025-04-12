@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 20:24:24 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/12 14:31:48 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -211,7 +211,7 @@ void	ms_run_input(char *input, char **path, char **envp)
 	}
 	access_check(cmd_info->head->cmd, path);
 	access_check(cmd_info->head->next->cmd, path);
-	main_pipe(cmd_info, envp);
+	main_pipe(cmd_info, envp);	
 	// save_cmd(cmd_info, args);
 	// ms_execute_cmd(args, envp);
 	(void)envp;
