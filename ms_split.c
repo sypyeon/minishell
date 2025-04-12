@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/11 21:37:18 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/12 17:01:14 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,11 +41,6 @@ char	*ms_strdup_range(char *str, int start, int end)
 	int		i;
 	char	*dup;
 
-	if (ms_is_quote(str[start]))
-	{
-		start++;
-		end--;
-	}
 	dup = (char *)malloc(sizeof(char) * (end - start + 1));
 	if (!dup)
 		return (NULL);
@@ -91,48 +86,101 @@ int	ft_is_upper(int c)
 {
 	if ('A' <= c && c <= 'Z')
 		return (c);
-	else
-		return (0);
+	return (0);
 }
 
-int	ms_find_env(char *str)
+int	ms_skip_single_quote(char *str, int i)
 {
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (str[i] == '\'');
-		{
-			while (str[i] && str[i] != '\'')
-				i++;
-		}
-		if (str[i] == '$')
-		{
-			i++;
-			while (ft_is_upper(str[i]))
-				
-		}
+	while (str[i] && str[i] != '\'')
 		i++;
+	if (str[i] == '\'')
+		i++;
+	return (i);
+}
+
+char	*ms_get_env(char *str, int start)
+{
+	int		i;
+	char	*temp;
+	char	*env;
+
+	i = start;
+	if (str[i] == '$')
+	{
+		while (ft_is_upper(str[i]))
+			i++;
+		temp = ms_strdup_range(str, start, i);
+		env = getenv(temp);
+		free(temp);
+		return (env);
 	}
+	return (0);
+}
+
+char	*ms_replace_env_str(char *str, char *env, int env_i)
+{
+	char	*temp;
+	char	*result;
+
+	temp = ms_strdup_range(str, 0, env_i - 1);
+	result = ft_strjoin(temp, env);
+	free(temp);
+	temp = ms_strdup_range(str, )
 }
 
 char	*set_env_val_if_dollar_sign(char *str)
 {
 	int		i;
-	char	*env_str;
+	char	*env;
 
 	i = 0;
 	while (str[i])
+	{
+		if (str[i] == '\'')
+			i = ms_skip_single_quote(str, i);
+		if (str[i] == '$')
+		{
+			env = ms_get_env(str, i);
+			str = ms_replace_env_str(str, env, i);
+			i = 0;
+		}
+		i++;
+	}
+}
+
+char	*ms_remove_quote(char *str)
+{
+	int		s_len;
+	char	*temp;
+	
+	if (!str)
+		return (NULL);
+	s_len = ft_strlen(str);
+	if (ms_is_quote(str[0]) && ms_is_quote(str[s_len - 1]))
+	{
+		temp = ms_strdup_range(str, 1, s_len - 2);
+		free (str);
+		return (temp);
+	}
+	return (str);
 }
 
 char	**ms_split(char *to_split, char delimiter)
 {
+	int		i;
 	int		split_count;
+	char	**split;
 
 	if (!to_split)
 		return (NULL);
 	to_split = set_env_val_if_dollar_sign(to_split);
  	split_count = ms_split_count(to_split, delimiter);
-	return (ms_split_line(to_split, delimiter, 0, 0, split_count));
+	split = ms_split_line(to_split, delimiter, 0, 0, split_count);
+	i = 0;
+	while (split[i])
+	{
+		split[i] = ms_remove_quote(split[i]);
+		i++;
+	}
+	return (split);
 }
