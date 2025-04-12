@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/11 14:56:07 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/12 20:29:06 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ void	access_check(t_cmd *cmd, char **path)
 		free(command);
 		path_idx++;
 	}
-	printf("path = %s\n", cmd->x_cmd[0]);
 }
 
 void	ms_execute_cmd(char **args, char **envp)

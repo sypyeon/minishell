@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/12 17:01:14 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/12 20:25:39 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,11 +82,9 @@ static char	**ms_split_line(char *line, char delim, int i, int j, int s_count)
 	return (result);
 }
 
-int	ft_is_upper(int c)
+int	ms_is_upper(int c)
 {
-	if ('A' <= c && c <= 'Z')
-		return (c);
-	return (0);
+	return ('A' <= c && c <= 'Z');
 }
 
 int	ms_skip_single_quote(char *str, int i)
@@ -107,9 +105,10 @@ char	*ms_get_env(char *str, int start)
 	i = start;
 	if (str[i] == '$')
 	{
-		while (ft_is_upper(str[i]))
+		i++;
+		while (ms_is_upper(str[i]))
 			i++;
-		temp = ms_strdup_range(str, start, i);
+		temp = ms_strdup_range(str, start + 1, i);
 		env = getenv(temp);
 		free(temp);
 		return (env);
@@ -120,12 +119,23 @@ char	*ms_get_env(char *str, int start)
 char	*ms_replace_env_str(char *str, char *env, int env_i)
 {
 	char	*temp;
+	char	*result_temp;
 	char	*result;
+	int		s_len;
 
-	temp = ms_strdup_range(str, 0, env_i - 1);
-	result = ft_strjoin(temp, env);
+	s_len = ft_strlen(str);
+	temp = ms_strdup_range(str, 0, env_i);
+	result_temp = ft_strjoin(temp, env);
 	free(temp);
-	temp = ms_strdup_range(str, )
+	// free(env);
+	env_i++;
+	while (ms_is_upper(str[env_i]))
+			env_i++;
+	temp = ms_strdup_range(str, env_i, s_len);
+	result = ft_strjoin(result_temp, temp);
+	free(temp);
+	free(result_temp);
+	return (result);
 }
 
 char	*set_env_val_if_dollar_sign(char *str)
@@ -141,11 +151,14 @@ char	*set_env_val_if_dollar_sign(char *str)
 		if (str[i] == '$')
 		{
 			env = ms_get_env(str, i);
+			if (!env)
+				break ;
 			str = ms_replace_env_str(str, env, i);
 			i = 0;
 		}
 		i++;
 	}
+	return (str);
 }
 
 char	*ms_remove_quote(char *str)
@@ -177,10 +190,5 @@ char	**ms_split(char *to_split, char delimiter)
  	split_count = ms_split_count(to_split, delimiter);
 	split = ms_split_line(to_split, delimiter, 0, 0, split_count);
 	i = 0;
-	while (split[i])
-	{
-		split[i] = ms_remove_quote(split[i]);
-		i++;
-	}
 	return (split);
 }

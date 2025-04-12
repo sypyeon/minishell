@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 20:18:47 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/12 20:26:13 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,7 +168,7 @@ void	ms_prompt_loop(char **envp)
 		{
 			add_history(input);
 			ms_cmd_info_init(info, input, envp);
-			ms_print_info(info);
+			// ms_print_info(info);
 			ms_run_input(info);
 		}
 		free(input);

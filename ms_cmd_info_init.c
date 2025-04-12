@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/11 15:18:33 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/12 21:05:51 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,29 +106,22 @@ int	ms_valid_redir(char *str, t_cmd *cmd)
 {
 	int	i;
 	int	redir;
-	int	save_redir;
 	int	redir_count;
 	
 	if (!str)
 		return (-1);
 	i = 0;
 	redir_count = 0;
-	save_redir = 0;
 	while (str[i])
 	{
 		if (ms_is_quote(str[i]))
 			i = ms_next_quote(str, i);
 		redir = ms_is_redir(str, i, cmd);
-		if (redir != 0 && redir_count == 0)
-		{
+		if (redir != 0)
 			redir_count++;
-			save_redir = redir;
-		}
-		else if (redir != 0 && redir_count != 0)
-			return (-1);
 		i++;
 	}
-	return (save_redir);
+	return (redir_count);
 }
 
 int	ms_find_redir_file(char *str, int idx)
