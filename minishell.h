@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 21:04:26 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:51:16 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,20 @@
 # define MINISHELL_H
 
 # include "./libft/libft.h"
-
+# include "./builtin/ms_builtin.h"
+# include "./hash/ms_hash.h"
 # include <errno.h>
+# include <fcntl.h>
 # include <limits.h>
 # include <stdbool.h>
-
 # include <fcntl.h>
 # include <unistd.h>
 # include <stdio.h>
 # include <readline/history.h>
 # include <readline/readline.h>
+# include <signal.h>
+# include <stdbool.h>
+# include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 
@@ -42,8 +46,10 @@ typedef struct s_cmd
 	char			**x_cmd;
 	char			**args;
 	char			**redir_info;
+	pid_t			pid;
 	int				redir;
 	int				fd[2];
+	int				hd_pipe_fd[2];
 	int				in_fd;
 	int				out_fd;
 	int				here_doc;
@@ -62,6 +68,10 @@ typedef struct s_ms_info
 	t_cmd	*head;
 	t_cmd	*tail;
 }				t_ms_info;
+
+int		ms_strcmp(char *str, char *cmp);
+void	main_pipe(t_ms_info *cmd_info, char **env);
+void	dup_setting(t_cmd *cmd);
 
 void	access_check(t_cmd *cmd, char **path);
 void	ms_execute_cmd(char **args, char **envp);

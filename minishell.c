@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 17:59:34 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:44:53 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,8 +179,13 @@ void	ms_prompt_loop(char **envp)
 
 int main(int ac, char **av, char **envp)
 {
-	(void) ac;
-	(void) av;
-	ms_prompt_loop(envp);
+	char	**parse_env;
+	t_hash	hash;
+
+	(void)ac;
+	(void)av;
+	init_hash(envp, &hash);
+	parse_env = change_hash(hash);
+	ms_prompt_loop(parse_env);
     return 0;
 }
