@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/12 21:05:51 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 18:30:40 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,26 +83,20 @@ int	ms_is_out_redir(char *str, int index)
 	return (0);
 }
 
-int	ms_is_redir(char *str, int index, t_cmd *cmd)
+int	ms_is_redir(char *str, int index)
 {
 	int	redir;
 
 	redir = ms_is_in_redir(str, index);
 	if (redir != 0)
-	{
-		cmd->redir_idx = index;
 		return (redir);
-	}
 	redir = ms_is_out_redir(str, index);
 	if (redir != 0)
-	{
-		cmd->redir_idx = index;
 		return (redir);
-	}
 	return (0);
 }
 
-int	ms_valid_redir(char *str, t_cmd *cmd)
+int	ms_valid_redir(char *str)
 {
 	int	i;
 	int	redir;
@@ -116,7 +110,7 @@ int	ms_valid_redir(char *str, t_cmd *cmd)
 	{
 		if (ms_is_quote(str[i]))
 			i = ms_next_quote(str, i);
-		redir = ms_is_redir(str, i, cmd);
+		redir = ms_is_redir(str, i);
 		if (redir != 0)
 			redir_count++;
 		i++;
@@ -124,32 +118,86 @@ int	ms_valid_redir(char *str, t_cmd *cmd)
 	return (redir_count);
 }
 
-int	ms_find_redir_file(char *str, int idx)
+int	ms_find_redir_arg(char *str, int i)
 {
 	if (!str)
 		return (0);
-	idx++;
-	while (str[idx])
+	if (str[i] == '<' || str[i] == '>')
+		i++;
+	while (ms_is_blank(str[i]))
+		i++;
+	if (str[i] == '\0')
+		return (0);
+	if (str[i] == '<' || str[i] == '>')
+		return (0);
+	while (str[i])
 	{
-		if (ms_is_blank(str[idx]))
-			return (idx);
-		else
-			idx++;
+		if (ms_is_quote(str[i]))
+			i = ms_next_quote(str, i);
+		if (ms_is_blank(str[i]))
+			break ;
+		i++;
 	}
-	return (0);
+	return (i);
+}
+
+char	*ms_remove_redir(char *arg, int trim_idx)
+{
+	int		i;
+	char	*result;
+	char	*front;
+	char	*back;
+
+	i = 0;
+	while (arg[i] && arg[i] != '<' && arg[i] != '>')
+		i++;
+	front = ms_strdup_range(arg, 0, i);
+	back = ms_strdup_range(arg, trim_idx, ft_strlen(arg));
+	result = ft_strjoin(front, back);
+	free(front);
+	free(back);
+	free(arg);
+	return (result);
+}
+
+int	ms_find_redir_idx(char *arg)
+{
+	int	i;
+
+	i = 0;
+	while (arg[i])
+	{
+		if (arg[i] == '<' || arg[i] == '>')
+			break ;
+		i++;
+	}
+	return (i);
 }
 
 char	*ms_redir_check(char *arg, t_cmd *cmd)
 {
-	char	*new_arg;
+	int		i;
+	int		redir_idx;
 	int		trim_end;
+	char	*new_arg;
 
-	cmd->redir = ms_valid_redir(arg, cmd);
+	cmd->redir = ms_valid_redir(arg);
+	cmd->redir_info = (char **)ft_calloc(cmd->redir + 1, sizeof(char *));
 	if (cmd->redir > 0)
 	{
-		trim_end = ms_find_redir_file(arg, cmd->redir_idx);
-		new_arg = ms_strdup_range(arg, cmd->redir_idx, trim_end);
-		free(arg);
+		new_arg = arg;
+		i = 0;
+		while (i < cmd->redir)
+		{
+			redir_idx = ms_find_redir_idx(new_arg);
+			trim_end = ms_find_redir_arg(new_arg, redir_idx + 1);
+			cmd->redir_info[i] = ms_strdup_range(new_arg, redir_idx, trim_end);
+			new_arg = ms_remove_redir(new_arg, trim_end);
+			ft_printf("%s\n", cmd->redir_info[i]);
+			i++;
+		}
+		cmd->redir_info[i] = NULL;
+		ft_printf("%s\n", new_arg);
 		return (new_arg);
 	}
 	return (arg);

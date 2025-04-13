@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/12 20:26:13 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 17:59:34 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -171,6 +171,7 @@ void	ms_prompt_loop(char **envp)
 			// ms_print_info(info);
 			ms_run_input(info);
 		}
+		ft_bzero(info, sizeof(t_ms_info));
 		free(input);
 	}
 	printf("exit\n");

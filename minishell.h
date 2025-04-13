@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 21:27:47 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 18:25:44 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ typedef struct s_cmd
 	char			**args;
 	char			**redir_info;
 	int				redir;
-	int				redir_idx;
 	int				fd[2];
 	int				in_fd;
 	int				out_fd;
