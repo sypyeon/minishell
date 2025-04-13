@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 15:49:20 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 22:08:30 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,10 @@
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>
+# include <stdbool.h>
+# include <fcntl.h>
+# include <unistd.h>
+# include <stdio.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
@@ -26,38 +30,76 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
+
 # include <sys/stat.h>
 # include <sys/types.h>
 # include <sys/wait.h>
-# include <unistd.h>
+# include <signal.h>
+
+# define	INPUT	1
+# define	OUTPUT	2
+# define	HEREDOC	3
+# define	APPEND	4
 
 typedef struct s_cmd
 {
+	char			**x_cmd;
+	char			**args;
+	char			**redir_info;
+	pid_t			pid;
+	int				redir;
+	int				pipe_fd[2];
+	int				hd_pipe_fd[2];
 	int				in_fd;
 	int				out_fd;
 	int				here_doc;
+	int				append;
 	char			*limiter;
-	char			**cmd;
-	pid_t			pid;
-	int				hd_pipe_fd[2];
-	int				pipe_fd[2];
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
-}					t_cmd;
+}				t_cmd;
 
-typedef struct s_cmd_info
+typedef struct s_ms_info
 {
-	int				size;
-	char			**path;
-	t_cmd			*head;
-	t_cmd			*tail;
-}					t_cmd_info;
+	int		size;
+	char	**args;
+	char	**envp;
+	char	**path;
+	t_cmd	*head;
+	t_cmd	*tail;
+}				t_ms_info;
 
-t_cmd	*new_cmd(char **cmd);
-void	cmd_add_back(t_cmd_info *list, t_cmd *new);
-void	save_cmd(t_cmd_info *list, char **args);
 int		ms_strcmp(char *str, char *cmp);
-void	main_pipe(t_cmd_info *cmd_info, char **env);
+void	main_pipe(t_ms_info *cmd_info, char **env);
 void	dup_setting(t_cmd *cmd);
+
+void	access_check(t_cmd *cmd, char **path);
+void	ms_execute_cmd(char **args, char **envp);
+void	ms_child_execve(t_cmd *cmd, t_ms_info *info);
+void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid);
+void	ms_wait_child(t_ms_info *info, pid_t *pid);
+void	ms_run_input(t_ms_info *info, char **env);
+
+int		ms_check_pipe(char *input);
+// void	ms_check_cmd(t_ms_info *info, t_cmd *cmd);
+void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp);
+
+char	**find_path(char **envp);
+
+void	ms_free_node(t_cmd *cmd);
+void	ms_free_info(t_ms_info *info);
+void	ms_close_fd(t_cmd *node);
+
+int		ms_strcmp(char *str, char *cmp);
+int		ms_is_quote(char c);
+int		ms_next_quote(char *line, int i);
+int		ms_check_pipe(char *input);
+
+int		ms_is_blank(char c);
+
+char	*ms_strdup_range(char *str, int start, int end);
+char	**ms_split(char *to_split, char delimiter);
+
+char	*set_env_val_if_dollar_sign(char *str);
 
 #endif
