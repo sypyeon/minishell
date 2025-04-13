@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 17:16:35 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 21:19:25 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ void	set_path(t_hash *hash, char *key, char *value)
 
 void	del_path(t_hash *hash, char *key)
 {
+	t_hash_node *prev;
 	t_hash_node *cur;
 	
 	if (key == NULL)
@@ -44,7 +45,12 @@ void	del_path(t_hash *hash, char *key)
 		{
 			free(cur->key);
 			free(cur->value);
+			if (cur->next == NULL)
+			{
+				
+			}
 		}
 		cur = cur->next;
+		prev = cur;
 	}
 }
