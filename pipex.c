@@ -3,14 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   pipex.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 19:08:31 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/21 22:11:11 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/03/22 16:59:26 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
+
+static void	heardoc_pipe_setting(char **av, t_cmd *cmd, int index)
+{
+	cmd[index - 2].heredoc = 1;
+	cmd[index - 2].limiter = ft_strjoin(av[index + 2], "\n"); // invalied read
+	pipe(cmd[index - 2].hd_pipe_des);
+}
 
 static int	find_path_index(char **env)
 {
@@ -54,28 +61,28 @@ static char	**path_setting(char *av, char **res)
 	return (ft_split(av, ' '));
 }
 
-static void	cmd_init(int ac, char **av, t_cmd *cmd, char **env)
+static int	cmd_init(int ac, char **av, t_cmd *cmd, char **env)
 {
 	int		i;
+	int		loop_count;
 	char	**res;
 
-	i = 1;
-	if (ac == 6 && ft_strncmp(av[1], "here_doc", 9) == 0)
-	{
-		cmd->heredoc = 1;
-		cmd->limiter = ft_strjoin(av[2], "\n");
-		pipe(cmd->hd_pipe_des);
-		i++;
-	}
+	i = 2;
+	loop_count = 0;
 	res = ft_split(env[find_path_index(env)] + 5, ':');
-	while (++i < ac - 1)
+	while (i < ac - 1)
 	{
-		if (cmd->heredoc)
-			cmd[i - 3].cmd = path_setting(av[i], res);
-		else
-			cmd[i - 2].cmd = path_setting(av[i], res);
+		cmd[i - 2].cmd = path_setting(av[i], res);
+		if (ft_strcmp(av[i + 1], "<<") == 0)
+		{
+			heardoc_pipe_setting(av, cmd, i);
+			i += 2;
+		}
+		i++;
+		loop_count++;
 	}
 	freesplit(res);
+	return (loop_count);
 }
 
 int	main(int ac, char **av, char **env)
@@ -83,17 +90,21 @@ int	main(int ac, char **av, char **env)
 	t_cmd	*cmd;
 	pid_t	*pid;
 	int		i;
+	int		loop_count;
 
-	i = ac - 3;
-	if (ac < 5)
+	i = 0;
+	if (ac < 3)
 		return (write(2, "Not enough argument\n", 21));
 	cmd = (t_cmd *)ft_calloc(ac - 3, sizeof(t_cmd));
 	if (cmd == NULL)
 		return (0);
-	cmd_init(ac, av, cmd, env);
-	pid = main_process(ac, av, cmd, env);
+	loop_count = cmd_init(ac, av, cmd, env);
+	pid = main_process(loop_count, av, cmd, env);
 	cmd_free(cmd, ac - 3);
-	while (--i > -1)
+	while (i <= loop_count)
+	{
 		waitpid(pid[i], NULL, 0);
+		i++;
+	}
 	free(pid);
 }

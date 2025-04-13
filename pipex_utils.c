@@ -1,45 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pipex_close.c                                      :+:      :+:    :+:   */
+/*   pipex_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/17 21:29:01 by seungsch          #+#    #+#             */
-/*   Updated: 2025/03/21 21:58:14 by seungsch         ###   ########.fr       */
+/*   Created: 2025/03/22 14:12:19 by seungsch          #+#    #+#             */
+/*   Updated: 2025/03/22 15:31:21 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "pipex.h"
 
-void	limit_pipe_close(int fd_1, int fd_2)
-{
-	close(fd_1);
-	close(fd_2);
-}
-
-void	pipe_close(t_cmd *cmd, int size)
+int	ft_strcmp(char *s1, char *s2)
 {
 	int	i;
 
-	if (cmd->heredoc == 1)
+	i = 0;
+	while (s1[i] && s2[i])
 	{
-		close(cmd->hd_pipe_des[0]);
-		close(cmd->hd_pipe_des[1]);
-		cmd->heredoc = 0;
+		if (s1[i] != s2[i])
+			return (s1[i] - s2[i]);
+		i++;
 	}
-	i = -1;
-	while (++i < size)
-	{
-		if (cmd[i].pipe_des[0] != 0)
-		{
-			close(cmd[i].pipe_des[0]);
-			cmd[i].pipe_des[0] = 0;
-		}
-		if (cmd[i].pipe_des[1] != 0)
-		{
-			close(cmd[i].pipe_des[1]);
-			cmd[i].pipe_des[1] = 0;
-		}
-	}
+	return (s1[i] - s2[i]);
 }
