@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 14:34:40 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/12 18:57:54 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 15:50:40 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	get_index(char *key)
 {
-	int code;
+	int	code;
 
 	code = 0;
 	while (*key)
@@ -28,7 +28,7 @@ int	get_index(char *key)
 
 t_hash_node	*get_new_node(char *key, char *value)
 {
-	t_hash_node *new_node;
+	t_hash_node	*new_node;
 
 	if (value == NULL)
 		value = ft_strdup("");
@@ -62,26 +62,10 @@ void	init_hash(char **env, t_hash *hash)
 	while (env[i])
 	{
 		parse_env = ft_split(env[i], '=');
-		list_add_back(&(hash->hash_table[get_index(parse_env[0])]), \
-		get_new_node(parse_env[0], parse_env[1]));
+		list_add_back(&(hash->hash_table[get_index(parse_env[0])]),
+			get_new_node(parse_env[0], parse_env[1]));
 		hash->size++;
-		free(parse_env); 
+		free(parse_env);
 		i++;
 	}
-}
-
-#include <stdio.h>
-
-int	main(int ac, char **av, char **env)
-{
-	(void)ac;
-	(void)av;
-	
-	t_hash hash;
-	char		**env_ch;
-	
-	init_hash(env, &hash);
-	env_ch = change_hash(hash);
-	for (int i = 0; env_ch[i]; i++)
-		printf("%s\n", env_ch[i]);
 }

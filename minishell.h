@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/09 10:47:45 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 15:49:20 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "./libft/libft.h"
 # include "./builtin/ms_builtin.h"
+# include "./hash/ms_hash.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>

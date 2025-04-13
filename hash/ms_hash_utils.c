@@ -6,34 +6,34 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 18:30:33 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/12 19:03:06 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 15:51:26 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_hash.h"
 
-static char *makeEnvString(char *s1, char *s2)
+static char	*make_env_string(char *s1, char *s2)
 {
-	char *envStr;
-	int s1_len;
-	int s2_len;
+	char	*envstr;
+	int		s1_len;
+	int		s2_len;
 
 	s1_len = ft_strlen(s1);
 	s2_len = ft_strlen(s2);
-	envStr = (char *)ft_calloc(s1_len + s2_len + 2, sizeof(char));
-	ft_memcpy(envStr, s1, s1_len);
-	ft_memcpy((envStr + s1_len), "=", 1);
-	ft_memcpy((envStr + s1_len + 1), s2, s2_len);
-	return (envStr);
+	envstr = (char *)ft_calloc(s1_len + s2_len + 2, sizeof(char));
+	ft_memcpy(envstr, s1, s1_len);
+	ft_memcpy((envstr + s1_len), "=", 1);
+	ft_memcpy((envstr + s1_len + 1), s2, s2_len);
+	return (envstr);
 }
 
 char	**change_hash(t_hash hash)
 {
-	char	**env;
+	char		**env;
 	t_hash_node	*cur;
-	int		i;
-	int		j;
-	
+	int			i;
+	int			j;
+
 	i = 0;
 	j = 0;
 	env = (char **)ft_calloc(hash.size + 1, sizeof(char *));
@@ -44,7 +44,7 @@ char	**change_hash(t_hash hash)
 		cur = hash.hash_table[i].head;
 		while (cur != NULL)
 		{
-			env[j] = makeEnvString(cur->key, cur->value);
+			env[j] = make_env_string(cur->key, cur->value);
 			j++;
 			cur = cur->next;
 		}

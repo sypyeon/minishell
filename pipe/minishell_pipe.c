@@ -6,13 +6,13 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/06 18:23:48 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 16:26:25 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void pipe_close(t_cmd *cmd)
+static void	pipe_close(t_cmd *cmd)
 {
 	while (cmd != NULL)
 	{
@@ -29,7 +29,7 @@ void pipe_close(t_cmd *cmd)
 	}
 }
 
-void	process(t_cmd *cmd, char **env)
+static void	process(t_cmd *cmd, char **env)
 {
 	if (execve(cmd->cmd[0], cmd->cmd, env) == -1)
 	{
@@ -38,9 +38,9 @@ void	process(t_cmd *cmd, char **env)
 	}
 }
 
-void main_pipe(t_cmd_info *cmd_info, char **env)
+static void	pipe_process(t_cmd_info *cmd_info, char **env)
 {
-	t_cmd *cmd;
+	t_cmd	*cmd;
 
 	cmd = cmd_info->head;
 	while (cmd != NULL)
@@ -63,8 +63,15 @@ void main_pipe(t_cmd_info *cmd_info, char **env)
 		}
 		cmd = cmd->next;
 	}
-	cmd = cmd_info->head;
 	pipe_close(cmd);
+}
+
+void	main_pipe(t_cmd_info *cmd_info, char **env)
+{
+	t_cmd	*cmd;
+
+	pipe_process(cmd_info, env);
+	cmd = cmd_info->head;
 	while (cmd != NULL)
 	{
 		waitpid(cmd->pid, NULL, 0);

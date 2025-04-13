@@ -4,25 +4,23 @@ NAME		=	minishell
 INCLUDES	=	./includes
 
 OBJS_DIR	=	./obj
-OBJS		=	$(SOURCES_OBJ)\
-				$(BUILTIN_OBJ)	\
-# $(PIPEX_OBJ)  \
+OBJS		=	$(SOURCES_OBJ) \
+				$(BUILTIN_OBJ) \
+				$(HASH_OBJ)	\
+				$(PIPEX_OBJ)  \
+
 # $(EXEC_OBJ)	\
 # $(PARSE_OBJ)	\
 # $(UTILS_OBJ)	\
 # $(ENV_OBJ)	\
-# $(HASH_OBJ)	\
 # $(SIGNAL_OBJ)	\
 
-SOURCES		= 	minishell.c minishell_utils.c \
-				minishell_pipe.c minishell_dup.c \
-				ms_builtin_cd.c
+SOURCES		= 	minishell.c minishell_utils.c ms_builtin_cd.c
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
 
-# PIPEX_DIR	=	./sy_pipex
-# PIPEX_SRC	=	px_main.c		px_cmd_utils.c	px_path_utils.c \
-# 				px_ft_free.c	px_heredoc.c
-# PIPEX_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PIPEX_SRC:.c=.o))
+PIPEX_DIR	=	./pipe
+PIPEX_SRC	=	minishell_pipe.c minishell_dup.c 
+PIPEX_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PIPEX_SRC:.c=.o))
 
 BUILTIN_DIR	=	./builtin
 BUILTIN_SRC =	ms_builtin_cd.c	ms_builtin_pwd.c
@@ -35,9 +33,9 @@ BUILTIN_OBJ	=	$(addprefix $(OBJS_DIR)/, $(BUILTIN_SRC:.c=.o))
 # ENV_SRC 	=	ms_env.c	ms_env_utils.c	ms_env_array.c
 # ENV_OBJ 	=	$(addprefix $(OBJS_DIR)/, $(ENV_SRC:.c=.o))
 
-# HASH_DIR	=	./hash
-# HASH_SRC	=	ft_hash.c	ft_hash_utils.c
-# HASH_OBJ	=	$(addprefix $(OBJS_DIR)/, $(HASH_SRC:.c=.o))
+HASH_DIR	=	./hash
+HASH_SRC	=	ms_hash_init.c	ms_hash_utils.c ms_hash_free.c
+HASH_OBJ	=	$(addprefix $(OBJS_DIR)/, $(HASH_SRC:.c=.o))
 
 # UTILS_DIR	=	./utils
 # UTILS_SRC	=	ms_utils.c	ms_utils_exit.c	ms_mem_free.c
@@ -63,7 +61,7 @@ BUILTIN_OBJ	=	$(addprefix $(OBJS_DIR)/, $(BUILTIN_SRC:.c=.o))
 LIBFTDIR	=	./libft
 LIBFT		=	$(LIBFTDIR)/libft.a
 
-vpath %.c	$(BUILTIN_DIR)
+vpath %.c	$(BUILTIN_DIR) $(HASH_DIR) $(PIPEX_DIR)
 
 all : $(NAME)
 

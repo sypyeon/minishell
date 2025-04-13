@@ -6,13 +6,13 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/08 23:38:23 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 16:26:34 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static void first_node_setting(t_cmd *cmd)
+static void	first_node_setting(t_cmd *cmd)
 {
 	if (cmd->here_doc == 1)
 		dup2(cmd->hd_pipe_fd[0], STDIN_FILENO);
@@ -24,19 +24,19 @@ static void first_node_setting(t_cmd *cmd)
 		dup2(cmd->pipe_fd[1], STDOUT_FILENO);
 }
 
-static void last_node_setting(t_cmd *cmd)
+static void	last_node_setting(t_cmd *cmd)
 {
 	if (cmd->in_fd != 0)
 		dup2(cmd->in_fd, STDIN_FILENO);
 	else if (cmd->here_doc == 1)
 		dup2(cmd->hd_pipe_fd[0], STDIN_FILENO);
-	else 
+	else
 		dup2(cmd->prev->pipe_fd[0], STDIN_FILENO);
 	if (cmd->out_fd)
 		dup2(cmd->out_fd, STDOUT_FILENO);
 }
 
-static void middle_node_setting(t_cmd *cmd)
+static void	middle_node_setting(t_cmd *cmd)
 {
 	if (cmd->here_doc == 1)
 		dup2(cmd->hd_pipe_fd[0], STDIN_FILENO);
@@ -50,7 +50,7 @@ static void middle_node_setting(t_cmd *cmd)
 		dup2(cmd->pipe_fd[1], STDOUT_FILENO);
 }
 
-void dup_setting(t_cmd *cmd)
+void	dup_setting(t_cmd *cmd)
 {
 	if (cmd->prev == NULL)
 		first_node_setting(cmd);

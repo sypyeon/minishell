@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/12 14:31:48 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 16:20:39 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -261,10 +261,14 @@ void	ms_prompt_loop(char **path, char **envp)
 int	main(int ac, char **av, char **envp)
 {
 	char	**path;
+	char	**parse_env;
+	t_hash	hash;
 
 	(void)ac;
 	(void)av;
-	path = find_path(envp);
+	init_hash(envp, &hash);
+	parse_env = change_hash(hash);
+	path = find_path(parse_env);
 	ms_prompt_loop(path, envp);
 	return (0);
 }
