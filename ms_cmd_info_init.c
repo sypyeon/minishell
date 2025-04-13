@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 18:30:40 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:11:40 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -227,6 +227,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
 	t_cmd	*cmd;
 
 	input = ms_convert_tab_to_space(input);
+	input = set_env_val_if_dollar_sign(input);
 	info->path = find_path(envp);
 	info->envp = envp;
 	info->size = ms_check_pipe(input) + 1;

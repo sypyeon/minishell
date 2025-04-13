@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/12 20:25:39 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:07:29 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,7 @@ int	ms_is_upper(int c)
 
 int	ms_skip_single_quote(char *str, int i)
 {
+	i++;
 	while (str[i] && str[i] != '\'')
 		i++;
 	if (str[i] == '\'')
@@ -148,7 +149,7 @@ char	*set_env_val_if_dollar_sign(char *str)
 	{
 		if (str[i] == '\'')
 			i = ms_skip_single_quote(str, i);
-		if (str[i] == '$')
+		else if (str[i] == '$')
 		{
 			env = ms_get_env(str, i);
 			if (!env)
@@ -186,7 +187,6 @@ char	**ms_split(char *to_split, char delimiter)
 
 	if (!to_split)
 		return (NULL);
-	to_split = set_env_val_if_dollar_sign(to_split);
  	split_count = ms_split_count(to_split, delimiter);
 	split = ms_split_line(to_split, delimiter, 0, 0, split_count);
 	i = 0;

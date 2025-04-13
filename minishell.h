@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 18:25:44 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 21:04:26 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,8 @@ int		ms_is_blank(char c);
 
 char	*ms_strdup_range(char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);
+
+char	*set_env_val_if_dollar_sign(char *str);
 
 void	ms_print_info(t_ms_info *info);
 
