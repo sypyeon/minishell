@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell_pipe.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 16:26:25 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/13 21:58:15 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,14 @@ static void	pipe_close(t_cmd *cmd)
 
 static void	process(t_cmd *cmd, char **env)
 {
-	if (execve(cmd->cmd[0], cmd->cmd, env) == -1)
+	if (execve(cmd->x_cmd[0], cmd->x_cmd, env) == -1)
 	{
 		write(2, "Error\n", 7);
 		exit(1);
 	}
 }
 
-static void	pipe_process(t_cmd_info *cmd_info, char **env)
+static void	pipe_process(t_ms_info *cmd_info, char **env)
 {
 	t_cmd	*cmd;
 
@@ -66,7 +66,7 @@ static void	pipe_process(t_cmd_info *cmd_info, char **env)
 	pipe_close(cmd);
 }
 
-void	main_pipe(t_cmd_info *cmd_info, char **env)
+void	main_pipe(t_ms_info *cmd_info, char **env)
 {
 	t_cmd	*cmd;
 

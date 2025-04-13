@@ -1,7 +1,7 @@
 CC			=	cc
 CFLAGS		=	-Wall -Wextra -Werror -g
 NAME		=	minishell
-INCLUDES	=	./includes
+INCLUDES	=	-I./includes -I.
 
 OBJS_DIR	=	./obj
 OBJS		=	$(SOURCES_OBJ) \
@@ -16,7 +16,7 @@ OBJS		=	$(SOURCES_OBJ) \
 # $(SIGNAL_OBJ)	\
 
 SOURCES		= 	minishell.c minishell_utils.c ms_builtin_cd.c	\
-				ms_cmd_info_init.c	ms_debug.c	ms_free_func.c		\
+				ms_cmd_info_init.c	ms_free_func.c		\
 				ms_run_input.c		ms_split.c	ms_string_utils.c
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
 
@@ -72,7 +72,7 @@ $(NAME) : $(OBJS) $(LIBFT)
 
 $(OBJS_DIR)/%.o : %.c
 	@mkdir -p $(OBJS_DIR)
-	$(CC) $(CFLAGS) -I$(LIBFTDIR) -I$(INCLUDES) -o $@ -c $<
+	$(CC) $(CFLAGS) -I$(LIBFTDIR) $(INCLUDES) -o $@ -c $<
 
 $(LIBFT) :
 	@make -C $(LIBFTDIR) all

@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 18:34:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 22:08:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,18 +53,18 @@ void	ms_child_execve(t_cmd *cmd, t_ms_info *info)
 {
 	if (cmd->prev)
 	{
-		dup2(cmd->prev->fd[0], STDIN_FILENO);
-		close(cmd->prev->fd[0]);
-		close(cmd->prev->fd[1]);
+		dup2(cmd->prev->pipe_fd[0], STDIN_FILENO);
+		close(cmd->prev->pipe_fd[0]);
+		close(cmd->prev->pipe_fd[1]);
 	}
 	else
 		dup2(cmd->in_fd, STDIN_FILENO);
 	close(cmd->in_fd);
 	if (cmd->next)
 	{
-		dup2(cmd->fd[1], STDOUT_FILENO);
-		close(cmd->fd[0]);
-		close(cmd->fd[1]);
+		dup2(cmd->pipe_fd[1], STDOUT_FILENO);
+		close(cmd->pipe_fd[0]);
+		close(cmd->pipe_fd[1]);
 	}
 	else
 		dup2(cmd->out_fd, STDOUT_FILENO);
@@ -85,7 +85,7 @@ void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid)
 	while (cmd)
 	{
 		if (cmd->next)
-			pipe(cmd->fd);
+			pipe(cmd->pipe_fd);
 		pid[i] = fork();
 		if (pid[i] == 0)
 		{
@@ -94,8 +94,8 @@ void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid)
 		}
 		if (cmd->prev)
 		{
-			close(cmd->prev->fd[0]);
-			close(cmd->prev->fd[1]);
+			close(cmd->prev->pipe_fd[0]);
+			close(cmd->prev->pipe_fd[1]);
 		}
 		cmd = cmd->next;
 		i++;
@@ -114,13 +114,14 @@ void	ms_wait_child(t_ms_info *info, pid_t *pid)
 	}
 }
 
-void	ms_run_input(t_ms_info *info)
+void	ms_run_input(t_ms_info *info, char **env)
 {
-	pid_t	*pid;
+	// pid_t	*pid;
 
-	pid = (pid_t *)ft_calloc(sizeof(pid_t), info->size);
+	// pid = (pid_t *)ft_calloc(sizeof(pid_t), info->size);
 	// ms_check_cmd(info->head);
 	access_check(info->head, info->path);
-	ms_cmd_child(info->head, info, pid);
-	ms_wait_child(info, pid);
+	main_pipe(info, env);
+	// ms_cmd_child(info->head, info, pid);
+	// ms_wait_child(info, pid);
 }

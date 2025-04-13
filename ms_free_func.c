@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_free_func.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:43:42 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/10 08:30:04 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 22:01:44 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,10 +54,10 @@ void	ms_free_info(t_ms_info *info)
 
 void	ms_close_fd(t_cmd *node)
 {
-	if (node->fd[0])
-		close(node->fd[0]);
-	if (node->fd[1])
-		close(node->fd[1]);
+	if (node->pipe_fd[0])
+		close(node->pipe_fd[0]);
+	if (node->pipe_fd[1])
+		close(node->pipe_fd[1]);
 	if (node->in_fd)
 		close(node->in_fd);
 	if (node->out_fd)

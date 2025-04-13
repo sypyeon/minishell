@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 21:51:16 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 22:08:30 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ typedef struct s_cmd
 	char			**redir_info;
 	pid_t			pid;
 	int				redir;
-	int				fd[2];
+	int				pipe_fd[2];
 	int				hd_pipe_fd[2];
 	int				in_fd;
 	int				out_fd;
@@ -78,7 +78,7 @@ void	ms_execute_cmd(char **args, char **envp);
 void	ms_child_execve(t_cmd *cmd, t_ms_info *info);
 void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid);
 void	ms_wait_child(t_ms_info *info, pid_t *pid);
-void	ms_run_input(t_ms_info *info);
+void	ms_run_input(t_ms_info *info, char **env);
 
 int		ms_check_pipe(char *input);
 // void	ms_check_cmd(t_ms_info *info, t_cmd *cmd);
@@ -101,7 +101,5 @@ char	*ms_strdup_range(char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);
 
 char	*set_env_val_if_dollar_sign(char *str);
-
-void	ms_print_info(t_ms_info *info);
 
 #endif

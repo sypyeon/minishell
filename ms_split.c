@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 21:07:29 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/13 22:26:00 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	ms_split_count(char *str, char delimiter)
 			i = ms_next_quote(str, i);
 		if (!str[i])
 			break ;
-		if (str[i] == delimiter)
+		if (str[i] == delimiter && str[i - 1] != delimiter)
 			count++;
 		i++;
 	}
