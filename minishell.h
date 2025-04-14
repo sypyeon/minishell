@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 16:35:49 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/14 16:47:44 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,12 @@ char	**find_path(char **envp);
 void	ms_free_node(t_cmd *cmd);
 void	ms_free_info(t_ms_info *info);
 void	ms_close_fd(t_cmd *node);
+
+int		ms_is_in_redir(char *str, int index);
+int		ms_is_out_redir(char *str, int index);
+int		ms_is_redir(char *str, int index);
+
+char	*ms_redir_check(char *arg, t_cmd *cmd);
 
 int		ms_strcmp(char *str, char *cmp);
 int		ms_is_quote(char c);

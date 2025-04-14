@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:17:33 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 16:35:14 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/14 16:54:53 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,21 +29,4 @@ int	ms_next_quote(char *line, int i)
 			break ;
 	}
 	return (i);
-}
-
-char	*ms_remove_quote(char *str)
-{
-	int		s_len;
-	char	*temp;
-	
-	if (!str)
-		return (NULL);
-	s_len = ft_strlen(str);
-	if (ms_is_quote(str[0]) && ms_is_quote(str[s_len - 1]))
-	{
-		temp = ms_strdup_range(str, 1, s_len - 2);
-		free (str);
-		return (temp);
-	}
-	return (str);
 }
