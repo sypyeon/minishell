@@ -6,21 +6,11 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 22:19:27 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/14 14:52:04 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-// void	ms_check_cmd(t_ms_info *info, t_cmd *cmd)
-// {
-// 	while (cmd)
-// 	{
-// 		ms_redirection_check(cmd);
-// 		ms_heredoc_check(cmd);
-// 		cmd = cmd->next;
-// 	}
-// }
 
 static t_cmd	*new_cmd(char **input)
 {
@@ -101,7 +91,7 @@ int	ms_valid_redir(char *str)
 	int	i;
 	int	redir;
 	int	redir_count;
-	
+
 	if (!str)
 		return (-1);
 	i = 0;
@@ -205,7 +195,7 @@ char	*ms_redir_check(char *arg, t_cmd *cmd)
 
 char	*ms_convert_tab_to_space(char *str)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (str[i])

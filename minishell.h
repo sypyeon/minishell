@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 22:08:30 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/14 16:35:49 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,10 @@
 # include <sys/wait.h>
 # include <signal.h>
 
-# define	INPUT	1
-# define	OUTPUT	2
-# define	HEREDOC	3
-# define	APPEND	4
+# define INPUT		1
+# define OUTPUT		2
+# define HEREDOC	3
+# define APPEND		4
 
 typedef struct s_cmd
 {
@@ -74,14 +74,9 @@ void	main_pipe(t_ms_info *cmd_info, char **env);
 void	dup_setting(t_cmd *cmd);
 
 void	access_check(t_cmd *cmd, char **path);
-void	ms_execute_cmd(char **args, char **envp);
-void	ms_child_execve(t_cmd *cmd, t_ms_info *info);
-void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid);
-void	ms_wait_child(t_ms_info *info, pid_t *pid);
 void	ms_run_input(t_ms_info *info, char **env);
 
 int		ms_check_pipe(char *input);
-// void	ms_check_cmd(t_ms_info *info, t_cmd *cmd);
 void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp);
 
 char	**find_path(char **envp);

@@ -3,19 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:30 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 17:15:34 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/14 14:45:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MS_ENV_H
 # define MS_ENV_H
 
-#include "../hash/ms_hash.h"
-#include "../minishell.h"
-
-
+# include "../hash/ms_hash.h"
+# include "../minishell.h"
 
 #endif
