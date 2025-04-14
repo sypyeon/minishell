@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:38:00 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/09 17:58:43 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/14 17:36:09 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,12 @@
 # define MS_BUILTIN_H
 
 # include "../libft/libft.h"
+# include "./hash/ms_hash.h"
 
-int		ms_builtin_cd(char *path);
-void 	ms_builtin_pwd();
+int		ms_builtin_cd(t_hash *hash, char *command);
+void	ms_builtin_pwd(t_hash *hash);
+void	ms_builtin_unset(t_hash *hash, char **path);
+void	ms_builtin_export(t_hash *hash, char **path);
+void ms_builtin_env(t_hash *hash);
+
 #endif

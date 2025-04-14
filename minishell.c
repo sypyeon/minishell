@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 22:07:44 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/14 18:58:00 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,27 +149,24 @@ int	ms_is_empty(char *input)
 	return (1);
 }
 
-void	ms_prompt_loop(char **envp)
+void	ms_prompt_loop(t_hash *hash)
 {
     char		*input;
 	t_ms_info	*info;
-
+	
 	info = (t_ms_info *)ft_calloc(sizeof(t_ms_info), 1);
 	while (1)
 	{
 		input = readline("minishell$ ");
 		ft_bzero(info, sizeof(t_ms_info));
 		if (!input || !ms_strcmp(input, "exit"))
-		{
-			printf("\n");
 			break ;
-		}
 		else if (!ms_is_empty(input))
 		{
 			add_history(input);
-			ms_cmd_info_init(info, input, envp);
-			// ms_print_info(info);
-			ms_run_input(info, envp);
+			ms_cmd_info_init(info, input, \
+			&(hash->hash_table[get_index("PATH")].head->value));
+			ms_run_input(info, hash);
 		}
 		ft_bzero(info, sizeof(t_ms_info));
 		free(input);
@@ -179,13 +176,11 @@ void	ms_prompt_loop(char **envp)
 
 int main(int ac, char **av, char **envp)
 {
-	char	**parse_env;
 	t_hash	hash;
 
 	(void)ac;
 	(void)av;
 	init_hash(envp, &hash);
-	parse_env = change_hash(hash);
-	ms_prompt_loop(parse_env);
+	ms_prompt_loop(&hash);
     return 0;
 }

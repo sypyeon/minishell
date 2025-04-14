@@ -6,17 +6,17 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:36:38 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/12 17:19:01 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/14 19:02:47 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
 
-void	ms_builtin_pwd()
+void	ms_builtin_pwd(t_hash *hash)
 {
 	char 	*curr_dir;
 	
-	curr_dir = getcwd(NULL, 0);
+	curr_dir = hash->hash_table[get_index("PWD")].head->value;
 	ft_putendl_fd(curr_dir, 1);
-	free(curr_dir);
+	return	;
 }

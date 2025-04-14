@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/13 22:08:02 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/14 18:56:40 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,96 +32,26 @@ void	access_check(t_cmd *cmd, char **path)
 	}
 }
 
-void	ms_execute_cmd(char **args, char **envp)
+int		builtin_check(t_ms_info	*info, t_hash *hash)
 {
-	pid_t	pid;
-
-	pid	= fork();
-	if (pid == 0)
-	{
-		if (execve(args[0], args, envp) == -1)
-		{
-			perror(args[0]);
-			exit(errno);
-		}
-	}
+	if (ms_strcmp(info->head->x_cmd[0], "cd") == 0)
+		ms_builtin_cd(hash, info->head->x_cmd[1]);
+	else if (ms_strcmp(info->head->x_cmd[0], "env") == 0)
+		ms_builtin_env(hash);
+	else if (ms_strcmp(info->head->x_cmd[0], "pwd") == 0)
+		ms_builtin_pwd(hash);
+	else if (ms_strcmp(info->head->x_cmd[0], "export") == 0)
+		ms_builtin_export(hash, info->head->x_cmd);
+	else if (ms_strcmp(info->head->x_cmd[0], "unset") == 0)
+		ms_builtin_unset(hash, info->head->x_cmd);
 	else
-		waitpid(pid, NULL, 0);
+		return (0);
+	return (1);
 }
 
-void	ms_child_execve(t_cmd *cmd, t_ms_info *info)
+void	ms_run_input(t_ms_info *info, t_hash *hash)
 {
-	if (cmd->prev)
-	{
-		dup2(cmd->prev->pipe_fd[0], STDIN_FILENO);
-		close(cmd->prev->pipe_fd[0]);
-		close(cmd->prev->pipe_fd[1]);
-	}
-	else
-		dup2(cmd->in_fd, STDIN_FILENO);
-	close(cmd->in_fd);
-	if (cmd->next)
-	{
-		dup2(cmd->pipe_fd[1], STDOUT_FILENO);
-		close(cmd->pipe_fd[0]);
-		close(cmd->pipe_fd[1]);
-	}
-	else
-		dup2(cmd->out_fd, STDOUT_FILENO);
-	close(cmd->out_fd);
-	if (execve(cmd->x_cmd[0], cmd->x_cmd, info->envp) == -1)
-	{
-		perror(cmd->x_cmd[0]);
-		ms_free_info(info);
-		exit(errno);
-	}
-}
-
-void	ms_cmd_child(t_cmd *cmd, t_ms_info *info, pid_t *pid)
-{
-	int	i;
-
-	i = 0;
-	while (cmd)
-	{
-		if (cmd->next)
-			pipe(cmd->pipe_fd);
-		pid[i] = fork();
-		if (pid[i] == 0)
-		{
-			free(pid);
-			ms_child_execve(cmd, info);
-		}
-		if (cmd->prev)
-		{
-			close(cmd->prev->pipe_fd[0]);
-			close(cmd->prev->pipe_fd[1]);
-		}
-		cmd = cmd->next;
-		i++;
-	}
-}
-
-void	ms_wait_child(t_ms_info *info, pid_t *pid)
-{
-	int	i;
-
-	i = 0;
-	while (i < info->size)
-	{
-		waitpid(pid[i], NULL, 0);
-		i++;
-	}
-}
-
-void	ms_run_input(t_ms_info *info, char **env)
-{
-	// pid_t	*pid;
-
-	// pid = (pid_t *)ft_calloc(sizeof(pid_t), info->size);
-	// ms_check_cmd(info->head);
 	access_check(info->head, info->path);
-	main_pipe(info, env);
-	// ms_cmd_child(info->head, info, pid);
-	// ms_wait_child(info, pid);
+	if (builtin_check(info, hash) == 0)
+		main_pipe(info, change_hash(*hash));
 }

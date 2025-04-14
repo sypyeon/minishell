@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 21:13:07 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 21:14:37 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/14 18:59:21 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,12 @@ typedef struct s_hash
 	int			size;
 }	t_hash;
 
+int			get_index(char *key);
 void		init_hash(char **env, t_hash *hash);
-char		**change_hash(t_hash hash);
-void		free_split(char **temp);
 t_hash_node	*get_new_node(char *key, char *value);
 void		list_add_back(t_hash_list *hash_list, t_hash_node *new_node);
+char		**change_hash(t_hash hash);
+void		free_split(char **temp);
+void		free_hash(t_hash *hash);
 
 #endif
