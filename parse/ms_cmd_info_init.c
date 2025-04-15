@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 16:47:09 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/15 15:40:13 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,15 +53,14 @@ char	*ms_convert_tab_to_space(char *str)
 	return (str);
 }
 
-void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
+void	ms_cmd_info_init(t_ms_info *info, char *input, char *path)
 {
 	int		i;
 	t_cmd	*cmd;
 
 	input = ms_convert_tab_to_space(input);
 	input = set_env_val_if_dollar_sign(input);
-	info->path = find_path(envp);
-	info->envp = envp;
+	info->path = ft_split(path, ':');
 	info->size = ms_check_pipe(input) + 1;
 	info->args = ms_split(input, '|');
 	if (!info->args)

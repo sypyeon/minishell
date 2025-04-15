@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 16:38:46 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 15:45:52 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/14 18:40:21 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,4 +22,26 @@ void	free_split(char **temp)
 	while (temp[++i])
 		free(temp[i]);
 	free(temp);
+}
+
+void	free_hash(t_hash *hash)
+{
+	int	i;
+	t_hash_node	*cur;
+	t_hash_node	*temp;
+
+	i = 0;
+	while (i < HASH_SIZE)
+	{
+		cur = hash->hash_table[i].head;
+		while (cur != NULL)
+		{
+			temp = cur;
+			cur = cur->next;
+			free(temp->key);
+			free(temp->value);
+			free(temp);
+		}
+		i++;
+	}
 }

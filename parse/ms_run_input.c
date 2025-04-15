@@ -3,14 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 15:50:13 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/15 15:34:44 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int		builtin_check(t_ms_info	*info, t_hash *hash)
+{
+	if (ms_strcmp(info->head->x_cmd[0], "cd") == 0)
+		ms_builtin_cd(hash, info->head->x_cmd[1]);
+	else if (ms_strcmp(info->head->x_cmd[0], "env") == 0)
+		ms_builtin_env(hash);
+	else if (ms_strcmp(info->head->x_cmd[0], "pwd") == 0)
+		ms_builtin_pwd(hash);
+	else if (ms_strcmp(info->head->x_cmd[0], "export") == 0)
+		ms_builtin_export(hash, info->head->x_cmd);
+	else if (ms_strcmp(info->head->x_cmd[0], "unset") == 0)
+		ms_builtin_unset(hash, info->head->x_cmd);
+	else if (ms_strcmp(info->head->x_cmd[0], "echo") == 0)
+		ms_builtin_echo(hash, info->head->x_cmd[1]);
+	else if (ms_strcmp(info->head->x_cmd[0], "exit") == 0)
+		ms_builtin_exit(hash);
+	else
+		return (0);
+	return (1);
+}
 
 void	access_check(t_cmd *cmd, char **path)
 {
@@ -32,8 +53,12 @@ void	access_check(t_cmd *cmd, char **path)
 	}
 }
 
-void	ms_run_input(t_ms_info *info, char **env)
+void	ms_run_input(t_ms_info *info, t_hash *hash)
 {
+	int	builtin_flag;
+
+	builtin_flag = builtin_check(info, hash);
 	access_check(info->head, info->path);
-	main_pipe(info, env);
+	if (builtin_flag == 0)
+		main_pipe(info, hash);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_handle_redirection.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 16:13:55 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/15 15:36:43 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

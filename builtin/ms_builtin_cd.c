@@ -3,24 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_cd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/14 14:48:08 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/15 15:35:16 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
 #include "ms_builtin.h"
-#include <stdio.h>
+#include "./env/ms_env.h"
 
-int	ms_builtin_cd(char *command)
+int ms_builtin_cd(t_hash *hash, char *command)
 {
 	char	*error_char;
 
 	error_char = NULL;
 	if (chdir(command) == 0)
-		return (1);
+		return (set_path(hash, "PWD", getcwd(NULL, 0)), 1);
 	else
 	{
 		perror(error_char);

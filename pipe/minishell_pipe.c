@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell_pipe.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 21:58:15 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/14 18:59:27 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,16 +29,17 @@ static void	pipe_close(t_cmd *cmd)
 	}
 }
 
-static void	process(t_cmd *cmd, char **env)
+static void	process(t_cmd *cmd, t_hash *hash)
 {
-	if (execve(cmd->x_cmd[0], cmd->x_cmd, env) == -1)
+	if (execve(cmd->x_cmd[0], cmd->x_cmd, change_hash(*hash)) == -1)
 	{
 		write(2, "Error\n", 7);
+		free_hash(hash);
 		exit(1);
 	}
 }
 
-static void	pipe_process(t_ms_info *cmd_info, char **env)
+static void	pipe_process(t_ms_info *cmd_info, t_hash *hash)
 {
 	t_cmd	*cmd;
 
@@ -51,7 +52,7 @@ static void	pipe_process(t_ms_info *cmd_info, char **env)
 		{
 			dup_setting(cmd);
 			pipe_close(cmd_info->head);
-			process(cmd, env);
+			process(cmd, hash);
 		}
 		else
 		{
@@ -66,11 +67,11 @@ static void	pipe_process(t_ms_info *cmd_info, char **env)
 	pipe_close(cmd);
 }
 
-void	main_pipe(t_ms_info *cmd_info, char **env)
+void	main_pipe(t_ms_info *cmd_info, t_hash *hash)
 {
 	t_cmd	*cmd;
 
-	pipe_process(cmd_info, env);
+	pipe_process(cmd_info, hash);
 	cmd = cmd_info->head;
 	while (cmd != NULL)
 	{
