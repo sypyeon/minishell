@@ -1,0 +1,79 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
+/*   Updated: 2025/04/14 16:47:09 by sipyeon          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+static t_cmd	*new_cmd(char **input)
+{
+	t_cmd	*new;
+
+	new = (t_cmd *)ft_calloc(sizeof(t_cmd), 1);
+	if (!new)
+		return (NULL);
+	new->args = input;
+	return (new);
+}
+
+static void	cmd_add_back(t_ms_info *list, t_cmd *new)
+{
+	if (!list->head)
+		list->head = new;
+	else
+	{
+		list->tail->next = new;
+		new->prev = list->tail;
+	}
+	list->tail = new;
+}
+
+char	*ms_convert_tab_to_space(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (ms_is_quote(str[i]))
+			i = ms_next_quote(str, i);
+		if (str[i] == '\0')
+			return (str);
+		if (str[i] == '\t')
+			str[i] = ' ';
+		i++;
+	}
+	return (str);
+}
+
+void	ms_cmd_info_init(t_ms_info *info, char *input, char **envp)
+{
+	int		i;
+	t_cmd	*cmd;
+
+	input = ms_convert_tab_to_space(input);
+	input = set_env_val_if_dollar_sign(input);
+	info->path = find_path(envp);
+	info->envp = envp;
+	info->size = ms_check_pipe(input) + 1;
+	info->args = ms_split(input, '|');
+	if (!info->args)
+		return (perror(""));
+	i = 0;
+	while (i < info->size)
+	{
+		cmd = new_cmd(ms_split(info->args[i], ' '));
+		info->args[i] = ms_redir_check(info->args[i], cmd);
+		info->args[i] = ft_strtrim(info->args[i], " \t");
+		cmd->x_cmd = ms_split(info->args[i], ' ');
+		cmd_add_back(info, cmd);
+		i++;
+	}
+}

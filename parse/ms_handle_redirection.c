@@ -1,107 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
+/*   ms_handle_redirection.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 18:10:15 by seungsch         ###   ########.fr       */
+/*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
+/*   Updated: 2025/04/15 15:36:43 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
-
-// void	ms_check_cmd(t_ms_info *info, t_cmd *cmd)
-// {
-// 	while (cmd)
-// 	{
-// 		ms_redirection_check(cmd);
-// 		ms_heredoc_check(cmd);
-// 		cmd = cmd->next;
-// 	}
-// }
-
-static t_cmd	*new_cmd(char **input)
-{
-	t_cmd	*new;
-
-	new = (t_cmd *)ft_calloc(sizeof(t_cmd), 1);
-	if (!new)
-		return (NULL);
-	new->args = input;
-	return (new);
-}
-
-static void	cmd_add_back(t_ms_info *list, t_cmd *new)
-{
-	if (!list->head)
-		list->head = new;
-	else
-	{
-		list->tail->next = new;
-		new->prev = list->tail;
-	}
-	list->tail = new;
-}
-
-int	ms_is_in_redir(char *str, int index)
-{
-	if (str[index] == '<')
-	{
-		index++;
-		if (str[index] != '<')
-			return (INPUT);
-		if (str[index] == '<')
-		{
-			index++;
-			if (str[index] == '<')
-				return (-1);
-			else
-				return (HEREDOC);
-		}
-	}
-	return (0);
-}
-
-int	ms_is_out_redir(char *str, int index)
-{
-	if (str[index] == '>')
-	{
-		index++;
-		if (str[index] != '>')
-			return (OUTPUT);
-		if (str[index] == '>')
-		{
-			index++;
-			if (str[index] == '>')
-				return (-1);
-			else
-				return (APPEND);
-		}
-	}
-	return (0);
-}
-
-int	ms_is_redir(char *str, int index)
-{
-	int	redir;
-
-	redir = ms_is_in_redir(str, index);
-	if (redir != 0)
-		return (redir);
-	redir = ms_is_out_redir(str, index);
-	if (redir != 0)
-		return (redir);
-	return (0);
-}
+#include <minishell.h>
 
 int	ms_valid_redir(char *str)
 {
 	int	i;
 	int	redir;
 	int	redir_count;
-	
+
 	if (!str)
 		return (-1);
 	i = 0;
@@ -111,6 +27,8 @@ int	ms_valid_redir(char *str)
 		if (ms_is_quote(str[i]))
 			i = ms_next_quote(str, i);
 		redir = ms_is_redir(str, i);
+		if (redir == -1)
+			return (-1);
 		if (redir != 0)
 			redir_count++;
 		i++;
@@ -201,46 +119,4 @@ char	*ms_redir_check(char *arg, t_cmd *cmd)
 		return (new_arg);
 	}
 	return (arg);
-}
-
-char	*ms_convert_tab_to_space(char *str)
-{
-	int i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (ms_is_quote(str[i]))
-			i = ms_next_quote(str, i);
-		if (str[i] == '\0')
-			return (str);
-		if (str[i] == '\t')
-			str[i] = ' ';
-		i++;
-	}
-	return (str);
-}
-
-void	ms_cmd_info_init(t_ms_info *info, char *input, char *path)
-{
-	int		i;
-	t_cmd	*cmd;
-
-	input = ms_convert_tab_to_space(input);
-	input = set_env_val_if_dollar_sign(input);
-	info->path = ft_split(path, ':');
-	info->size = ms_check_pipe(input) + 1;
-	info->args = ms_split(input, '|');
-	if (!info->args)
-		return (perror(""));
-	i = 0;
-	while (i < info->size)
-	{
-		cmd = new_cmd(ms_split(info->args[i], ' '));
-		info->args[i] = ms_redir_check(info->args[i], cmd);
-		info->args[i] = ft_strtrim(info->args[i], " \t");
-		cmd->x_cmd = ms_split(info->args[i], ' ');
-		cmd_add_back(info, cmd);
-		i++;
-	}
 }

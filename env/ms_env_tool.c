@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/14 19:36:40 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/15 15:36:23 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,8 @@ void	case_handling(t_hash_list *list, t_hash_node *prev, t_hash_node *cur)
 
 void	add_path(t_hash *hash, char *path)
 {
-	char **parse_path;
-	
+	char	**parse_path;
+
 	if (ft_strchr(path, '=') != 0)
 	{
 		parse_path = ft_split(path, '=');
