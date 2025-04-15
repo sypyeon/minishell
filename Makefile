@@ -27,8 +27,8 @@ PIPEX_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PIPEX_SRC:.c=.o))
 BUILTIN_DIR	=	./builtin
 BUILTIN_SRC =	ms_builtin_cd.c	ms_builtin_pwd.c \
 				ms_builtin_export.c ms_builtin_unset.c \
-				ms_builtin_env.c	\
-# 				ms_builtin_echo.c ms_builtin_exit.c ms_builtin.c
+				ms_builtin_env.c ms_builtin_echo.c \
+ 				ms_builtin_exit.c
 BUILTIN_OBJ	=	$(addprefix $(OBJS_DIR)/, $(BUILTIN_SRC:.c=.o))
 
 ENV_DIR 	=	./env

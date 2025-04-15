@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 18:58:00 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/14 20:43:25 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,13 +159,11 @@ void	ms_prompt_loop(t_hash *hash)
 	{
 		input = readline("minishell$ ");
 		ft_bzero(info, sizeof(t_ms_info));
-		if (!input || !ms_strcmp(input, "exit"))
-			break ;
-		else if (!ms_is_empty(input))
+		if (!ms_is_empty(input))
 		{
 			add_history(input);
 			ms_cmd_info_init(info, input, \
-			&(hash->hash_table[get_index("PATH")].head->value));
+			(hash->hash_table[get_index("PATH")].head->value));
 			ms_run_input(info, hash);
 		}
 		ft_bzero(info, sizeof(t_ms_info));
