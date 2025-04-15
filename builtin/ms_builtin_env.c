@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:55:58 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/14 19:01:58 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/15 15:42:57 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,10 @@ void ms_builtin_env(t_hash *hash)
 	i = 0;
 	parse_env = change_hash(*hash);
 	while (parse_env[i] != NULL)
+	{
 		ft_putendl_fd(parse_env[i], 1);
+		i++;
+	}
 	free_split(parse_env);
 	return ;
 }

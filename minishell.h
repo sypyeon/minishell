@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 15:30:43 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/15 15:41:05 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,6 @@ typedef struct s_ms_info
 {
 	int		size;
 	char	**args;
-	char	**envp;
 	char	**path;
 	t_cmd	*head;
 	t_cmd	*tail;
@@ -78,8 +77,7 @@ void	access_check(t_cmd *cmd, char **path);
 void	ms_run_input(t_ms_info *info, t_hash *hash);
 
 int		ms_check_pipe(char *input);
-// void	ms_check_cmd(t_ms_info *info, t_cmd *cmd);
-void	ms_cmd_info_init(t_ms_info *info, char *input, char *envp);
+void	ms_cmd_info_init(t_ms_info *info, char *input, char *path);
 
 char	**find_path(char **envp);
 
