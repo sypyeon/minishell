@@ -3,132 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 20:43:25 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/15 16:09:03 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-char	**find_path(char **envp)
-{
-	int		i;
-	char	*path;
-	char	**path_split;
-
-	i = 0;
-	while (envp[i])
-	{
-		if (ms_strcmp(envp[i], "PATH=") == envp[i][5])
-			path = ft_substr(envp[i], 5, ft_strlen(envp[i]));
-		i++;
-	}
-	path_split = ft_split(path, ':');
-	free(path);
-	return (path_split);
-}
-
-int	ms_arg_count(char *s)
-{
-	int	i;
-	int	ac;
-
-	if (!s)
-		return (0);
-	i = 0;
-	ac = 0;
-	while (s[i])
-	{
-		while (s[i] == ' ' || s[i] == '\t')
-			i++;
-		if (s[i] == '\0')
-			break ;
-		ac++;
-		if (ms_is_quote(s[i]))
-			i = ms_next_quote(s, i);
-		if (ms_is_quote(s[i]))
-			i++;
-		else
-		{
-			while (s[i] && !ms_is_blank(s[i + 1]) && !ms_is_quote(s[i]))
-				i++;
-		}
-	}
-	return (ac);
-}
-
-char	**ms_split_cmd(char *input)
-{
-	char	**cmd;
-	char	*result;
-	int		i;
-	int		j;
-	int		start;
-
-	cmd = (char **)malloc(sizeof(char *) * (ms_arg_count(input) + 1));
-	if (!cmd)
-		return (NULL);
-	if (!input)
-		return (NULL);
-	i = 0;
-	j = 0;
-	while (input[i])
-	{
-		while (ms_is_blank(input[i]))
-			i++;
-		if (input[i] == '\0')
-			break;
-		start = i;
-		if (ms_is_quote(input[i]))
-		{
-			i = ms_next_quote(input, i);
-			if (input[i] == '\0')
-				break;
-			result = ms_strdup_range(input, start, i);
-			if (ms_is_quote(input[i]))
-				i++;
-		}
-		else
-		{
-			while (input[i] && input[i] != ' ' && input[i] != '\t' && input[i] != '\'' && input[i] != '\"')
-				i++;
-			result = ms_strdup_range(input, start, i);
-		}
-		cmd[j] = result;
-		j++;
-	}
-	cmd[j] = NULL;
-	return (cmd);
-}
-
-int	ms_skip_quote(char *str, char quote, int i)
-{
-	i++;
-	if (!str[i])
-		return (i);
-	while (str[i])
-	{
-		if (str[i] == quote)
-			break ;
-		i++;
-	}
-	return (i);
-}
-
-void	ms_is_input_redirection(t_cmd *cmd)
-{
-	int	i;
-
-	i = 0;
-	while (cmd->args[i])
-	{
-		if (ms_strcmp(cmd->args[i], "<"))
-			cmd->in_fd = 1;
-		i++;
-	}
-}
 
 int	ms_is_blank(char c)
 {

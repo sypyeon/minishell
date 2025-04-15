@@ -6,11 +6,16 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 16:35:07 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/15 16:31:21 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	ms_is_upper(int c)
+{
+	return ('A' <= c && c <= 'Z');
+}
 
 int	ms_strcmp(char *str, char *cmp)
 {

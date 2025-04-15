@@ -6,16 +6,11 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 15:49:13 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/15 16:51:03 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-static int	ms_is_upper(int c)
-{
-	return ('A' <= c && c <= 'Z');
-}
 
 static int	ms_skip_single_quote(char *str, int i)
 {
@@ -58,7 +53,6 @@ static char	*ms_replace_env_str(char *str, char *env, int env_i)
 	temp = ms_strdup_range(str, 0, env_i);
 	result_temp = ft_strjoin(temp, env);
 	free(temp);
-	// free(env);
 	env_i++;
 	while (ms_is_upper(str[env_i]))
 			env_i++;
@@ -69,25 +63,48 @@ static char	*ms_replace_env_str(char *str, char *env, int env_i)
 	return (result);
 }
 
-char	*set_env_val_if_dollar_sign(char *str)
+static int	ms_find_dollar_sign(char *str)
 {
-	int		i;
-	char	*env;
+	int	i;
 
 	i = 0;
 	while (str[i])
 	{
 		if (str[i] == '\'')
 			i = ms_skip_single_quote(str, i);
-		else if (str[i] == '$')
+		else if (str[i] == '\"')
 		{
-			env = ms_get_env(str, i);
-			if (!env)
-				break ;
-			str = ms_replace_env_str(str, env, i);
-			i = 0;
+			while (str[i])
+			{
+				i++;
+				if (str[i] == '$')
+					return (i);
+				if (str[i] == '\"')
+					break ;
+			}
 		}
+		if (str[i] == '$')
+			return (i);
 		i++;
+	}
+	return (-1);
+}
+
+char	*set_env_val_if_dollar_sign(char *str)
+{
+	int		dollar_sign;
+	char	*env;
+
+	dollar_sign = ms_find_dollar_sign(str);
+	if (dollar_sign == -1)
+		return (str);
+	while (dollar_sign >= 0)
+	{
+		env = ms_get_env(str, dollar_sign);
+		if (!env)
+			break ;
+		str = ms_replace_env_str(str, env, dollar_sign);
+		dollar_sign = ms_find_dollar_sign(str);
 	}
 	return (str);
 }
