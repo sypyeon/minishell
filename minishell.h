@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 15:41:05 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/16 16:43:33 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@
 # include "./hash/ms_hash.h"
 # include <errno.h>
 # include <fcntl.h>
-# include <limits.h>
-# include <stdbool.h>
 # include <fcntl.h>
 # include <unistd.h>
 # include <stdio.h>
@@ -79,28 +77,8 @@ void	ms_run_input(t_ms_info *info, t_hash *hash);
 int		ms_check_pipe(char *input);
 void	ms_cmd_info_init(t_ms_info *info, char *input, char *path);
 
-char	**find_path(char **envp);
-
 void	ms_free_node(t_cmd *cmd);
 void	ms_free_info(t_ms_info *info);
 void	ms_close_fd(t_cmd *node);
-
-int		ms_is_in_redir(char *str, int index);
-int		ms_is_out_redir(char *str, int index);
-int		ms_is_redir(char *str, int index);
-
-char	*ms_redir_check(char *arg, t_cmd *cmd);
-
-int		ms_strcmp(char *str, char *cmp);
-int		ms_is_quote(char c);
-int		ms_next_quote(char *line, int i);
-int		ms_check_pipe(char *input);
-
-int		ms_is_blank(char c);
-
-char	*ms_strdup_range(char *str, int start, int end);
-char	**ms_split(char *to_split, char delimiter);
-
-char	*set_env_val_if_dollar_sign(char *str);
 
 #endif

@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 15:40:13 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/16 15:28:46 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include "parse.h"
 
 static t_cmd	*new_cmd(char **input)
 {
@@ -70,6 +71,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, char *path)
 	{
 		cmd = new_cmd(ms_split(info->args[i], ' '));
 		info->args[i] = ms_redir_check(info->args[i], cmd);
+		ms_apply_redirection(cmd);
 		info->args[i] = ft_strtrim(info->args[i], " \t");
 		cmd->x_cmd = ms_split(info->args[i], ' ');
 		cmd_add_back(info, cmd);
