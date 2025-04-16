@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/15 15:36:23 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/16 23:07:29 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ void	set_path(t_hash *hash, char *key, char *value)
 		if (ms_strcmp(cur->key, key) == 0)
 		{
 			tmp_value = cur->value;
-			cur->value = value;
+			cur->value = ft_strdup(value);
 			free(tmp_value);
 			return ;
 		}
@@ -103,7 +103,7 @@ void	del_path(t_hash *hash, char *key)
 			case_handling(list, prev, cur);
 			return ;
 		} 
-		cur = cur->next;
 		prev = cur;
+		cur = cur->next;
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 15:41:05 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/16 23:04:26 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define MINISHELL_H
 
 # include "./libft/libft.h"
+# include "./env/ms_env.h"
 # include "./builtin/ms_builtin.h"
 # include "./hash/ms_hash.h"
 # include <errno.h>
@@ -71,15 +72,13 @@ typedef struct s_ms_info
 int		ms_strcmp(char *str, char *cmp);
 void	main_pipe(t_ms_info *cmd_info, t_hash *hash);
 void	dup_setting(t_cmd *cmd);
-
+void	ms_run_input(t_ms_info *info, t_hash *hash);
+int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag);
 void	access_check(t_cmd *cmd, char **path);
 
-void	ms_run_input(t_ms_info *info, t_hash *hash);
 
 int		ms_check_pipe(char *input);
-void	ms_cmd_info_init(t_ms_info *info, char *input, char *path);
-
-char	**find_path(char **envp);
+void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash);
 
 void	ms_free_node(t_cmd *cmd);
 void	ms_free_info(t_ms_info *info);
@@ -101,6 +100,6 @@ int		ms_is_blank(char c);
 char	*ms_strdup_range(char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);
 
-char	*set_env_val_if_dollar_sign(char *str);
+char	*set_env_val_if_dollar_sign(char *str, t_hash *hash);
 
 #endif

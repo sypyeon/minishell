@@ -6,27 +6,29 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 15:34:44 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/16 23:44:25 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int		builtin_check(t_ms_info	*info, t_hash *hash)
+int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag)
 {
-	if (ms_strcmp(info->head->x_cmd[0], "cd") == 0)
-		ms_builtin_cd(hash, info->head->x_cmd[1]);
-	else if (ms_strcmp(info->head->x_cmd[0], "env") == 0)
+	if (flag == 1)
+		return (0);
+	if (ms_strcmp(cmd->x_cmd[0], "cd") == 0)
+		ms_builtin_cd(hash, cmd->x_cmd[1]);
+	else if (ms_strcmp(cmd->x_cmd[0], "env") == 0)
 		ms_builtin_env(hash);
-	else if (ms_strcmp(info->head->x_cmd[0], "pwd") == 0)
+	else if (ms_strcmp(cmd->x_cmd[0], "pwd") == 0)
 		ms_builtin_pwd(hash);
-	else if (ms_strcmp(info->head->x_cmd[0], "export") == 0)
-		ms_builtin_export(hash, info->head->x_cmd);
-	else if (ms_strcmp(info->head->x_cmd[0], "unset") == 0)
-		ms_builtin_unset(hash, info->head->x_cmd);
-	else if (ms_strcmp(info->head->x_cmd[0], "echo") == 0)
-		ms_builtin_echo(hash, info->head->x_cmd[1]);
-	else if (ms_strcmp(info->head->x_cmd[0], "exit") == 0)
+	else if (ms_strcmp(cmd->x_cmd[0], "export") == 0)
+		ms_builtin_export(hash, cmd->x_cmd);
+	else if (ms_strcmp(cmd->x_cmd[0], "unset") == 0)
+		ms_builtin_unset(hash, cmd->x_cmd);
+	else if (ms_strcmp(cmd->x_cmd[0], "echo") == 0)
+		ms_builtin_echo(hash, cmd->x_cmd);
+	else if (ms_strcmp(cmd->x_cmd[0], "exit") == 0)
 		ms_builtin_exit(hash);
 	else
 		return (0);
@@ -57,8 +59,10 @@ void	ms_run_input(t_ms_info *info, t_hash *hash)
 {
 	int	builtin_flag;
 
-	builtin_flag = builtin_check(info, hash);
-	access_check(info->head, info->path);
+	if (info->head->next != NULL)
+		builtin_flag = builtin_check(info->head, hash, 1);
+	else
+		builtin_flag = builtin_check(info->head, hash, 0);
 	if (builtin_flag == 0)
 		main_pipe(info, hash);
 }
