@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 19:18:07 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/16 16:43:33 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@
 # include "./hash/ms_hash.h"
 # include <errno.h>
 # include <fcntl.h>
-# include <limits.h>
-# include <stdbool.h>
 # include <fcntl.h>
 # include <unistd.h>
 # include <stdio.h>

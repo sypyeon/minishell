@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:08:35 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/14 16:08:47 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/16 21:31:59 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	ms_is_in_redir(char *str, int index)
 		index++;
 		if (str[index] != '<')
 			return (INPUT);
-		if (str[index] == '<')
+		else if (str[index] == '<')
 		{
 			index++;
 			if (str[index] == '<')

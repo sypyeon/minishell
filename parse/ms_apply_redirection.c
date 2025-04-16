@@ -1,35 +1,42 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minishell_utils.c                                  :+:      :+:    :+:   */
+/*   ms_apply_redirection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/14 15:51:35 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/16 16:41:01 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include "parse.h"
 
-void	init_params(t_cmd *cmd, char **args)
+void	ms_apply_redirection(t_cmd *cmd)
 {
-	int			i;
+	int		i;
+	int		redir;
+	char	*file_name;
 
-	i = 1;
-	while (args[i])
+	i = 0;
+	while (cmd->redir_info[i])
 	{
-		if (ms_strcmp(args[i], "<") == 0)
-			cmd->in_fd = open(args[i + 1], O_RDONLY);
-		else if (ms_strcmp(args[i], "<<") == 0)
+		redir = ms_is_redir(cmd->redir_info[i], 0);
+		file_name = ft_strtrim(cmd->redir_info[i], " <>");
+		printf("'%s'\n", file_name);
+		if (redir == INPUT)
+			cmd->in_fd = open(file_name, O_RDONLY);
+		else if (redir == HEREDOC)
 		{
 			cmd->here_doc = 1;
-			cmd->limiter = args[i + 1];
+			cmd->limiter = file_name;
 		}
-		if (ms_strcmp(args[i], ">") == 0)
-			cmd->out_fd = open(args[i + 1], O_WRONLY | O_CREAT | O_TRUNC);
-		else if (ms_strcmp(args[i], ">>") == 0)
-			cmd->out_fd = open(args[i + 1], O_WRONLY | O_CREAT | O_APPEND);
+		else if (redir == OUTPUT)
+			cmd->out_fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		else if (redir == APPEND)
+			cmd->out_fd = open(file_name, O_WRONLY | O_CREAT | O_APPEND, 0644);
+		free(file_name);
 		i++;
 	}
 }

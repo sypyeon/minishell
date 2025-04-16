@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 16:09:03 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/16 15:31:26 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ void	ms_prompt_loop(t_hash *hash)
 			(hash->hash_table[get_index("PATH")].head->value));
 			ms_run_input(info, hash);
 		}
-		ft_bzero(info, sizeof(t_ms_info));
 		free(input);
 	}
 	printf("exit\n");

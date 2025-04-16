@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 19:19:15 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/16 15:28:20 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,8 @@ int		ms_is_out_redir(char *str, int index);
 int		ms_is_redir(char *str, int index);
 
 char	*ms_redir_check(char *arg, t_cmd *cmd);
+
+void	ms_apply_redirection(t_cmd *cmd);
 
 int		ms_strcmp(char *str, char *cmp);
 int		ms_next_quote(char *line, int i);
