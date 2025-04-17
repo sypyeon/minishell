@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_handle_redirection.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/15 15:36:43 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/16 15:33:36 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
+#include "parse.h"
 
 int	ms_valid_redir(char *str)
 {
@@ -111,11 +112,9 @@ char	*ms_redir_check(char *arg, t_cmd *cmd)
 			trim_end = ms_find_redir_arg(new_arg, redir_idx + 1);
 			cmd->redir_info[i] = ms_strdup_range(new_arg, redir_idx, trim_end);
 			new_arg = ms_remove_redir(new_arg, trim_end);
-			ft_printf("%s\n", cmd->redir_info[i]);
 			i++;
 		}
 		cmd->redir_info[i] = NULL;
-		ft_printf("%s\n", new_arg);
 		return (new_arg);
 	}
 	return (arg);

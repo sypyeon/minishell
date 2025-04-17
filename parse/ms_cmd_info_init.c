@@ -6,11 +6,12 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/16 23:22:16 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/17 18:27:40 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include "parse.h"
 
 static t_cmd	*new_cmd(char **input)
 {
@@ -70,6 +71,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 	{
 		cmd = new_cmd(ms_split(info->args[i], ' '));
 		info->args[i] = ms_redir_check(info->args[i], cmd);
+		ms_apply_redirection(cmd);
 		info->args[i] = ft_strtrim(info->args[i], " \t");
 		cmd->x_cmd = ms_split(info->args[i], ' ');
 		cmd_add_back(info, cmd);

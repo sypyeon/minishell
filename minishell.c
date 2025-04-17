@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/16 18:01:54 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/17 18:25:45 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ void	ms_prompt_loop(t_hash *hash)
 			ms_cmd_info_init(info, input, hash);
 			ms_run_input(info, hash);
 		}
-		ft_bzero(info, sizeof(t_ms_info));
 		free(input);
 	}
 	printf("exit\n");
