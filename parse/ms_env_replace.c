@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/16 12:20:33 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/17 18:37:19 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	ms_skip_single_quote(char *str, int i)
 	return (i);
 }
 
-static char	*ms_get_env(char *str, int start)
+static char	*ms_get_env(char *str, int start, t_hash *hash)
 {
 	int		i;
 	char	*temp;
@@ -36,7 +36,7 @@ static char	*ms_get_env(char *str, int start)
 		while (ms_is_upper(str[i]))
 			i++;
 		temp = ms_strdup_range(str, start + 1, i);
-		env = getenv(temp);
+		env = get_path(hash, temp);
 		free(temp);
 		return (env);
 	}
@@ -91,7 +91,7 @@ static int	ms_find_dollar_sign(char *str)
 	return (-1);
 }
 
-char	*set_env_val_if_dollar_sign(char *str)
+char	*set_env_val_if_dollar_sign(char *str, t_hash *hash)
 {
 	int		dollar_sign;
 	char	*env;
@@ -101,7 +101,7 @@ char	*set_env_val_if_dollar_sign(char *str)
 		return (str);
 	while (dollar_sign >= 0)
 	{
-		env = ms_get_env(str, dollar_sign);
+		env = ms_get_env(str, dollar_sign, hash);
 		if (!env)
 			break ;
 		str = ms_replace_env_str(str, env, dollar_sign);

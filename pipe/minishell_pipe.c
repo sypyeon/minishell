@@ -6,11 +6,20 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/14 18:59:27 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/16 23:08:50 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static void parent_process(t_cmd *cmd)
+{
+	if (cmd->prev != NULL)
+	{
+		close(cmd->prev->pipe_fd[0]);
+		close(cmd->prev->pipe_fd[1]);
+	}
+}
 
 static void	pipe_close(t_cmd *cmd)
 {
@@ -29,8 +38,13 @@ static void	pipe_close(t_cmd *cmd)
 	}
 }
 
-static void	process(t_cmd *cmd, t_hash *hash)
+static void	process(t_cmd *cmd, t_hash *hash, int flag)
 {
+	if (flag == 1)
+	{
+		free_hash(hash);
+		exit(1);
+	}
 	if (execve(cmd->x_cmd[0], cmd->x_cmd, change_hash(*hash)) == -1)
 	{
 		write(2, "Error\n", 7);
@@ -42,7 +56,9 @@ static void	process(t_cmd *cmd, t_hash *hash)
 static void	pipe_process(t_ms_info *cmd_info, t_hash *hash)
 {
 	t_cmd	*cmd;
+	int		builtin_flag;
 
+	builtin_flag = 0;
 	cmd = cmd_info->head;
 	while (cmd != NULL)
 	{
@@ -52,16 +68,13 @@ static void	pipe_process(t_ms_info *cmd_info, t_hash *hash)
 		{
 			dup_setting(cmd);
 			pipe_close(cmd_info->head);
-			process(cmd, hash);
+			builtin_flag = builtin_check(cmd, hash, 0);
+			if (builtin_flag == 0)
+				access_check(cmd, cmd_info->path);
+			process(cmd, hash, builtin_flag);
 		}
 		else
-		{
-			if (cmd->prev != NULL)
-			{
-				close(cmd->prev->pipe_fd[0]);
-				close(cmd->prev->pipe_fd[1]);
-			}
-		}
+			parent_process(cmd);
 		cmd = cmd->next;
 	}
 	pipe_close(cmd);
