@@ -1,7 +1,7 @@
 CC			=	cc
 CFLAGS		=	-Wall -Wextra -Werror -g
 NAME		=	minishell
-INCLUDES	=	-I./includes -I.
+INCLUDES	=	-I./include -I./libft
 
 OBJS_DIR	=	./obj
 OBJS		=	$(SOURCES_OBJ)	\

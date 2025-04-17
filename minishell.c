@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/16 15:31:26 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/17 18:25:45 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,7 @@ void	ms_prompt_loop(t_hash *hash)
 		if (!ms_is_empty(input))
 		{
 			add_history(input);
-			ms_cmd_info_init(info, input, \
-			(hash->hash_table[get_index("PATH")].head->value));
+			ms_cmd_info_init(info, input, hash);
 			ms_run_input(info, hash);
 		}
 		free(input);
