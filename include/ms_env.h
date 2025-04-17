@@ -1,27 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ms_builtin.h                                       :+:      :+:    :+:   */
+/*   ms_env.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/04/09 10:38:00 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/17 01:03:25 by seungsch         ###   ########.fr       */
+/*   Created: 2025/04/13 15:40:30 by seungsch          #+#    #+#             */
+/*   Updated: 2025/04/17 18:41:45 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MS_BUILTIN_H
-# define MS_BUILTIN_H
+#ifndef MS_ENV_H
+# define MS_ENV_H
 
-# include "../libft/libft.h"
-# include "./hash/ms_hash.h"
+#include "ms_hash.h"
+#include "minishell.h"
 
-int		ms_builtin_cd(t_hash *hash, char *command);
-void	ms_builtin_pwd(t_hash *hash);
-void	ms_builtin_unset(t_hash *hash, char **path);
-void	ms_builtin_export(t_hash *hash, char **path);
-void 	ms_builtin_env(t_hash *hash);
-void	ms_builtin_echo(t_hash *hash, char *str);
-void	ms_builtin_exit(t_hash *hash);
+void	del_path(t_hash *hash, char *key);
+void	set_path(t_hash *hash, char *key, char *value);
+void	add_path(t_hash *hash, char *path);
+char	*get_path(t_hash *hash, char *key);
 
 #endif

@@ -6,17 +6,18 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/17 18:27:26 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/17 18:50:56 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include "./libft/libft.h"
-# include "./env/ms_env.h"
-# include "./builtin/ms_builtin.h"
-# include "./hash/ms_hash.h"
+# include "libft.h"
+# include "ms_env.h"
+# include "ms_builtin.h"
+# include "ms_hash.h"
+# include "ms_struct.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <fcntl.h>
@@ -39,33 +40,6 @@
 # define OUTPUT		2
 # define HEREDOC	3
 # define APPEND		4
-
-typedef struct s_cmd
-{
-	char			**x_cmd;
-	char			**args;
-	char			**redir_info;
-	pid_t			pid;
-	int				redir;
-	int				pipe_fd[2];
-	int				hd_pipe_fd[2];
-	int				in_fd;
-	int				out_fd;
-	int				here_doc;
-	int				append;
-	char			*limiter;
-	struct s_cmd	*next;
-	struct s_cmd	*prev;
-}				t_cmd;
-
-typedef struct s_ms_info
-{
-	int		size;
-	char	**args;
-	char	**path;
-	t_cmd	*head;
-	t_cmd	*tail;
-}				t_ms_info;
 
 int		ms_strcmp(char *str, char *cmp);
 void	main_pipe(t_ms_info *cmd_info, t_hash *hash);

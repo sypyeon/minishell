@@ -6,12 +6,12 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/16 21:52:30 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/17 18:42:04 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
-#include "./env/ms_env.h"
+#include "ms_env.h"
 
 int ms_builtin_cd(t_hash *hash, char *command)
 {
