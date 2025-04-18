@@ -50,7 +50,7 @@ HASH_OBJ	=	$(addprefix $(OBJS_DIR)/, $(HASH_SRC:.c=.o))
 PARSE_DIR	=	./parse
 PARSE_SRC	=	ms_check_redirection.c	ms_cmd_info_init.c		\
 				ms_env_replace.c		ms_handle_redirection.c	\
-				ms_quote_utils.c		ms_split.c				\
+				ms_identify_char.c		ms_split.c				\
 				ms_string_utils.c		ms_apply_redirection.c	\
 				ms_run_input.c
 PARSE_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PARSE_SRC:.c=.o))

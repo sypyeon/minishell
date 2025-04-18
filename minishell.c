@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/17 18:25:45 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/18 18:39:48 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,11 @@ void	ms_prompt_loop(t_hash *hash)
 	while (1)
 	{
 		input = readline("minishell$ ");
-		ft_bzero(info, sizeof(t_ms_info));
+		if (!input)
+		{
+			ft_printf("\n");
+			break ;
+		}
 		if (!ms_is_empty(input))
 		{
 			add_history(input);
@@ -48,6 +52,7 @@ void	ms_prompt_loop(t_hash *hash)
 			ms_run_input(info, hash);
 		}
 		free(input);
+		ft_bzero(info, sizeof(t_ms_info));
 	}
 	printf("exit\n");
 }

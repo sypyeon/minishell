@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/18 01:40:54 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/18 18:38:44 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,20 +18,23 @@
 # define HEREDOC	3
 # define APPEND		4
 
-# include "minishell.h"
+# include "ms_hash.h"
+# include "ms_struct.h"
 
 int		ms_is_blank(char c);
 int		ms_is_upper(int c);
+int		ms_is_lower(int c);
+int		ms_is_num(int c);
 int		ms_is_quote(char c);
+
 int		ms_is_in_redir(char *str, int index);
 int		ms_is_out_redir(char *str, int index);
 int		ms_is_redir(char *str, int index);
-
 char	*ms_redir_check(char *arg, t_cmd *cmd);
-
 void	ms_apply_redirection(t_cmd *cmd);
 
 int		ms_strcmp(char *str, char *cmp);
+int		ms_skip_single_quote(char *str, int i);
 int		ms_next_quote(char *line, int i);
 int		ms_check_pipe(char *input);
 

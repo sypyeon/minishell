@@ -3,24 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/17 18:37:19 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/18 19:10:08 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 #include "parse.h"
 
-static int	ms_skip_single_quote(char *str, int i)
+static int	ms_search_env_arg(char *str, int i)
 {
-	i++;
-	while (str[i] && str[i] != '\'')
-		i++;
-	if (str[i] == '\'')
-		i++;
-	return (i);
+	if (ms_is_lower(str[i]))
+	{
+		while (str[i] && !ms_is_blank(str[i]))
+			i++;
+		return (i);
+	}
+	else if (ms_is_upper(str[i]))
+	{
+		while (ms_is_upper(str[i]))
+			i++;
+		return (i);
+	}
+	else if (ms_is_num(str[i]))
+		return (i);
+	return (-1);
 }
 
 static char	*ms_get_env(char *str, int start, t_hash *hash)
@@ -32,9 +41,7 @@ static char	*ms_get_env(char *str, int start, t_hash *hash)
 	i = start;
 	if (str[i] == '$')
 	{
-		i++;
-		while (ms_is_upper(str[i]))
-			i++;
+		i = ms_search_env_arg(str, i + 1);
 		temp = ms_strdup_range(str, start + 1, i);
 		env = get_path(hash, temp);
 		free(temp);
