@@ -9,17 +9,17 @@ OBJS		=	$(SOURCES_OBJ)	\
 				$(HASH_OBJ)		\
 				$(PIPEX_OBJ)	\
 				$(PARSE_OBJ)	\
-				$(ENV_OBJ)
-
+				$(ENV_OBJ)		\
+				$(SIGNAL_OBJ)	
 # $(EXEC_OBJ)	\
 # $(UTILS_OBJ)	\
-# $(SIGNAL_OBJ)	\
+
 
 SOURCES		= 	minishell.c
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
 
 PIPEX_DIR	=	./pipe
-PIPEX_SRC	=	minishell_pipe.c minishell_dup.c 
+PIPEX_SRC	=	ms_pipe.c ms_pipe_dup.c ms_pipe_utils.c
 PIPEX_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PIPEX_SRC:.c=.o))
 
 BUILTIN_DIR	=	./builtin
@@ -55,14 +55,15 @@ PARSE_SRC	=	ms_check_redirection.c	ms_cmd_info_init.c		\
 				ms_run_input.c
 PARSE_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PARSE_SRC:.c=.o))
 
-# SIGNAL_DIR	=	./signal
-# SIGNAL_SRC	=	ms_signal.c	ms_signal_heredoc.c
-# SIGNAL_OBJ	=	$(addprefix $(OBJS_DIR)/, $(SIGNAL_SRC:.c=.o))
+SIGNAL_DIR	=	./signal
+SIGNAL_SRC	=	ms_signal_utils.c
+SIGNAL_OBJ	=	$(addprefix $(OBJS_DIR)/, $(SIGNAL_SRC:.c=.o))
 
 LIBFTDIR	=	./libft
 LIBFT		=	$(LIBFTDIR)/libft.a
 
-vpath %.c	$(BUILTIN_DIR) $(HASH_DIR) $(PIPEX_DIR) $(PARSE_DIR) $(ENV_DIR)
+vpath %.c	$(BUILTIN_DIR) $(HASH_DIR) $(PIPEX_DIR) $(PARSE_DIR) $(ENV_DIR)\
+			$(SIGNAL_DIR)
 
 all : $(NAME)
 

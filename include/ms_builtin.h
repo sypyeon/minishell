@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:38:00 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/17 18:50:07 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/19 16:54:21 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,15 @@
 
 # include "libft.h"
 # include "ms_hash.h"
+#include "ms_struct.h"
+#include "ms_env.h"
 
 int		ms_builtin_cd(t_hash *hash, char *command);
 void	ms_builtin_pwd(t_hash *hash);
 void	ms_builtin_unset(t_hash *hash, char **path);
 void	ms_builtin_export(t_hash *hash, char **path);
 void 	ms_builtin_env(t_hash *hash);
-void	ms_builtin_echo(char **str);
+void	ms_builtin_echo(t_hash *hash, char **str);
 void	ms_builtin_exit(t_hash *hash);
 
 #endif

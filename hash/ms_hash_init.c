@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 14:34:40 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 15:50:40 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/19 20:20:36 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,4 +68,7 @@ void	init_hash(char **env, t_hash *hash)
 		free(parse_env);
 		i++;
 	}
+	list_add_back(&(hash->hash_table[get_index(MS_EXIT_CODE)]),
+			get_new_node(ft_strdup(MS_EXIT_CODE), ft_strdup("")));
+	hash->size++;
 }

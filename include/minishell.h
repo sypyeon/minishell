@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/17 18:50:56 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/18 21:48:04 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include "ms_builtin.h"
 # include "ms_hash.h"
 # include "ms_struct.h"
+# include "ms_signal.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <fcntl.h>
@@ -47,6 +48,7 @@ void	dup_setting(t_cmd *cmd);
 void	ms_run_input(t_ms_info *info, t_hash *hash);
 int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag);
 void	access_check(t_cmd *cmd, char **path);
+void	exit_code_setting(t_hash *hash, int status);
 
 
 int		ms_check_pipe(char *input);

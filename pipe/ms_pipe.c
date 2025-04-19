@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minishell_pipe.c                                   :+:      :+:    :+:   */
+/*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/16 23:08:50 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/19 15:17:55 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,7 @@ static void	pipe_process(t_ms_info *cmd_info, t_hash *hash)
 		cmd->pid = fork();
 		if (cmd->pid == 0)
 		{
+			signal_unlock();
 			dup_setting(cmd);
 			pipe_close(cmd_info->head);
 			builtin_flag = builtin_check(cmd, hash, 0);
@@ -83,12 +84,15 @@ static void	pipe_process(t_ms_info *cmd_info, t_hash *hash)
 void	main_pipe(t_ms_info *cmd_info, t_hash *hash)
 {
 	t_cmd	*cmd;
+	int		status;
 
+	status = 0;
 	pipe_process(cmd_info, hash);
 	cmd = cmd_info->head;
 	while (cmd != NULL)
 	{
-		waitpid(cmd->pid, NULL, 0);
+		waitpid(cmd->pid, &status, 0);
 		cmd = cmd->next;
 	}
+	exit_code_setting(hash, status);
 }

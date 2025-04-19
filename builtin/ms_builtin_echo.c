@@ -6,14 +6,13 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 19:39:27 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/17 18:51:24 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/19 20:20:00 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ms_struct.h"
 #include "ms_builtin.h"
 
-void	ms_builtin_echo(char	**str)
+void	ms_builtin_echo(t_hash *hash, char	**str)
 {
 	int	i;
 
@@ -26,4 +25,5 @@ void	ms_builtin_echo(char	**str)
 			ft_putstr_fd(" ", 1);
 	}
 	ft_printf("\n");
+	set_path(hash, MS_EXIT_CODE, "0");
 }
