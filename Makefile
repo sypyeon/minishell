@@ -19,7 +19,7 @@ SOURCES		= 	minishell.c
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
 
 PIPEX_DIR	=	./pipe
-PIPEX_SRC	=	ms_pipe.c ms_pipe_dup.c ms_pipe_utils.c
+PIPEX_SRC	=	ms_pipe.c ms_pipe_dup.c ms_pipe_utils.c ms_pipe_heredoc.c
 PIPEX_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PIPEX_SRC:.c=.o))
 
 BUILTIN_DIR	=	./builtin
@@ -56,7 +56,7 @@ PARSE_SRC	=	ms_check_redirection.c	ms_cmd_info_init.c		\
 PARSE_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PARSE_SRC:.c=.o))
 
 SIGNAL_DIR	=	./signal
-SIGNAL_SRC	=	ms_signal_utils.c
+SIGNAL_SRC	=	ms_signal_utils.c ms_heredoc_sinal_utils.c
 SIGNAL_OBJ	=	$(addprefix $(OBJS_DIR)/, $(SIGNAL_SRC:.c=.o))
 
 LIBFTDIR	=	./libft

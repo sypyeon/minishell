@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/19 15:17:55 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/20 22:57:13 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,11 @@ static void parent_process(t_cmd *cmd)
 	{
 		close(cmd->prev->pipe_fd[0]);
 		close(cmd->prev->pipe_fd[1]);
+	}
+	if (cmd->hd_pipe_fd[0] != 0)
+	{
+		close(cmd->hd_pipe_fd[0]);
+		close(cmd->hd_pipe_fd[1]);
 	}
 }
 
@@ -33,6 +38,11 @@ static void	pipe_close(t_cmd *cmd)
 		{
 			close(cmd->pipe_fd[0]);
 			close(cmd->pipe_fd[1]);
+		}
+		if (cmd->hd_pipe_fd[0] != 0)
+		{
+			close(cmd->hd_pipe_fd[0]);
+			close(cmd->hd_pipe_fd[1]);
 		}
 		cmd = cmd->next;
 	}

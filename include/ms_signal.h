@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 18:22:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/18 20:17:56 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 00:33:59 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,6 @@ extern int	ms_signum;
 void	readline_signal_handel(void);
 void	signal_lock(void);
 void	signal_unlock(void);
+void	heredoc_signal(void);
 
 #endif

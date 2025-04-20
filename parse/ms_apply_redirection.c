@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_apply_redirection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/16 16:41:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/20 18:34:38 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	ms_apply_redirection(t_cmd *cmd)
 		{
 			cmd->here_doc = 1;
 			cmd->limiter = file_name;
+			ms_heredoc_process(cmd);
 		}
 		else if (redir == OUTPUT)
 			cmd->out_fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
