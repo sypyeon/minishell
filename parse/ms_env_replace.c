@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/19 21:08:30 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/20 17:43:35 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,6 +111,8 @@ char	*set_env_val_if_dollar_sign(char *input, t_hash *hash)
 	while (dollar_sign >= 0)
 	{
 		env = ms_get_env(input, dollar_sign, hash);
+		if (ms_is_quote(env[0]))
+			env = ft_strtrim(env, "\'\"");
 		input = ms_replace_env_str(input, env, dollar_sign);
 		dollar_sign = ms_find_dollar_sign(input);
 	}
