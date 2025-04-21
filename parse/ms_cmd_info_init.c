@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/20 20:17:18 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 17:54:53 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 	info->path = ft_split(get_path(hash, "PATH"), ':');
 	info->size = ms_check_pipe(input) + 1;
 	info->args = ms_split(input, '|');
+	free(input);
 	if (!info->args)
 		return (perror(""));
 	i = 0;

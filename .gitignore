@@ -3,3 +3,4 @@ obj
 test.c
 infile
 outfile
+readline.supp
