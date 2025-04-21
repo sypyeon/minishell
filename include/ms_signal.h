@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 18:22:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 00:33:59 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 17:44:14 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include "ms_env.h"
 # include <signal.h>
 
-extern int	ms_signum;
+extern int	g_ms_signum;
 
 void	readline_signal_handel(void);
 void	signal_lock(void);
