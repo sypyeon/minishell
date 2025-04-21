@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/20 22:57:13 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 19:04:05 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static void	process(t_cmd *cmd, t_hash *hash, int flag)
 	}
 	if (execve(cmd->x_cmd[0], cmd->x_cmd, change_hash(*hash)) == -1)
 	{
-		write(2, "Error\n", 7);
+		perror("execve");
 		free_hash(hash);
 		exit(1);
 	}
