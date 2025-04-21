@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/17 18:50:17 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/20 22:48:33 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag)
 	else if (ms_strcmp(cmd->x_cmd[0], "unset") == 0)
 		ms_builtin_unset(hash, cmd->x_cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "echo") == 0)
-		ms_builtin_echo(cmd->x_cmd);
+		ms_builtin_echo(hash, cmd->x_cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "exit") == 0)
 		ms_builtin_exit(hash);
 	else

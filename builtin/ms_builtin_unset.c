@@ -6,12 +6,11 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:24:15 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/17 18:42:16 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/19 20:20:24 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
-#include "ms_env.h"
 
 void	ms_builtin_unset(t_hash *hash, char **key)
 {
@@ -23,4 +22,5 @@ void	ms_builtin_unset(t_hash *hash, char **key)
 		del_path(hash, key[i]);
 		i++;
 	}
+	set_path(hash, MS_EXIT_CODE, "0");
 }

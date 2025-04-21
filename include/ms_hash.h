@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 21:13:07 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/16 23:02:47 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 18:01:59 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # define HASH_POW 31
 # define HASH_SIZE 53
+# define MS_EXIT_CODE "?"
 
 # include "../libft/libft.h"
 

@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 18:30:33 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/13 15:51:26 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/18 22:46:20 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,5 +50,6 @@ char	**change_hash(t_hash hash)
 		}
 		i++;
 	}
+	env[j] = NULL;
 	return (env);
 }
