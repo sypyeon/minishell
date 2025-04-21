@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 17:54:34 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 18:03:15 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ char	*get_path(t_hash *hash, char *key)
 	
 	if (key == NULL)
 		return ("");
-	if (ms_strcmp(key, "$0"))
-		return (ft_strdup("minishell"));
+	// if (ms_strcmp(key, "$0"))
+	// 	return (ft_strdup("minishell"));
 	list = &hash->hash_table[get_index(key)];
 	cur = list->head;
 	while (cur != NULL)
