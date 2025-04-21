@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/16 12:20:48 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/18 01:24:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,6 @@ char	*ms_remove_quote(char *str)
 
 char	**ms_split(char *to_split, char delimiter)
 {
-	int		i;
 	int		split_count;
 	char	**split;
 
@@ -110,6 +109,5 @@ char	**ms_split(char *to_split, char delimiter)
 		return (NULL);
  	split_count = ms_split_count(to_split, delimiter);
 	split = ms_split_line(to_split, delimiter, 0, 0, split_count);
-	i = 0;
 	return (split);
 }

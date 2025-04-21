@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_cd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/17 18:42:04 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/18 01:23:10 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,10 @@
 
 int ms_builtin_cd(t_hash *hash, char *command)
 {
-	char	*error_char;
+	// char	*error_char;
 	int		check_cwd;
 
-	error_char = NULL;
+	// error_char = NULL;
 	if (command == NULL)
 		check_cwd = chdir(get_path(hash, "HOME"));
 	else

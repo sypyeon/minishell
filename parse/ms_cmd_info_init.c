@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/17 18:27:40 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/20 17:40:13 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 	info->path = ft_split(get_path(hash, "PATH"), ':');
 	info->size = ms_check_pipe(input) + 1;
 	info->args = ms_split(input, '|');
+	free(input);
 	if (!info->args)
 		return (perror(""));
 	i = 0;

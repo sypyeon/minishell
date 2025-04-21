@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/17 18:50:56 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/18 01:40:35 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,12 @@
 # include "ms_struct.h"
 # include <errno.h>
 # include <fcntl.h>
-# include <fcntl.h>
 # include <unistd.h>
 # include <stdio.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
 # include <stdbool.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
 
@@ -35,11 +33,6 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 # include <signal.h>
-
-# define INPUT		1
-# define OUTPUT		2
-# define HEREDOC	3
-# define APPEND		4
 
 int		ms_strcmp(char *str, char *cmp);
 void	main_pipe(t_ms_info *cmd_info, t_hash *hash);
