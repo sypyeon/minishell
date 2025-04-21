@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/21 18:05:44 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 18:17:31 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	ms_prompt_loop(t_hash *hash)
 		if (!ms_is_empty(input))
 		{
 			add_history(input);
-			if (ms_strcmp(get_path(hash, MS_EXIT_CODE),"") == 0)
+			if (g_ms_signum != 0)
 				set_path(hash, MS_EXIT_CODE, ft_itoa(g_ms_signum + 128));
 			g_ms_signum = 0;
 			signal_lock();

@@ -3,4 +3,6 @@ obj
 test.c
 infile
 outfile
+minishell_guide
+output
 readline.supp
