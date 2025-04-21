@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 17:54:23 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 18:31:35 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,8 @@
 
 int ms_builtin_cd(t_hash *hash, char *command)
 {
-	// char	*error_char;
 	int		check_cwd;
 
-	// error_char = NULL;
 	if (command == NULL)
 		check_cwd = chdir(get_path(hash, "HOME"));
 	else
@@ -32,5 +30,6 @@ int ms_builtin_cd(t_hash *hash, char *command)
 	ft_putstr_fd("minishell: ", 2);
 	ft_putstr_fd("cd: ", 2);
 	ft_putendl_fd(strerror(errno), 2);
+	set_path(hash, MS_EXIT_CODE, "1");
 	return (0);
 }
