@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/20 18:34:38 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 19:48:21 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,7 @@ void	ms_apply_redirection(t_cmd *cmd)
 	while (cmd->redir_info[i])
 	{
 		redir = ms_is_redir(cmd->redir_info[i], 0);
-		file_name = ft_strtrim(cmd->redir_info[i], " <>");
-		printf("'%s'\n", file_name);
+		file_name = ft_strtrim(cmd->redir_info[i], " <>");;
 		if (redir == INPUT)
 			cmd->in_fd = open(file_name, O_RDONLY);
 		else if (redir == HEREDOC)

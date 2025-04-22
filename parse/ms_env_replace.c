@@ -3,37 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/20 17:43:35 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/22 18:08:15 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 #include "parse.h"
 
-static int	ms_search_env_arg(char *str, int i)
+static int    ms_search_env_arg(char *str, int i)
 {
-	if (ms_is_lower(str[i]))
-	{
-		while (str[i] && !ms_is_blank(str[i]))
-			i++;
-		return (i);
-	}
-	if (ms_is_upper(str[i]))
-	{
-		while (ms_is_upper(str[i]))
-			i++;
-		return (i);
-	}
-	if (ms_is_num(str[i]))
-		return (i + 1);
-	if ((str[i] == '_' && str[i + 1] != '_'))
-		return (i + 1);
-	if (str[i] == '?')
-		return (i + 1);
-	return (-1);
+    if ((str[i] == '_' && str[i + 1] != '_'))
+        return (i + 1);
+    if (str[i] == '?')
+        return (i + 1);
+    if (ms_is_num(str[i]))
+        return (i + 1);
+    if (!ms_is_blank(str[i]))
+    {
+        while (str[i] && !ms_is_blank(str[i]))
+            i++;
+        return (i);
+    }
+    return (-1);
 }
 
 static char	*ms_get_env(char *str, int start, t_hash *hash)

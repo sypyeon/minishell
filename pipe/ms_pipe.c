@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/20 22:57:13 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 20:00:49 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ static void	process(t_cmd *cmd, t_hash *hash, int flag)
 	}
 	if (execve(cmd->x_cmd[0], cmd->x_cmd, change_hash(*hash)) == -1)
 	{
-		write(2, "Error\n", 7);
+		perror("execve :");
 		free_hash(hash);
 		exit(1);
 	}

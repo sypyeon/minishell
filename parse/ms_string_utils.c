@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_string_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/18 18:36:27 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/21 21:18:20 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ms_strcmp(char *str, char *cmp)
 	int	i;
 
 	if (!str || !cmp)
-		return (0);
+		return (-1);
 	i = 0;
 	while (str[i] && cmp[i])
 	{

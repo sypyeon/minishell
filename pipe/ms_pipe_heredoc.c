@@ -6,11 +6,20 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 16:42:45 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 18:04:10 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/22 18:43:46 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+static void	ms_hd_pipe_close(t_cmd *cmd)
+{
+	if (cmd->hd_pipe_fd[0] != 0)
+	{
+		close (cmd->hd_pipe_fd[0]);
+		close (cmd->hd_pipe_fd[1]);
+	}
+}
 
 void	ms_heredoc_process(t_cmd *cmd)
 {
@@ -19,17 +28,18 @@ void	ms_heredoc_process(t_cmd *cmd)
 
 	in_dup = dup(STDIN_FILENO);
 	heredoc_signal();
-	if (cmd->hd_pipe_fd[0] != 0)
-	{
-		close (cmd->hd_pipe_fd[0]);
-		close (cmd->hd_pipe_fd[1]);
-	}
+	ms_hd_pipe_close(cmd);
 	pipe(cmd->hd_pipe_fd);
 	while (1)
 	{
 		heredoc_input = readline("> ");
-		if (ms_strcmp(heredoc_input, cmd->limiter) == 0 || g_ms_signum == SIGINT)
+		if (heredoc_input == NULL || g_ms_signum == SIGINT || \
+		ms_strcmp(heredoc_input, cmd->limiter) == 0)
+		{
+			ms_hd_pipe_close(cmd);
+			cmd->here_doc = -1;
 			break ;
+		}
 		write(cmd->hd_pipe_fd[1], heredoc_input, ft_strlen(heredoc_input));
 		write(cmd->hd_pipe_fd[1], "\n", 1);
 		free(heredoc_input);
