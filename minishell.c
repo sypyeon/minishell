@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/21 22:27:19 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/22 16:54:31 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,18 +34,15 @@ int	ms_is_empty(char *input)
 void	ms_prompt_loop(t_hash *hash)
 {
     char		*input;
-	t_ms_info	*info;
+	t_ms_info	info;
 	
 	while (1)
 	{
-		info = (t_ms_info *)ft_calloc(sizeof(t_ms_info), 1);
+		ft_bzero(&info, sizeof(t_ms_info));
 		readline_signal_handel();
 		input = readline("minishell$ ");
 		if (input == NULL)
-		{
-			ms_free_info(info);
-			ms_builtin_exit(hash);
-		}
+			ms_builtin_exit(hash, &info);
 		if (!ms_is_empty(input))
 		{
 			add_history(input);
@@ -53,10 +50,10 @@ void	ms_prompt_loop(t_hash *hash)
 				set_path(hash, MS_EXIT_CODE, ft_itoa(g_ms_signum + 128));
 			g_ms_signum = 0;
 			signal_lock();
-			ms_cmd_info_init(info, input, hash);
-			ms_run_input(info, hash);
+			ms_cmd_info_init(&info, input, hash);
+			ms_run_input(&info, hash);
 		}
-		ms_free_info(info);
+		ms_free_info(&info);
 	}
 	printf("exit\n");
 }

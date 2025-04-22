@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_apply_redirection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/20 18:34:38 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/22 23:44:50 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,12 @@ void	ms_apply_redirection(t_cmd *cmd)
 	char	*file_name;
 
 	i = 0;
+	if (!cmd->redir_info)
+		return ;
 	while (cmd->redir_info[i])
 	{
 		redir = ms_is_redir(cmd->redir_info[i], 0);
 		file_name = ft_strtrim(cmd->redir_info[i], " <>");
-		printf("'%s'\n", file_name);
 		if (redir == INPUT)
 			cmd->in_fd = open(file_name, O_RDONLY);
 		else if (redir == HEREDOC)

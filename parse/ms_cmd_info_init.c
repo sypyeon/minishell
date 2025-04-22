@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/21 17:54:53 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/22 18:41:47 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ static void	cmd_add_back(t_ms_info *list, t_cmd *new)
 		new->prev = list->tail;
 	}
 	list->tail = new;
+	new->next = NULL;
 }
 
 char	*ms_convert_tab_to_space(char *str)
@@ -58,24 +59,29 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 {
 	int		i;
 	t_cmd	*cmd;
+	char	*temp;
+	char	*trimed;
 
 	input = ms_convert_tab_to_space(input);
-	input = set_env_val_if_dollar_sign(input, hash);
 	info->path = ft_split(get_path(hash, "PATH"), ':');
 	info->size = ms_check_pipe(input) + 1;
 	info->args = ms_split(input, '|');
 	free(input);
 	if (!info->args)
-		return (perror(""));
+	return (perror(""));
 	i = 0;
 	while (i < info->size)
 	{
 		cmd = new_cmd(ms_split(info->args[i], ' '));
-		info->args[i] = ms_redir_check(info->args[i], cmd);
+		temp = ms_redir_check(info->args[i], cmd);
 		ms_apply_redirection(cmd);
-		info->args[i] = ft_strtrim(info->args[i], " \t");
-		cmd->x_cmd = ms_split(info->args[i], ' ');
+		trimed = ft_strtrim(temp, " \t");
+		cmd->x_cmd = ms_split(trimed, ' ');
+		ms_set_env_val(cmd, hash);
+		free(temp);
+		free(trimed);
 		cmd_add_back(info, cmd);
 		i++;
 	}
+	ms_free_split(info->args);
 }

@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/18 01:24:02 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/22 03:55:31 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,8 @@ char	*ms_strdup_range(char *str, int start, int end)
 	int		i;
 	char	*dup;
 
+	if (end - start < 1)
+		return (ft_strdup(""));
 	dup = (char *)malloc(sizeof(char) * (end - start + 1));
 	if (!dup)
 		return (NULL);
@@ -103,11 +105,9 @@ char	*ms_remove_quote(char *str)
 char	**ms_split(char *to_split, char delimiter)
 {
 	int		split_count;
-	char	**split;
 
 	if (!to_split)
 		return (NULL);
  	split_count = ms_split_count(to_split, delimiter);
-	split = ms_split_line(to_split, delimiter, 0, 0, split_count);
-	return (split);
+	return (ms_split_line(to_split, delimiter, 0, 0, split_count));
 }

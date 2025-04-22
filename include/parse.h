@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/18 18:38:44 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/22 18:39:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,6 @@ int		ms_check_pipe(char *input);
 char	*ms_strdup_range(char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);
 
-char	*set_env_val_if_dollar_sign(char *str, t_hash *hash);
+void	ms_set_env_val(t_cmd *cmd, t_hash *hash);
 
 #endif
