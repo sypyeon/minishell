@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_free_function.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:43:42 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/22 16:57:53 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 17:27:42 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,23 +27,16 @@ void    ms_free_split(char **split)
     free(split);
 }
 
-void    ms_free_cmd(t_cmd *cmd)
+void	ms_free_cmd(t_cmd *cmd)
 {
 	if (!cmd)
-		return ;
-    while (cmd)
-    {
-		if (cmd->x_cmd)
-       		ms_free_split(cmd->x_cmd);
-		if (cmd->args)
-      		ms_free_split(cmd->args);
-		if (cmd->redir_info)
-        	ms_free_split(cmd->redir_info);
-        if (cmd->limiter)
-            free(cmd->limiter);
-        cmd = cmd->next;
-    }
-	free(cmd);
+		return;
+	if (cmd->x_cmd)
+		ms_free_split(cmd->x_cmd);
+	if (cmd->args)
+		ms_free_split(cmd->args);
+	if (cmd->redir_info)
+		ms_free_split(cmd->redir_info);
 }
 
 void	ms_close_fd(t_cmd *cmd)
@@ -69,6 +62,7 @@ void	ms_free_info(t_ms_info *info)
 		to_free = cmd;
 		cmd = cmd->next;
 		ms_free_cmd(to_free);
+		free(to_free);
 	}
 	ms_free_split(info->path);
 }

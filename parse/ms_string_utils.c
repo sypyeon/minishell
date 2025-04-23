@@ -6,12 +6,12 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/18 18:36:27 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 17:53:05 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parse.h"
+#include "ms_parse.h"
 
 int	ms_strcmp(char *str, char *cmp)
 {
@@ -69,4 +69,25 @@ int	ms_check_pipe(char *input)
 		i++;
 	}
 	return (pipe_line);
+}
+
+char	**ms_split_dup(char **split)
+{
+	int		i;
+	char	**dup;
+
+	if (!split)
+		return (NULL);
+	i = 0;
+	while (split[i])
+		i++;
+	dup = (char **)ft_calloc(sizeof(char *), i + 1);
+	i = 0;
+	while (split[i])
+	{
+		dup[i] = ft_strdup(split[i]);
+		i++;
+	}
+	dup[i] = NULL;
+	return (dup);
 }

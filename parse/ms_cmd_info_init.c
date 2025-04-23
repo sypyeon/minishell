@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/22 18:41:47 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 17:46:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parse.h"
+#include "ms_parse.h"
 
 static t_cmd	*new_cmd(char **input)
 {
@@ -21,6 +21,8 @@ static t_cmd	*new_cmd(char **input)
 	if (!new)
 		return (NULL);
 	new->args = input;
+	new->prev = NULL;
+	new->next = NULL;
 	return (new);
 }
 
@@ -34,7 +36,6 @@ static void	cmd_add_back(t_ms_info *list, t_cmd *new)
 		new->prev = list->tail;
 	}
 	list->tail = new;
-	new->next = NULL;
 }
 
 char	*ms_convert_tab_to_space(char *str)

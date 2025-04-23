@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_apply_redirection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/22 23:44:50 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 17:46:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parse.h"
+#include "ms_parse.h"
 
 void	ms_apply_redirection(t_cmd *cmd)
 {

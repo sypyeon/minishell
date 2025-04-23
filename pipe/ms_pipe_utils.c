@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/20 22:37:03 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:10:14 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,19 @@
 
 void	exit_code_setting(t_hash *hash, int status)
 {
+	char	*code;
+
+	code = NULL;
 	if (WIFEXITED(status))
-		set_path(hash, MS_EXIT_CODE, ft_itoa(WEXITSTATUS(status)));
+	{
+		code = ft_itoa(WEXITSTATUS(status));
+		set_path(hash, MS_EXIT_CODE, code);
+	}
 	else if (WIFSIGNALED(status))
 	{
+		code = ft_itoa(128 + WTERMSIG(status));
 		write(STDOUT_FILENO, "\n", 1);
-		set_path(hash, MS_EXIT_CODE, ft_itoa(128 + WTERMSIG(status)));
+		set_path(hash, MS_EXIT_CODE, code);
 	}
+	free(code);
 }

@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/22 19:29:49 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 17:46:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parse.h"
+#include "ms_parse.h"
 
 static int	ms_search_env_arg(char *str, int i)
 {
@@ -41,11 +41,13 @@ static char	*ms_get_env(char *str, int start, t_hash *hash)
 	{
 		i = ms_search_env_arg(str, i + 1);
 		temp = ms_strdup_range(str, start + 1, i);
+		if (!temp)
+			return (NULL);
 		env = get_path(hash, temp);
 		free(temp);
 		return (env);
 	}
-	return (0);
+	return (NULL);
 }
 
 static char	*ms_replace_env_str(char *str, char *env, int env_i)
@@ -119,7 +121,6 @@ char	*ms_trim_and_replace(char *s1, char const *set)
 		i++;
 	}
 	new_str[i] = '\0';
-	free(s1);
 	return (new_str);
 }
 

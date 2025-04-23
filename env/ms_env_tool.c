@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_tool.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 18:47:53 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/23 17:09:05 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	set_path(t_hash *hash, char *key, char *value)
 {
 	t_hash_list *list;
 	t_hash_node *cur;
-	char	*tmp_value;
+	char		*tmp_value;
 	
 	if (key == NULL)
 		return ;
