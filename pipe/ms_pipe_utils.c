@@ -6,11 +6,12 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 18:10:14 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 21:22:10 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_hash.h"
+#include "ms_env.h"
 
 void	exit_code_setting(t_hash *hash, int status)
 {

@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 18:23:13 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 18:31:55 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,20 +58,6 @@ void	access_check(t_cmd *cmd, char **path)
 void	ms_run_input(t_ms_info *info, t_hash *hash)
 {
 	int	builtin_flag;
-	t_cmd *cmd;
-
-	cmd = info->head;
-	while (cmd != NULL)
-	{
-		if (cmd->x_cmd[0] == NULL)
-		{
-			ft_printf("SyntaxError : invalid syntax\n");
-			return ;
-		}
-		if (cmd->here_doc == -1)
-			return ;
-		cmd = cmd->next;
-	}
 	t_cmd *cmd;
 
 	cmd = info->head;

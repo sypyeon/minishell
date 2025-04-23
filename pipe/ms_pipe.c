@@ -6,12 +6,15 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 18:24:12 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 21:18:04 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_free.h"
+#include "ms_struct.h"
 #include "ms_parse.h"
+#include "ms_signal.h"
+#include <stdio.h>
 
 static void parent_process(t_cmd *cmd)
 {

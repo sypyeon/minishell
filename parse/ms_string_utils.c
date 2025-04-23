@@ -6,11 +6,10 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 18:23:21 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 21:40:10 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
 #include "ms_parse.h"
 
 int	ms_strcmp(char *str, char *cmp)
@@ -71,23 +70,18 @@ int	ms_check_pipe(char *input)
 	return (pipe_line);
 }
 
-char	**ms_split_dup(char **split)
+char	*ms_remove_quote(char *str)
 {
-	int		i;
-	char	**dup;
-
-	if (!split)
+	int		s_len;
+	char	*temp;
+	
+	if (!str)
 		return (NULL);
-	i = 0;
-	while (split[i])
-		i++;
-	dup = (char **)ft_calloc(sizeof(char *), i + 1);
-	i = 0;
-	while (split[i])
+	s_len = ft_strlen(str);
+	if (ms_is_quote(str[0]) && ms_is_quote(str[s_len - 1]))
 	{
-		dup[i] = ft_strdup(split[i]);
-		i++;
+		temp = ms_strdup_range(str, 1, s_len - 1);
+		return (temp);
 	}
-	dup[i] = NULL;
-	return (dup);
+	return (ft_strdup(str));
 }

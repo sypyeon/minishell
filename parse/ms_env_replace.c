@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 18:22:49 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 21:31:19 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,7 +138,7 @@ void	ms_set_env_val(t_cmd *cmd, t_hash *hash)
 		{
 			env = ms_get_env(cmd->x_cmd[i], dollar_sign, hash);
 			if (ms_is_quote(env[0]))
-			env = ms_trim_and_replace(env, "\'\"");
+			env = ms_remove_quote(env);
 			cmd->x_cmd[i] = ms_replace_env_str(cmd->x_cmd[i], env, dollar_sign);
 		}
 		i++;
