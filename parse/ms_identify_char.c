@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ms_identify_char.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 18:23:23 by sipyeon           #+#    #+#             */
+<<<<<<< Updated upstream
 /*   Updated: 2025/04/23 17:46:25 by sipyeon          ###   ########.fr       */
+=======
+/*   Updated: 2025/04/23 17:48:47 by seungsch         ###   ########.fr       */
+>>>>>>> Stashed changes
 /*                                                                            */
 /* ************************************************************************** */
 

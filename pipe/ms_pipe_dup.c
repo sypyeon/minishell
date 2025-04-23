@@ -6,7 +6,11 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
+<<<<<<< Updated upstream
 /*   Updated: 2025/04/23 18:23:36 by sipyeon          ###   ########.fr       */
+=======
+/*   Updated: 2025/04/23 17:42:23 by seungsch         ###   ########.fr       */
+>>>>>>> Stashed changes
 /*                                                                            */
 /* ************************************************************************** */
 

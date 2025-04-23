@@ -6,7 +6,11 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
+<<<<<<< Updated upstream
 /*   Updated: 2025/04/23 18:23:13 by sipyeon          ###   ########.fr       */
+=======
+/*   Updated: 2025/04/23 17:55:12 by seungsch         ###   ########.fr       */
+>>>>>>> Stashed changes
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +33,11 @@ int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 	else if (ms_strcmp(cmd->x_cmd[0], "echo") == 0)
 		ms_builtin_echo(hash, cmd->x_cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "exit") == 0)
+<<<<<<< Updated upstream
 		ms_builtin_exit(hash, info);
+=======
+		ms_builtin_exit(hash, cmd->x_cmd);
+>>>>>>> Stashed changes
 	else
 		return (0);
 	return (1);
