@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 17:46:25 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 18:23:36 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static void	dup_process(int in_fd, int out_fd, char *postfix)
 	if (dup_check == -1)
 	{
 		ft_putstr_fd("minishell: ", 2);
-		ft_putstr_fd(postfix,2);
+		ft_putstr_fd(postfix, 2);
 		ft_putstr_fd(": ",2);
 		ft_putendl_fd(strerror(errno), 2);
 		exit(1);

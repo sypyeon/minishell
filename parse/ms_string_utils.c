@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 17:53:05 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 18:23:21 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ms_strcmp(char *str, char *cmp)
 	int	i;
 
 	if (!str || !cmp)
-		return (0);
+		return (-1);
 	i = 0;
 	while (str[i] && cmp[i])
 	{
