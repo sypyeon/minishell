@@ -3,14 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 18:31:55 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 22:56:27 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_struct.h"
+#include "ms_builtin.h"
+#include "ms_hash.h"
+#include "libft.h"
+#include <stdlib.h>
 
 int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 {

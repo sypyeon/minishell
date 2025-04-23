@@ -6,14 +6,13 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:38:00 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 22:31:26 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 23:19:19 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MS_BUILTIN_H
 # define MS_BUILTIN_H
 
-# include "libft.h"
 # include "ms_hash.h"
 #include "ms_struct.h"
 #include "ms_env.h"
