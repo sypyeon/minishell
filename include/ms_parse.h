@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse.h                                            :+:      :+:    :+:   */
+/*   ms_parse.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/18 18:38:44 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 18:19:16 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PARSE_H
-# define PARSE_H
+#ifndef MS_PARSE_H
+# define MS_PARSE_H
 
 # define INPUT		1
 # define OUTPUT		2
@@ -40,7 +40,8 @@ int		ms_check_pipe(char *input);
 
 char	*ms_strdup_range(char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);
+char	**ms_split_dup(char **split);
 
-char	*set_env_val_if_dollar_sign(char *str, t_hash *hash);
+void	ms_set_env_val(t_cmd *cmd, t_hash *hash);
 
 #endif

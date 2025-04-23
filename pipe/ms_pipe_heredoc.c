@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_heredoc.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 16:42:45 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/22 18:43:46 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:23:56 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
 static void	ms_hd_pipe_close(t_cmd *cmd)
 {
 	if (cmd->hd_pipe_fd[0] != 0)

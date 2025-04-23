@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/22 18:45:46 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:23:13 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag)
+int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 {
 	if (flag == 1)
 		return (0);
@@ -29,7 +29,7 @@ int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag)
 	else if (ms_strcmp(cmd->x_cmd[0], "echo") == 0)
 		ms_builtin_echo(hash, cmd->x_cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "exit") == 0)
-		ms_builtin_exit(hash);
+		ms_builtin_exit(hash, info);
 	else
 		return (0);
 	return (1);
@@ -72,10 +72,24 @@ void	ms_run_input(t_ms_info *info, t_hash *hash)
 			return ;
 		cmd = cmd->next;
 	}
+	t_cmd *cmd;
+
+	cmd = info->head;
+	while (cmd != NULL)
+	{
+		if (cmd->x_cmd[0] == NULL)
+		{
+			ft_printf("SyntaxError : invalid syntax\n");
+			return ;
+		}
+		if (cmd->here_doc == -1)
+			return ;
+		cmd = cmd->next;
+	}
 	if (info->head->next != NULL)
-		builtin_flag = builtin_check(info->head, hash, 1);
+		builtin_flag = builtin_check(info->head, hash, 1, info);
 	else
-		builtin_flag = builtin_check(info->head, hash, 0);
+		builtin_flag = builtin_check(info->head, hash, 0, info);
 	if (builtin_flag == 0)
 		main_pipe(info, hash);
 }

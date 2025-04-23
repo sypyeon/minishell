@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/21 17:54:43 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/21 22:50:56 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int		ms_strcmp(char *str, char *cmp);
 void	main_pipe(t_ms_info *cmd_info, t_hash *hash);
 void	dup_setting(t_cmd *cmd);
 void	ms_run_input(t_ms_info *info, t_hash *hash);
-int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag);
+int	    builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info);
 void	access_check(t_cmd *cmd, char **path);
 void	exit_code_setting(t_hash *hash, int status);
 void	ms_heredoc_process(t_cmd *cmd);
@@ -47,8 +47,7 @@ void	ms_heredoc_process(t_cmd *cmd);
 int		ms_check_pipe(char *input);
 void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash);
 
-void	ms_free_node(t_cmd *cmd);
+void    ms_free_split(char **split);
 void	ms_free_info(t_ms_info *info);
-void	ms_close_fd(t_cmd *node);
 
 #endif

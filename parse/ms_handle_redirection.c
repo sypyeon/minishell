@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_handle_redirection.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/21 17:55:19 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/23 17:46:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minishell.h>
-#include "parse.h"
+#include "ms_parse.h"
 
 int	ms_valid_redir(char *str)
 {
@@ -104,20 +104,21 @@ char	*ms_redir_check(char *arg, t_cmd *cmd)
 
 	cmd->redir = ms_valid_redir(arg);
 	cmd->redir_info = (char **)ft_calloc(cmd->redir + 1, sizeof(char *));
-	if (cmd->redir > 0)
+	if (!arg)
 	{
-		new_arg = arg;
-		i = 0;
-		while (i < cmd->redir)
-		{
-			redir_idx = ms_find_redir_idx(new_arg);
-			trim_end = ms_find_redir_arg(new_arg, redir_idx + 1);
-			cmd->redir_info[i] = ms_strdup_range(new_arg, redir_idx, trim_end);
-			new_arg = ms_remove_redir(new_arg, trim_end);
-			i++;
-		}
-		cmd->redir_info[i] = NULL;
-		return (new_arg);
+		cmd->redir_info = NULL;
+		return (NULL);
 	}
-	return (arg);
+	new_arg = ft_strdup(arg);
+	i = 0;
+	while (i < cmd->redir)
+	{
+		redir_idx = ms_find_redir_idx(new_arg);
+		trim_end = ms_find_redir_arg(new_arg, redir_idx + 1);
+		cmd->redir_info[i] = ms_strdup_range(new_arg, redir_idx, trim_end);
+		new_arg = ms_remove_redir(new_arg, trim_end);
+		i++;
+	}
+	cmd->redir_info[i] = NULL;
+	return (new_arg);
 }

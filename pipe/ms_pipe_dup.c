@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_dup.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 19:46:58 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:23:36 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parse.h"
+#include "ms_parse.h"
 
 static void	dup_process(int in_fd, int out_fd, char *postfix)
 {

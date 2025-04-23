@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_apply_redirection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 19:48:21 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/23 18:22:19 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parse.h"
+#include "ms_parse.h"
 
 void	ms_apply_redirection(t_cmd *cmd)
 {
@@ -20,10 +20,12 @@ void	ms_apply_redirection(t_cmd *cmd)
 	char	*file_name;
 
 	i = 0;
+	if (!cmd->redir_info)
+		return ;
 	while (cmd->redir_info[i])
 	{
 		redir = ms_is_redir(cmd->redir_info[i], 0);
-		file_name = ft_strtrim(cmd->redir_info[i], " <>");;
+		file_name = ft_strtrim(cmd->redir_info[i], " <>");
 		if (redir == INPUT)
 			cmd->in_fd = open(file_name, O_RDONLY);
 		else if (redir == HEREDOC)
