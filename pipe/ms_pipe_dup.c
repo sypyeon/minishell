@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_dup.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2025/04/23 18:23:36 by sipyeon          ###   ########.fr       */
-=======
-/*   Updated: 2025/04/23 17:42:23 by seungsch         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2025/04/23 23:35:40 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

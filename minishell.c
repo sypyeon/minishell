@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2025/04/22 16:54:31 by sipyeon          ###   ########.fr       */
-=======
-/*   Updated: 2025/04/23 17:32:41 by seungsch         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2025/04/23 23:29:35 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,11 +42,7 @@ void	ms_prompt_loop(t_hash *hash)
 		readline_signal_handel();
 		input = readline("minishell$ ");
 		if (input == NULL)
-<<<<<<< Updated upstream
 			ms_builtin_exit(hash, &info);
-=======
-			ms_builtin_exit(hash, "0");
->>>>>>> Stashed changes
 		if (!ms_is_empty(input))
 		{
 			add_history(input);

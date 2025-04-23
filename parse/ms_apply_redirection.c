@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_apply_redirection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2025/04/23 18:22:19 by sipyeon          ###   ########.fr       */
-=======
-/*   Updated: 2025/04/23 17:42:23 by seungsch         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2025/04/23 23:18:45 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

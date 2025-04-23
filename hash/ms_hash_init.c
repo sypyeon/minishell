@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_hash_init.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 14:34:40 by seungsch          #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2025/04/23 17:04:14 by sipyeon          ###   ########.fr       */
-=======
-/*   Updated: 2025/04/22 21:27:46 by seungsch         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2025/04/23 23:35:31 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

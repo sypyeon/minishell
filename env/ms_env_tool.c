@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_tool.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2025/04/23 18:21:55 by sipyeon          ###   ########.fr       */
-=======
-/*   Updated: 2025/04/22 21:23:26 by seungsch         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2025/04/23 23:38:13 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

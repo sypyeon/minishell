@@ -3,35 +3,54 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_exit.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 20:26:19 by seungsch          #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2025/04/23 14:24:06 by sipyeon          ###   ########.fr       */
-=======
-/*   Updated: 2025/04/23 18:19:59 by seungsch         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2025/04/23 23:51:07 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
 
-<<<<<<< Updated upstream
-void	ms_builtin_exit(t_hash *hash, t_ms_info *info)
-=======
-static int	args_num_check(char **cmd)
-[
-	return (cmd[0] && cmd[1]);
-]
+static int	args_num_check(t_cmd *cmd)
+{
+	if (cmd == NULL)
+		return (0);
+	if (cmd->x_cmd[0] && cmd->x_cmd[1] && cmd->x_cmd[2] == NULL)
+		return (1);
+	return (0);
+}
+static int	ms_is_lowerstring(char *str)
+{
+	int	i;
 
-void	ms_builtin_exit(t_hash *hash, t_cmd *cmd)
->>>>>>> Stashed changes
+	i = 0;
+	while (str[i])
+	{
+		if (ms_is_lower(str[i]) == 0)
+			return(0);
+		i++;
+	}
+	return (1);
+}
+
+void	ms_builtin_exit(t_hash *hash, t_ms_info *info)
 {
 	int exit_code;
+	int	flag;
 
-	if (num_check_flag == 0)
-		exit_code = ft_atoi();
-	else 
+	flag = 0;
+	exit_code = 0;
+	if (args_num_check(info->head) == 1)
+	{
+		if (ms_is_lowerstring(info->head->x_cmd[1]) == 0)
+			exit_code = ft_atoi(info->head->x_cmd[1]);
+		else
+			flag = 1;
+	}
+	else
+		flag = 1;
+	if (flag == 1)
 		exit_code = ft_atoi(get_path(hash, MS_EXIT_CODE));
 	free_hash(hash);
 	ms_free_info(info);
