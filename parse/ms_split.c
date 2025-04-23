@@ -6,11 +6,10 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 17:46:25 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 21:28:29 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
 #include "ms_parse.h"
 
 static int	ms_split_count(char *str, char delimiter)
@@ -85,23 +84,6 @@ static char	**ms_split_line(char *line, char delim, int i, int j, int s_count)
 	return (result);
 }
 
-char	*ms_remove_quote(char *str)
-{
-	int		s_len;
-	char	*temp;
-	
-	if (!str)
-		return (NULL);
-	s_len = ft_strlen(str);
-	if (ms_is_quote(str[0]) && ms_is_quote(str[s_len - 1]))
-	{
-		temp = ms_strdup_range(str, 1, s_len - 2);
-		free (str);
-		return (temp);
-	}
-	return (str);
-}
-
 char	**ms_split(char *to_split, char delimiter)
 {
 	int		split_count;
@@ -110,4 +92,25 @@ char	**ms_split(char *to_split, char delimiter)
 		return (NULL);
  	split_count = ms_split_count(to_split, delimiter);
 	return (ms_split_line(to_split, delimiter, 0, 0, split_count));
+}
+
+char	**ms_split_dup(char **split)
+{
+	int		i;
+	char	**dup;
+
+	if (!split)
+		return (NULL);
+	i = 0;
+	while (split[i])
+		i++;
+	dup = (char **)ft_calloc(sizeof(char *), i + 1);
+	i = 0;
+	while (split[i])
+	{
+		dup[i] = ft_strdup(split[i]);
+		i++;
+	}
+	dup[i] = NULL;
+	return (dup);
 }

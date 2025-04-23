@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 18:22:49 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 22:58:08 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_hash.h"
+#include "ms_env.h"
 #include "ms_parse.h"
 
 static int    ms_search_env_arg(char *str, int i)
@@ -138,7 +139,7 @@ void	ms_set_env_val(t_cmd *cmd, t_hash *hash)
 		{
 			env = ms_get_env(cmd->x_cmd[i], dollar_sign, hash);
 			if (ms_is_quote(env[0]))
-			env = ms_trim_and_replace(env, "\'\"");
+			env = ms_remove_quote(env);
 			cmd->x_cmd[i] = ms_replace_env_str(cmd->x_cmd[i], env, dollar_sign);
 		}
 		i++;
