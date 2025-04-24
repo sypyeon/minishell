@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_parse.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 21:29:59 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:53:49 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # define HEREDOC	3
 # define APPEND		4
 
+# include <stdlib.h>
 # include "ms_hash.h"
 # include "ms_struct.h"
 

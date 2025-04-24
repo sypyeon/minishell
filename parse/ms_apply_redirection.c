@@ -6,11 +6,12 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 23:15:56 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:58:27 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_parse.h"
+#include "libft.h"
 
 void	ms_heredoc_process(t_cmd *cmd);
 

@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 21:28:29 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:54:08 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_parse.h"
+#include "libft.h"
 
 static int	ms_split_count(char *str, char delimiter)
 {
@@ -105,6 +106,8 @@ char	**ms_split_dup(char **split)
 	while (split[i])
 		i++;
 	dup = (char **)ft_calloc(sizeof(char *), i + 1);
+	if (!dup)
+		return (NULL);
 	i = 0;
 	while (split[i])
 	{

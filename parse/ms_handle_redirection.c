@@ -6,11 +6,12 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 22:56:56 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:53:11 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_parse.h"
+#include "libft.h"
 
 int	ms_valid_redir(char *str)
 {

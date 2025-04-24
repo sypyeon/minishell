@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_hash_init.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 14:34:40 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 17:04:14 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:49:14 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_hash.h"
+#include "libft.h"
 
 int	get_index(char *key)
 {

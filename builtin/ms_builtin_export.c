@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_export.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:24:17 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/20 16:42:27 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 15:46:15 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
+#include "ms_free.h"
 
 void	ms_builtin_export(t_hash *hash, char **path)
 {
@@ -30,9 +31,9 @@ void	ms_builtin_export(t_hash *hash, char **path)
 		}
 		return ;
 	}
+	ms_free_split(parse_env);
 	while (path[i] != NULL)
 	{
-		
 		if (ms_strcmp(get_path(hash, path[i]),"") == 0)
 			add_path(hash, path[i]);
 		i++;

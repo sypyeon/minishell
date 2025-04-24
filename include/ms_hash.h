@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 21:13:07 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 23:17:14 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:48:40 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@
 # define HASH_POW 31
 # define HASH_SIZE 53
 # define MS_EXIT_CODE "?"
-
-# include "libft.h"
 
 typedef struct s_hash_node
 {

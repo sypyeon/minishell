@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_dup.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 21:26:46 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:52:53 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_parse.h"
 #include <string.h>
 #include <errno.h>
+#include "libft.h"
 
 static void	dup_process(int in_fd, int out_fd, char *postfix)
 {

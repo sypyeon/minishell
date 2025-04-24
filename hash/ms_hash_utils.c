@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_hash_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 18:30:33 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/18 22:46:20 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 17:49:34 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_hash.h"
+#include "libft.h"
 
 static char	*make_env_string(char *s1, char *s2)
 {
