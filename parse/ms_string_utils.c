@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_string_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 21:40:10 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:54:21 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_parse.h"
+#include "libft.h"
 
 int	ms_strcmp(char *str, char *cmp)
 {

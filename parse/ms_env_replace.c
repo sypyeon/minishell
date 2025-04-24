@@ -6,12 +6,12 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 22:58:08 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 18:25:12 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ms_hash.h"
 #include "ms_env.h"
+#include "ms_hash.h"
 #include "ms_parse.h"
 
 static int    ms_search_env_arg(char *str, int i)
@@ -72,7 +72,7 @@ static char	*ms_replace_env_str(char *str, char *env, int env_i)
 
 static int	ms_find_dollar_sign(char *str)
 {
-	int	i;
+	int i;
 
 	i = 0;
 	while (str[i])
@@ -87,9 +87,11 @@ static int	ms_find_dollar_sign(char *str)
 				if (str[i] == '$')
 					return (i);
 				if (str[i] == '\"')
-					break ;
+					break;
 			}
 		}
+		if (!str[i])
+			break;
 		if (str[i] == '$' && (!ms_is_blank(str[i + 1]) || str[i + 1]))
 			return (i);
 		i++;
@@ -134,6 +136,8 @@ void	ms_set_env_val(t_cmd *cmd, t_hash *hash)
 	i = 0;
 	while (cmd->x_cmd[i])
 	{
+		if (!cmd->x_cmd[i])
+			return ;
 		dollar_sign = ms_find_dollar_sign(cmd->x_cmd[i]);
 		if (dollar_sign != -1)
 		{

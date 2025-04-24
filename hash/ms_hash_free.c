@@ -6,11 +6,12 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 16:38:46 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 15:42:04 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:50:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_hash.h"
+#include <stdlib.h>
 
 void	free_split(char **temp)
 {
