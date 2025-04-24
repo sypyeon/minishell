@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:28:40 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 20:52:46 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,10 +63,12 @@ static void	process(t_cmd *cmd, t_hash *hash, int flag, t_ms_info *info)
 	(void)flag;
 	if (execve(argv[0], argv, envp) == -1)
 	{
+		perror(argv[0]);
 		ms_free_split(argv);
 		ms_free_split(envp);
-		perror("execve :");
-		exit(1);
+		if (errno == 13)
+			exit(126);
+		exit(127);
 	}
 }
 

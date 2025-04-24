@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 21:22:10 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 20:45:29 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,5 +29,6 @@ void	exit_code_setting(t_hash *hash, int status)
 		write(STDOUT_FILENO, "\n", 1);
 		set_path(hash, MS_EXIT_CODE, code);
 	}
-	free(code);
+	if (code)
+		free(code);
 }
