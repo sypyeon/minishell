@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 19:26:46 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 20:13:18 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,8 @@ void	access_check(t_cmd *cmd, char **path)
 	char	*command;
 	char	*temp;
 
+	if (cmd->x_cmd[0][0] == '\0')
+		return ;
 	path_idx = 0;
 	while (path[path_idx])
 	{
@@ -52,7 +54,10 @@ void	access_check(t_cmd *cmd, char **path)
 		command = ft_strjoin(path[path_idx], temp);
 		free(temp);
 		if (access(command, X_OK) == 0)
+		{
+			free(cmd->x_cmd[0]);
 			cmd->x_cmd[0] = command;
+		}
 		else
 			free(command);
 		path_idx++;
