@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:38:00 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:25:58 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:44:32 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,7 @@ void	ms_builtin_export(t_hash *hash, char **path);
 void 	ms_builtin_env(t_hash *hash);
 void	ms_builtin_echo(t_hash *hash, char **str);
 void	ms_builtin_exit(t_hash *hash, t_ms_info *info);
+int		ms_is_lowerstring(char *str);
+int		ms_is_blackstring(char *str);
 
 #endif
