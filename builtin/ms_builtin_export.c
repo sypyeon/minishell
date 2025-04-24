@@ -3,15 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_export.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:24:17 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 15:46:15 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 19:25:16 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
-#include "ms_free.h"
+
+void	ms_export_declare(char **env)
+{
+	int	i;
+
+
+	i = 0;
+	while (env[i])
+	{
+		ft_printf("declare -x ");
+		ft_putendl_fd(env[i], 1);
+		i++;
+	}
+	return ;
+}
 
 void	ms_builtin_export(t_hash *hash, char **path)
 {
@@ -20,15 +34,9 @@ void	ms_builtin_export(t_hash *hash, char **path)
 
 	i = 1;
 	parse_env = change_hash(*hash);
-	if (path[i] == NULL)
+	if (parse_env[i] == NULL)
 	{
-		i = 0;
-		while (parse_env[i])
-		{
-			ft_printf("declare -x ");
-			ft_putendl_fd(parse_env[i], 1);
-			i++;
-		}
+		ms_export_declare(parse_env);
 		return ;
 	}
 	ms_free_split(parse_env);

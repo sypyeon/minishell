@@ -3,26 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_exit.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 20:26:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:04:54 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 19:24:49 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
-#include "ms_parse.h"
-
-// void	ms_builtin_exit(t_hash *hash, t_ms_info *info)
-// {
-// 	int exit_code;
-
-// 	exit_code = ft_atoi(get_path(hash, MS_EXIT_CODE));
-// 	free_hash(hash);
-// 	ms_free_info(info);
-// 	ft_putendl_fd("exit", 1);
-// 	exit(exit_code);
-// }
 
 static int	args_num_check(t_cmd *cmd)
 {
@@ -32,7 +20,6 @@ static int	args_num_check(t_cmd *cmd)
 		return (1);
 	return (0);
 }
-
 static int	ms_is_lowerstring(char *str)
 {
 	int	i;
@@ -64,7 +51,7 @@ void	ms_builtin_exit(t_hash *hash, t_ms_info *info)
 	else
 		flag = 1;
 	if (flag == 1)
-		exit_code = 128 - ft_atoi(get_path(hash, MS_EXIT_CODE));
+		exit_code = ft_atoi(get_path(hash, MS_EXIT_CODE));
 	free_hash(hash);
 	ms_free_info(info);
 	ft_putendl_fd("exit", 1);

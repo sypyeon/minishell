@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:38:00 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 23:19:19 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 19:25:58 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 # define MS_BUILTIN_H
 
 # include "ms_hash.h"
-#include "ms_struct.h"
-#include "ms_env.h"
+# include "ms_struct.h"
+# include "ms_env.h"
+# include "ms_parse.h"
 
 int		ms_builtin_cd(t_hash *hash, char *command);
 void	ms_builtin_pwd(t_hash *hash);
