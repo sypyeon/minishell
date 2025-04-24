@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_exit.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 20:26:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 16:06:36 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 19:04:54 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ static int	args_num_check(t_cmd *cmd)
 		return (1);
 	return (0);
 }
+
 static int	ms_is_lowerstring(char *str)
 {
 	int	i;
