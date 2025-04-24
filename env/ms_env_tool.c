@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_tool.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 18:21:55 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 23:49:44 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_env.h"
+#include "ms_free.h"
 
 void	case_handling(t_hash_list *list, t_hash_node *prev, t_hash_node *cur)
 {
@@ -30,15 +31,16 @@ void	case_handling(t_hash_list *list, t_hash_node *prev, t_hash_node *cur)
 
 void	add_path(t_hash *hash, char *path)
 {
-	char	**parse_path;
+	char		**parse_path;
+	t_hash_node	*new_node;
 
 	if (ft_strchr(path, '=') != 0)
 	{
 		parse_path = ft_split(path, '=');
-		list_add_back(&(hash->hash_table[get_index(parse_path[0])]),
-			get_new_node(parse_path[0], parse_path[1]));
+		new_node = get_new_node(parse_path[0], parse_path[1]);
+		list_add_back(&(hash->hash_table[get_index(parse_path[0])]), new_node);
 		hash->size++;
-		free(parse_path);
+		ms_free_split(parse_path);
 	}
 }
 char	*get_path(t_hash *hash, char *key)

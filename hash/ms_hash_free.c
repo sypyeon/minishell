@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_hash_free.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 16:38:46 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/14 18:40:21 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 15:42:04 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	free_hash(t_hash *hash)
 	while (i < HASH_SIZE)
 	{
 		cur = hash->hash_table[i].head;
-		while (cur != NULL)
+		while (cur)
 		{
 			temp = cur;
 			cur = cur->next;
