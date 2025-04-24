@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 20:13:18 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 20:38:32 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@ void	access_check(t_cmd *cmd, char **path)
 		{
 			free(cmd->x_cmd[0]);
 			cmd->x_cmd[0] = command;
+			return ;
 		}
 		else
 			free(command);
