@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_tool.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:25:37 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:35:26 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,11 +43,12 @@ void	add_path(t_hash *hash, char *path)
 		ms_free_split(parse_path);
 	}
 }
+
 char	*get_path(t_hash *hash, char *key)
 {
-	t_hash_list *list;
-	t_hash_node *cur;
-	
+	t_hash_list	*list;
+	t_hash_node	*cur;
+
 	if (key == NULL)
 		return ("");
 	list = &hash->hash_table[get_index(key)];
@@ -63,10 +64,10 @@ char	*get_path(t_hash *hash, char *key)
 
 void	set_path(t_hash *hash, char *key, char *value)
 {
-	t_hash_list *list;
-	t_hash_node *cur;
+	t_hash_list	*list;
+	t_hash_node	*cur;
 	char		*tmp_value;
-	
+
 	if (key == NULL)
 		return ;
 	list = &hash->hash_table[get_index(key)];
@@ -87,10 +88,10 @@ void	set_path(t_hash *hash, char *key, char *value)
 
 void	del_path(t_hash *hash, char *key)
 {
-	t_hash_list *list;
-	t_hash_node *prev;
-	t_hash_node *cur;
-	
+	t_hash_list	*list;
+	t_hash_node	*prev;
+	t_hash_node	*cur;
+
 	if (key == NULL)
 		return ;
 	list = &hash->hash_table[get_index(key)];
@@ -104,7 +105,7 @@ void	del_path(t_hash *hash, char *key)
 			free(cur->value);
 			case_handling(list, prev, cur);
 			return ;
-		} 
+		}
 		prev = cur;
 		cur = cur->next;
 	}

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_free.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/23 21:08:55 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 21:20:27 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 23:29:35 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <unistd.h>
 
 void	ms_close_fd(t_cmd *cmd);
-void    ms_free_split(char **split);
+void	ms_free_split(char **split);
 void	ms_free_info(t_ms_info *info);
 
 #endif

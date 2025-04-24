@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 20:52:46 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 23:45:37 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include "ms_signal.h"
 #include <stdio.h>
 
-static void parent_process(t_cmd *cmd)
+static void	parent_process(t_cmd *cmd)
 {
 	if (cmd->prev != NULL)
 	{

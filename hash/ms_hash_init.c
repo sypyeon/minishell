@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_hash_init.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 14:34:40 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:25:52 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:41:10 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,8 +71,8 @@ void	init_hash(char **env, t_hash *hash)
 		i++;
 	}
 	list_add_back(&(hash->hash_table[get_index(MS_EXIT_CODE)]),
-			get_new_node(MS_EXIT_CODE, "0"));
+		get_new_node(MS_EXIT_CODE, "0"));
 	list_add_back(&(hash->hash_table[get_index("0")]),
-			get_new_node("0", "minishell"));
+		get_new_node("0", "minishell"));
 	hash->size = hash->size + 2;
 }

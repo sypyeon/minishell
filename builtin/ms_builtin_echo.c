@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_echo.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 19:39:27 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/22 20:32:44 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:39:21 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ms_builtin_echo(t_hash *hash, char	**str)
 {
 	int	i;
-	int flag;
+	int	flag;
 
 	i = 1;
 	flag = 0;

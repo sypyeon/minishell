@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_string_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 19:28:15 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 22:48:41 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ int	ms_check_pipe(char *input)
 {
 	int	i;
 	int	pipe_line;
-	
+
 	i = 0;
 	pipe_line = 0;
 	while (input[i])
@@ -75,7 +75,7 @@ char	*ms_remove_quote(char *str)
 {
 	int		s_len;
 	char	*temp;
-	
+
 	if (!str)
 		return (NULL);
 	s_len = ft_strlen(str);

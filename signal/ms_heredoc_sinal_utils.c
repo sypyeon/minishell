@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_heredoc_sinal_utils.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/21 00:29:29 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 18:24:18 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 23:24:46 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 void	heredoc_signal_handle(int signum)
 {
 	int	eof;
-	
+
 	if (signum == SIGINT)
 	{
 		rl_replace_line("", 1);
