@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_cd.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 18:31:35 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:40:31 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
 
-int ms_builtin_cd(t_hash *hash, char *command)
+int	ms_builtin_cd(t_hash *hash, char *command)
 {
-	int		check_cwd;
+	int	check_cwd;
 
 	if (command == NULL)
 		check_cwd = chdir(get_path(hash, "HOME"));

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_struct.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 18:43:05 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 18:51:24 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 23:25:38 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,4 @@ typedef struct s_ms_info
 	t_cmd	*tail;
 }				t_ms_info;
 
-# endif
+#endif

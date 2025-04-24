@@ -3,15 +3,38 @@
 /*                                                        :::      ::::::::   */
 /*   ms_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 19:28:06 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:24:14 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_parse.h"
 #include "libft.h"
+
+char	**ms_split_dup(char **split)
+{
+	int		i;
+	char	**dup;
+
+	if (!split)
+		return (NULL);
+	i = 0;
+	while (split[i])
+		i++;
+	dup = (char **)ft_calloc(sizeof(char *), i + 1);
+	if (!dup)
+		return (NULL);
+	i = 0;
+	while (split[i])
+	{
+		dup[i] = ft_strdup(split[i]);
+		i++;
+	}
+	dup[i] = NULL;
+	return (dup);
+}
 
 static int	ms_split_count(char *str, char delimiter)
 {
@@ -58,14 +81,14 @@ char	*ms_strdup_range(char *str, int start, int end)
 	return (dup);
 }
 
-static char	**ms_split_line(char *line, char delim, int i, int j, int s_count)
+static char	**ms_split_line(char **result, char *line, char delim, int s_count)
 {
-	int		start;
-	char	**result;
+	int	i;
+	int	j;
+	int	start;
 
-	result = (char **)malloc(sizeof(char *) * (s_count + 1));
-	if (!result)
-		return (NULL);
+	i = 0;
+	j = 0;
 	while (j < s_count)
 	{
 		while (ms_is_blank(line[i]))
@@ -88,32 +111,14 @@ static char	**ms_split_line(char *line, char delim, int i, int j, int s_count)
 char	**ms_split(char *to_split, char delimiter)
 {
 	int		split_count;
+	char	**result;
 
 	if (!to_split)
 		return (NULL);
- 	split_count = ms_split_count(to_split, delimiter);
-	return (ms_split_line(to_split, delimiter, 0, 0, split_count));
-}
-
-char	**ms_split_dup(char **split)
-{
-	int		i;
-	char	**dup;
-
-	if (!split)
+	split_count = ms_split_count(to_split, delimiter);
+	result = (char **)malloc(sizeof(char *) * (split_count + 1));
+	if (!result)
 		return (NULL);
-	i = 0;
-	while (split[i])
-		i++;
-	dup = (char **)ft_calloc(sizeof(char *), i + 1);
-	if (!dup)
-		return (NULL);
-	i = 0;
-	while (split[i])
-	{
-		dup[i] = ft_strdup(split[i]);
-		i++;
-	}
-	dup[i] = NULL;
-	return (dup);
+	result = ms_split_line(result, to_split, delimiter, split_count);
+	return (result);
 }

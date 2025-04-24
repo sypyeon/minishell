@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_signal_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 18:20:54 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/21 16:32:18 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:24:34 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	g_ms_signum;
 
-static void readline_signal_out(int signum)
+static void	readline_signal_out(int signum)
 {
 	if (signum == SIGINT)
 	{

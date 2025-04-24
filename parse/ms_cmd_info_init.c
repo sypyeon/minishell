@@ -3,40 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 19:26:17 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:15:32 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_env.h"
 #include "ms_parse.h"
 
-static t_cmd	*new_cmd(char **input)
-{
-	t_cmd	*new;
-
-	new = (t_cmd *)ft_calloc(sizeof(t_cmd), 1);
-	if (!new)
-		return (NULL);
-	new->args = input;
-	new->prev = NULL;
-	new->next = NULL;
-	return (new);
-}
-
-static void	cmd_add_back(t_ms_info *list, t_cmd *new)
-{
-	if (!list->head)
-		list->head = new;
-	else
-	{
-		list->tail->next = new;
-		new->prev = list->tail;
-	}
-	list->tail = new;
-}
+t_cmd	*ms_new_cmd(char **input);
+void	ms_cmd_add_back(t_ms_info *list, t_cmd *new);
 
 char	*ms_convert_tab_to_space(char *str)
 {
@@ -76,12 +54,27 @@ void	ms_find_quote_and_remove(t_cmd *cmd)
 	}
 }
 
-void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
+void	ms_cmd_init(char *cmd_arg, t_hash *hash, t_ms_info *info)
 {
-	int		i;
 	t_cmd	*cmd;
 	char	*temp;
 	char	*trimed;
+
+	cmd = ms_new_cmd(ms_split(cmd_arg, ' '));
+	temp = ms_redir_check(cmd_arg, cmd);
+	ms_apply_redirection(cmd);
+	trimed = ft_strtrim(temp, " \t");
+	cmd->x_cmd = ms_split(trimed, ' ');
+	ms_set_env_val(cmd, hash);
+	free(temp);
+	free(trimed);
+	ms_find_quote_and_remove(cmd);
+	ms_cmd_add_back(info, cmd);
+}
+
+void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
+{
+	int		i;
 
 	input = ms_convert_tab_to_space(input);
 	info->path = ft_split(get_path(hash, "PATH"), ':');
@@ -91,18 +84,9 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 	if (!info->args)
 		return ;
 	i = 0;
-	while (i < info->size)
+	while (info->args[i])
 	{
-		cmd = new_cmd(ms_split(info->args[i], ' '));
-		temp = ms_redir_check(info->args[i], cmd);
-		ms_apply_redirection(cmd);
-		trimed = ft_strtrim(temp, " \t");
-		cmd->x_cmd = ms_split(trimed, ' ');
-		ms_set_env_val(cmd, hash);
-		free(temp);
-		free(trimed);
-		ms_find_quote_and_remove(cmd);
-		cmd_add_back(info, cmd);
+		ms_cmd_init(info->args[i], hash, info);
 		i++;
 	}
 	ms_free_split(info->args);
