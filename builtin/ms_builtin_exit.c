@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 20:26:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:24:49 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:37:52 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,19 +19,6 @@ static int	args_num_check(t_cmd *cmd)
 	if (cmd->x_cmd[0] && cmd->x_cmd[1] && cmd->x_cmd[2] == NULL)
 		return (1);
 	return (0);
-}
-static int	ms_is_lowerstring(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		if (ms_is_lower(str[i]) == 0)
-			return(0);
-		i++;
-	}
-	return (1);
 }
 
 void	ms_builtin_exit(t_hash *hash, t_ms_info *info)
