@@ -6,11 +6,10 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:08:35 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 23:18:42 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:26:10 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
 #include "ms_parse.h"
 
 int	ms_is_in_redir(char *str, int index)

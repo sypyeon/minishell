@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:24:17 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:01:46 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:25:16 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,9 @@ void	ms_builtin_export(t_hash *hash, char **path)
 		ms_export_declare(parse_env);
 		return ;
 	}
+	ms_free_split(parse_env);
 	while (path[i] != NULL)
 	{
-		
 		if (ms_strcmp(get_path(hash, path[i]),"") == 0)
 			add_path(hash, path[i]);
 		i++;

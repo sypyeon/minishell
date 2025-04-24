@@ -6,13 +6,14 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:43:42 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 17:27:42 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 18:51:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_struct.h"
+#include "ms_free.h"
 
-void    ms_free_split(char **split)
+void	ms_free_split(char **split)
 {
     int i;
 
@@ -27,7 +28,7 @@ void    ms_free_split(char **split)
     free(split);
 }
 
-void	ms_free_cmd(t_cmd *cmd)
+static void	ms_free_cmd(t_cmd *cmd)
 {
 	if (!cmd)
 		return;

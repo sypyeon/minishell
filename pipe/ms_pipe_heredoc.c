@@ -6,11 +6,13 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 16:42:45 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 18:23:56 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/23 21:24:10 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_struct.h"
+#include "ms_signal.h"
+
 static void	ms_hd_pipe_close(t_cmd *cmd)
 {
 	if (cmd->hd_pipe_fd[0] != 0)
@@ -32,11 +34,15 @@ void	ms_heredoc_process(t_cmd *cmd)
 	while (1)
 	{
 		heredoc_input = readline("> ");
-		if (heredoc_input == NULL || g_ms_signum == SIGINT || \
-		ms_strcmp(heredoc_input, cmd->limiter) == 0)
+		if (heredoc_input == NULL || g_ms_signum == SIGINT)
 		{
 			ms_hd_pipe_close(cmd);
 			cmd->here_doc = -1;
+			break ;
+		}
+		if (ms_strcmp(heredoc_input, cmd->limiter) == 0)
+		{
+			close(cmd->hd_pipe_fd[1]);
 			break ;
 		}
 		write(cmd->hd_pipe_fd[1], heredoc_input, ft_strlen(heredoc_input));

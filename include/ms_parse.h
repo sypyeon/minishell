@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_parse.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 18:19:16 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 17:53:49 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # define HEREDOC	3
 # define APPEND		4
 
+# include <stdlib.h>
 # include "ms_hash.h"
 # include "ms_struct.h"
 
@@ -37,6 +38,7 @@ int		ms_strcmp(char *str, char *cmp);
 int		ms_skip_single_quote(char *str, int i);
 int		ms_next_quote(char *line, int i);
 int		ms_check_pipe(char *input);
+char	*ms_remove_quote(char *str);
 
 char	*ms_strdup_range(char *str, int start, int end);
 char	**ms_split(char *to_split, char delimiter);

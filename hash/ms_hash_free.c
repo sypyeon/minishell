@@ -6,11 +6,12 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 16:38:46 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/22 21:25:35 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:25:44 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_hash.h"
+#include <stdlib.h>
 
 void	free_split(char **temp)
 {
@@ -34,7 +35,7 @@ void	free_hash(t_hash *hash)
 	while (i < HASH_SIZE)
 	{
 		cur = hash->hash_table[i].head;
-		while (cur != NULL)
+		while (cur)
 		{
 			temp = cur;
 			cur = cur->next;

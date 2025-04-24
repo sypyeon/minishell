@@ -6,11 +6,12 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 14:34:40 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 23:35:31 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:25:52 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_hash.h"
+#include "libft.h"
 
 int	get_index(char *key)
 {

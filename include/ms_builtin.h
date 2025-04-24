@@ -6,14 +6,13 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:38:00 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 23:30:06 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:25:58 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MS_BUILTIN_H
 # define MS_BUILTIN_H
 
-# include "libft.h"
 # include "ms_hash.h"
 # include "ms_struct.h"
 # include "ms_env.h"

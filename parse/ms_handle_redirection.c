@@ -6,12 +6,12 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 23:18:27 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:26:35 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <minishell.h>
 #include "ms_parse.h"
+#include "libft.h"
 
 int	ms_valid_redir(char *str)
 {

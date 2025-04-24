@@ -6,11 +6,11 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/23 23:18:39 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:26:17 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_env.h"
 #include "ms_parse.h"
 
 static t_cmd	*new_cmd(char **input)
@@ -56,6 +56,26 @@ char	*ms_convert_tab_to_space(char *str)
 	return (str);
 }
 
+void	ms_find_quote_and_remove(t_cmd *cmd)
+{
+	int		i;
+	char	*new_str;
+
+	if (!cmd)
+		return ;
+	i = 0;
+	while (cmd->x_cmd[i])
+	{
+		new_str = cmd->x_cmd[i];
+		if (ms_is_quote(new_str[0]))
+		{
+			cmd->x_cmd[i] = ms_strdup_range(new_str, 1, ft_strlen(new_str) - 1);
+			free(new_str);
+		}
+		i++;
+	}
+}
+
 void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 {
 	int		i;
@@ -69,7 +89,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 	info->args = ms_split(input, '|');
 	free(input);
 	if (!info->args)
-	return (perror(""));
+		return ;
 	i = 0;
 	while (i < info->size)
 	{
@@ -81,6 +101,7 @@ void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash)
 		ms_set_env_val(cmd, hash);
 		free(temp);
 		free(trimed);
+		ms_find_quote_and_remove(cmd);
 		cmd_add_back(info, cmd);
 		i++;
 	}

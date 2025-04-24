@@ -6,12 +6,14 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 23:31:05 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:28:40 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "ms_free.h"
 #include "ms_parse.h"
+#include "ms_signal.h"
+#include <stdio.h>
 
 static void parent_process(t_cmd *cmd)
 {

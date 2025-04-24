@@ -6,12 +6,14 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 23:18:45 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 19:26:04 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
 #include "ms_parse.h"
+#include "libft.h"
+
+void	ms_heredoc_process(t_cmd *cmd);
 
 void	ms_apply_redirection(t_cmd *cmd)
 {
