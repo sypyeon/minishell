@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:24:15 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/19 20:20:24 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 22:46:52 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,5 @@ void	ms_builtin_unset(t_hash *hash, char **key)
 		i++;
 	}
 	set_path(hash, MS_EXIT_CODE, "0");
+	return ;
 }

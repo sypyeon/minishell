@@ -6,14 +6,11 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:28:31 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 22:36:23 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ms_parse.h"
-#include <string.h>
-#include <errno.h>
-#include "libft.h"
+#include "ms_pipe.h"
 
 static void	dup_process(int in_fd, int out_fd, char *postfix)
 {

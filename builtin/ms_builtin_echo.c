@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 19:39:27 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/22 20:32:44 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:28:35 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,13 @@ void	ms_builtin_echo(t_hash *hash, char	**str)
 	}
 	while (str[i])
 	{
-		if (ms_strcmp(str[i], "-n") != 0 || flag == 0)
-			ft_printf("%s", str[i]);
-		if (str[i + 1] != NULL && ms_strcmp(str[i], "-n") != 0)
+		ft_printf("%s", str[i]);
+		if (str[i + 1] != NULL)
 			ft_putstr_fd(" ", 1);
 		i++;
 	}
 	if (flag == 0)
 		ft_printf("\n");
 	set_path(hash, MS_EXIT_CODE, "0");
+	return ;
 }
