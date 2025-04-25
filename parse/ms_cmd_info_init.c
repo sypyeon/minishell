@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 23:15:32 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 17:18:27 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ void	ms_cmd_init(char *cmd_arg, t_hash *hash, t_ms_info *info)
 
 	cmd = ms_new_cmd(ms_split(cmd_arg, ' '));
 	temp = ms_redir_check(cmd_arg, cmd);
-	ms_apply_redirection(cmd);
+	ms_apply_redirection(cmd, hash);
 	trimed = ft_strtrim(temp, " \t");
 	cmd->x_cmd = ms_split(trimed, ' ');
 	ms_set_env_val(cmd, hash);

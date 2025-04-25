@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_parse.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 23:15:29 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 17:15:56 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int		ms_is_in_redir(char *str, int index);
 int		ms_is_out_redir(char *str, int index);
 int		ms_is_redir(char *str, int index);
 char	*ms_redir_check(char *arg, t_cmd *cmd);
-void	ms_apply_redirection(t_cmd *cmd);
+void	ms_apply_redirection(t_cmd *cmd, t_hash *hash);
 
 int		ms_strcmp(char *str, char *cmp);
 int		ms_skip_single_quote(char *str, int i);

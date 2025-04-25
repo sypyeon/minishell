@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 22:59:01 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 18:13:47 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,6 @@ void	sigint_exitcode_setting(t_hash *hash, int status)
 		write(STDOUT_FILENO, "\n", 1);
 		set_path(hash, MS_EXIT_CODE, code);
 	}
-	if (code)
-		free(code);
 }
 
 void	process_exitcode_setting(char **argv, char **envp)
@@ -42,8 +40,6 @@ void	process_exitcode_setting(char **argv, char **envp)
 	ms_free_split(envp);
 	if (errno == 13)
 		exit(126);
-	else if (errno == 2)
-		exit(127);
 }
 
 void	pipe_close(t_cmd *cmd)

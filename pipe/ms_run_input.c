@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 23:10:06 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 18:13:30 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,15 +31,22 @@ int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 	else if (ms_strcmp(cmd->x_cmd[0], "unset") == 0)
 		ms_builtin_unset(hash, cmd->x_cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "echo") == 0)
-		ms_builtin_echo(hash, cmd->x_cmd);
+		ms_builtin_echo(hash, cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "exit") == 0)
 		ms_builtin_exit(hash, info);
 	else
 		return (0);
 	return (1);
 }
-
-void	access_check(t_cmd *cmd, char **path)
+static void	cmd_not_found(t_cmd *cmd, t_ms_info *info, t_hash *hash)
+{
+	ft_putstr_fd("minishell: command not found:", 2);
+	ft_putendl_fd(cmd->x_cmd[0], 2);
+	ms_free_info(info);
+	free_hash(hash);
+	exit(127);
+}
+void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 {
 	int		path_idx;
 	char	*command;
@@ -48,10 +55,10 @@ void	access_check(t_cmd *cmd, char **path)
 	if (cmd->x_cmd[0][0] == '\0')
 		return ;
 	path_idx = 0;
-	while (path[path_idx])
+	while (info->path[path_idx])
 	{
 		temp = ft_strjoin("/", cmd->x_cmd[0]);
-		command = ft_strjoin(path[path_idx], temp);
+		command = ft_strjoin(info->path[path_idx], temp);
 		free(temp);
 		if (access(command, X_OK) == 0)
 		{
@@ -63,6 +70,7 @@ void	access_check(t_cmd *cmd, char **path)
 			free(command);
 		path_idx++;
 	}
+	cmd_not_found(cmd, info, hash);
 }
 
 void	ms_run_input(t_ms_info *info, t_hash *hash)

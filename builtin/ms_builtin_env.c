@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_env.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:55:58 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 23:37:06 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 17:26:26 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	ms_builtin_env(t_hash *hash)
 		ft_putendl_fd(parse_env[i], 1);
 		i++;
 	}
-	set_path(hash, MS_EXIT_CODE, "0");
+	set_path(hash, MS_EXIT_CODE, ft_itoa(0));
 	free_split(parse_env);
 	return ;
 }

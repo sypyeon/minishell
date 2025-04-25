@@ -6,33 +6,33 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 19:39:27 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 16:33:46 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 17:36:25 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_builtin.h"
 
-void	ms_builtin_echo(t_hash *hash, char	**str)
+void	ms_builtin_echo(t_hash *hash, t_cmd *cmd)
 {
 	int	i;
 	int	flag;
 
 	i = 1;
 	flag = 0;
-	if (ms_strcmp(str[1], "-n") == 0)
+	if (ms_strcmp(cmd->x_cmd[1], "-n") == 0)
 	{
 		flag = 1;
 		i++;
 	}
-	while (str[i])
+	while (cmd->x_cmd[i])
 	{
-		ft_printf("%s", str[i]);
-		if (str[i + 1] != NULL)
-			ft_putstr_fd(" ", 1);
+		ft_putstr_fd(cmd->x_cmd[i], cmd->out_fd);
+		if (cmd->x_cmd[i + 1] != NULL)
+			ft_putstr_fd(" ", cmd->out_fd);
 		i++;
 	}
 	if (flag == 0)
 		ft_printf("\n");
-	set_path(hash, MS_EXIT_CODE, "0");
+	set_path(hash, MS_EXIT_CODE, ft_itoa(0));
 	return ;
 }

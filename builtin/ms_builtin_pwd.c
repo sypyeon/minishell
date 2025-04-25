@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_pwd.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/09 10:36:38 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 23:38:28 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 17:26:37 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,6 @@ void	ms_builtin_pwd(t_hash *hash)
 		curr_dir = get_path(hash, "PWD");
 	}
 	ft_putendl_fd(curr_dir, 1);
-	set_path(hash, MS_EXIT_CODE, "0");
+	set_path(hash, MS_EXIT_CODE, ft_itoa(0));
 	return ;
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_tool.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 23:35:26 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 17:27:11 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,7 +77,7 @@ void	set_path(t_hash *hash, char *key, char *value)
 		if (ms_strcmp(cur->key, key) == 0)
 		{
 			tmp_value = cur->value;
-			cur->value = ft_strdup(value);
+			cur->value = value;
 			free(tmp_value);
 			return ;
 		}

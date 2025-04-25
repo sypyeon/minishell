@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 16:34:29 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 17:59:55 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,13 @@
 
 static void	dup_process(int in_fd, int out_fd, char *postfix)
 {
-	int	dup_check;
-
-	dup_check = dup2(in_fd, out_fd);
-	if (dup_check == -1)
+	if (in_fd == -1 || out_fd == -1)
 	{
 		ft_putstr_fd("minishell: ", 2);
-		ft_putstr_fd(postfix, 2);
-		ft_putstr_fd(": ", 2);
-		ft_putendl_fd(strerror(errno), 2);
+		perror(postfix);
 		exit(1);
 	}
+	dup2(in_fd, out_fd);
 	free(postfix);
 }
 
