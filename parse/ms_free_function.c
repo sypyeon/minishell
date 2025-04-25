@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_free_function.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:43:42 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 18:51:02 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 22:48:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,23 +15,23 @@
 
 void	ms_free_split(char **split)
 {
-    int i;
+	int	i;
 
-    if (!split)
+	if (!split)
 		return ;
-    i = 0;
-    while (split[i])
-    {
-        free(split[i]);
-        i++;
-    }
-    free(split);
+	i = 0;
+	while (split[i])
+	{
+		free(split[i]);
+		i++;
+	}
+	free(split);
 }
 
 static void	ms_free_cmd(t_cmd *cmd)
 {
 	if (!cmd)
-		return;
+		return ;
 	if (cmd->x_cmd)
 		ms_free_split(cmd->x_cmd);
 	if (cmd->args)

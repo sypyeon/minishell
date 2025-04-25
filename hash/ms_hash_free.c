@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_hash_free.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/12 16:38:46 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 19:25:44 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 23:43:21 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	free_split(char **temp)
 
 void	free_hash(t_hash *hash)
 {
-	int	i;
+	int			i;
 	t_hash_node	*cur;
 	t_hash_node	*temp;
 

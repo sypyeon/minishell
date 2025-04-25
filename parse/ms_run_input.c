@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 20:38:32 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 23:10:06 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,8 +67,8 @@ void	access_check(t_cmd *cmd, char **path)
 
 void	ms_run_input(t_ms_info *info, t_hash *hash)
 {
-	int	builtin_flag;
-	t_cmd *cmd;
+	int		builtin_flag;
+	t_cmd	*cmd;
 
 	cmd = info->head;
 	while (cmd != NULL)

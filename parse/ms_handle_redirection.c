@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_handle_redirection.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 19:26:35 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 22:53:35 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ int	ms_valid_redir(char *str)
 		if (redir != 0)
 			redir_count++;
 		if (redir == APPEND || redir == HEREDOC)
-  			i++;
+			i++;
 		i++;
 	}
 	return (redir_count);

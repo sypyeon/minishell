@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 19:39:27 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 16:28:35 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:33:46 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ms_builtin_echo(t_hash *hash, char	**str)
 {
 	int	i;
-	int flag;
+	int	flag;
 
 	i = 1;
 	flag = 0;

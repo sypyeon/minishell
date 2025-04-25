@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 21:52:39 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 19:23:19 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/24 22:47:06 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,9 @@ int	ms_is_empty(char *input)
 
 void	ms_prompt_loop(t_hash *hash)
 {
-    char		*input;
+	char		*input;
 	t_ms_info	info;
-	
+
 	while (1)
 	{
 		ft_bzero(&info, sizeof(t_ms_info));
@@ -58,7 +58,7 @@ void	ms_prompt_loop(t_hash *hash)
 	printf("exit\n");
 }
 
-int main(int ac, char **av, char **envp)
+int	main(int ac, char **av, char **envp)
 {
 	t_hash	hash;
 
@@ -66,5 +66,5 @@ int main(int ac, char **av, char **envp)
 	(void)av;
 	init_hash(envp, &hash);
 	ms_prompt_loop(&hash);
-    return 0;
+	return (0);
 }

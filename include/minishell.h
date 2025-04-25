@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 22:34:19 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:34:15 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int		ms_strcmp(char *str, char *cmp);
 int		ms_check_pipe(char *input);
 void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash);
 
-void    ms_free_split(char **split);
+void	ms_free_split(char **split);
 void	ms_free_info(t_ms_info *info);
 
 #endif

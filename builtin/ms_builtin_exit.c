@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 20:26:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 22:50:36 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:33:53 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	args_num_check(t_cmd *cmd)
 
 void	ms_builtin_exit(t_hash *hash, t_ms_info *info)
 {
-	int exit_code;
+	int	exit_code;
 	int	flag;
 
 	flag = 0;

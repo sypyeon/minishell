@@ -6,25 +6,11 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 22:59:02 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/25 16:35:52 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_pipe.h"
-
-static void	process(t_cmd *cmd, t_hash *hash, int flag, t_ms_info *info)
-{
-	char	**argv;
-	char	**envp;
-
-	argv = ms_split_dup(cmd->x_cmd);
-	envp = change_hash(*hash);
-	ms_free_info(info);
-	free_hash(hash);
-	(void)flag;
-	if (execve(argv[0], argv, envp) == -1)
-		process_exitcode_setting(argv, envp);
-}
 
 static void parent_process(t_cmd *cmd)
 {
