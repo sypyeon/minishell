@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_heredoc.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 16:42:45 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/23 21:24:10 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/24 22:36:45 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ms_struct.h"
-#include "ms_signal.h"
+#include "ms_pipe.h"
 
 static void	ms_hd_pipe_close(t_cmd *cmd)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 23:31:47 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 16:34:15 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include "ms_hash.h"
 # include "ms_struct.h"
 # include "ms_signal.h"
+# include "ms_pipe.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <unistd.h>
@@ -36,12 +37,7 @@
 # include <signal.h>
 
 int		ms_strcmp(char *str, char *cmp);
-void	main_pipe(t_ms_info *cmd_info, t_hash *hash);
-void	dup_setting(t_cmd *cmd);
-void	ms_run_input(t_ms_info *info, t_hash *hash);
-int		builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info);
-void	access_check(t_cmd *cmd, char **path);
-void	exit_code_setting(t_hash *hash, int status);
+
 
 int		ms_check_pipe(char *input);
 void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash);

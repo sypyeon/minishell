@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_unset.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:24:15 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 23:37:33 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/25 16:34:04 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,5 @@ void	ms_builtin_unset(t_hash *hash, char **key)
 		i++;
 	}
 	set_path(hash, MS_EXIT_CODE, "0");
+	return ;
 }
