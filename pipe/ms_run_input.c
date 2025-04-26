@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/25 18:13:30 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/26 16:03:25 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 }
 static void	cmd_not_found(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 {
-	ft_putstr_fd("minishell: command not found:", 2);
+	ft_putstr_fd("minishell: command not found: ", 2);
 	ft_putendl_fd(cmd->x_cmd[0], 2);
 	ms_free_info(info);
 	free_hash(hash);

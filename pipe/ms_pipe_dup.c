@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 17:59:55 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/26 15:58:30 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,7 @@ static void	middle_node_setting(t_cmd *cmd)
 		dup2(cmd->hd_pipe_fd[0], STDIN_FILENO);
 	else if (cmd->in_fd)
 		dup_process(cmd->in_fd, STDIN_FILENO,
-			ft_strtrim(cmd->redir_info[0], " <>"));
+			ft_strtrim(cmd->redir_info[i], " <>"));
 	else
 		dup2(cmd->prev->pipe_fd[0], STDIN_FILENO);
 	if (cmd->out_fd)
