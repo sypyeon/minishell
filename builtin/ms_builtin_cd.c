@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 17:26:19 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 20:42:13 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 int	ms_builtin_cd(t_hash *hash, char *command)
 {
 	int	check_cwd;
+	char *temp_pwd;
 
 	if (command == NULL)
 		check_cwd = chdir(get_path(hash, "HOME"));
@@ -22,8 +23,9 @@ int	ms_builtin_cd(t_hash *hash, char *command)
 		check_cwd = chdir(command);
 	if (check_cwd == 0)
 	{
-		set_path(hash, "OLDPWD", get_path(hash, "PWD"));
+		temp_pwd = ft_strdup(get_path(hash, "PWD"));
 		set_path(hash, "PWD", getcwd(NULL, 0));
+		set_path(hash, "OLDPWD", temp_pwd);
 		set_path(hash, MS_EXIT_CODE, ft_itoa(0));
 		return (1);
 	}

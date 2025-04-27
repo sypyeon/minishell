@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 17:22:45 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/27 23:52:56 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,7 @@ static void	parent_process(t_cmd *cmd)
 		close(cmd->prev->pipe_fd[1]);
 	}
 	if (cmd->hd_pipe_fd[0] != 0)
-	{
 		close(cmd->hd_pipe_fd[0]);
-		close(cmd->hd_pipe_fd[1]);
-	}
 }
 
 static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
