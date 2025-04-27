@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/27 17:01:32 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/27 19:50:10 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,8 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 			free(command);
 		path_idx++;
 	}
-	cmd_not_found(cmd, info, hash);
+	if (cmd->x_cmd[0][0] != '/')
+		cmd_not_found(cmd, info, hash);
 }
 
 void	ms_run_input(t_ms_info *info, t_hash *hash)
