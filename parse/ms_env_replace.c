@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/27 18:34:44 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 00:07:07 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,11 @@ static int	ms_search_env_arg(char *str, int i)
 	if (!ms_is_blank(str[i]))
 	{
 		while (str[i] && !ms_is_blank(str[i]))
+		{
+			if (ms_is_quote(str[i]))
+				return (i);
 			i++;
+		}
 		return (i);
 	}
 	return (-1);
@@ -78,9 +82,8 @@ char	*ms_replace_env_str(char *str, t_hash *hash)
 	if (dollar_sign != -1)
 	{
 		env = ms_get_env(str, dollar_sign, hash);
-		if (ms_is_quote(env[0]))
-			env = ms_remove_quote(env);
-		return(ms_insert_env_str(str, env, dollar_sign));
+		env = ms_insert_env_str(str, env, dollar_sign);
+		return(env);
 	}
 	return (str);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 22:33:10 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 17:08:00 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 01:16:40 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,6 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash);
 void	sigint_exitcode_setting(t_hash *hash, int status);
 void	process_exitcode_setting(char **argv, char **envp);
 void	pipe_close(t_cmd *cmd);
+char	*ms_replace_heredoc_env(char *str, t_hash *hash);
 
 #endif
