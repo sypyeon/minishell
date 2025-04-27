@@ -6,42 +6,18 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:23:22 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 17:11:47 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/27 17:41:58 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_pipe.h"
 
-static void	dup_process(int in_fd, int out_fd, char *postfix)
-{
-	if (in_fd == -1 || out_fd == -1)
-	{
-		ft_putstr_fd("minishell: ", 2);
-		perror(postfix);
-		exit(1);
-	}
-	dup2(in_fd, out_fd);
-	free(postfix);
-}
-
 static void	first_node_setting(t_cmd *cmd)
 {
-	int	redir;
-	int	i;
-
-	i = 0;
-	while (cmd->redir_info[i])
-	{
-		redir = ms_is_redir(cmd->redir_info[i], 0);
-		if (redir == INPUT)
-			break ;
-		i++;
-	}
 	if (cmd->here_doc == 1)
 		dup2(cmd->hd_pipe_fd[0], STDIN_FILENO);
 	else if (cmd->in_fd != 0)
-		dup_process(cmd->in_fd, STDIN_FILENO,
-			ft_strtrim(cmd->redir_info[i], " <>"));
+		dup2(cmd->in_fd, STDIN_FILENO);
 	if (cmd->out_fd != 0)
 		dup2(cmd->out_fd, STDOUT_FILENO);
 	else if (cmd->next != NULL)
@@ -50,20 +26,8 @@ static void	first_node_setting(t_cmd *cmd)
 
 static void	last_node_setting(t_cmd *cmd)
 {
-	int	redir;
-	int	i;
-
-	i = 0;
-	while (cmd->redir_info[i])
-	{
-		redir = ms_is_redir(cmd->redir_info[i], 0);
-		if (redir == INPUT)
-			break ;
-		i++;
-	}
 	if (cmd->in_fd != 0)
-		dup_process(cmd->in_fd, STDIN_FILENO,
-			ft_strtrim(cmd->redir_info[0], " <>"));
+		dup2(cmd->in_fd, STDIN_FILENO);
 	else if (cmd->here_doc == 1)
 		dup2(cmd->hd_pipe_fd[0], STDIN_FILENO);
 	else
@@ -74,22 +38,10 @@ static void	last_node_setting(t_cmd *cmd)
 
 static void	middle_node_setting(t_cmd *cmd)
 {
-	int	redir;
-	int	i;
-
-	i = 0;
-	while (cmd->redir_info[i])
-	{
-		redir = ms_is_redir(cmd->redir_info[i], 0);
-		if (redir == INPUT)
-			break ;
-		i++;
-	}
 	if (cmd->here_doc == 1)
 		dup2(cmd->hd_pipe_fd[0], STDIN_FILENO);
 	else if (cmd->in_fd)
-		dup_process(cmd->in_fd, STDIN_FILENO,
-			ft_strtrim(cmd->redir_info[i], " <>"));
+		dup2(cmd->in_fd, STDIN_FILENO);
 	else
 		dup2(cmd->prev->pipe_fd[0], STDIN_FILENO);
 	if (cmd->out_fd)

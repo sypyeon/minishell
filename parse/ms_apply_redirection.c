@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 16:11:49 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/27 17:43:34 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,15 +26,20 @@ static void	ms_open_in_fd(char *file_name, t_cmd *cmd, int redir, t_hash *hash)
 		cmd->in_fd = 0;
 	}
 	if (redir == INPUT)
+	{
 		cmd->in_fd = open(file_name, O_RDONLY);
+		if (cmd->in_fd == -1)
+		{
+			ft_putstr_fd("minishell: ", 2);
+			perror(file_name);
+		}
+	}
 	else if (redir == HEREDOC)
 	{
 		cmd->here_doc = 1;
 		cmd->limiter = file_name;
 		ms_heredoc_process(cmd, hash);
 	}
-	if (cmd->in_fd == -1)
-		perror(file_name);
 }
 
 static void	ms_open_out_fd(char *file_name, t_cmd *cmd, int redir)
@@ -50,6 +55,11 @@ static void	ms_open_out_fd(char *file_name, t_cmd *cmd, int redir)
 		cmd->out_fd = open(file_name, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	else if (redir == APPEND)
 		cmd->out_fd = open(file_name, O_WRONLY | O_CREAT | O_APPEND, 0644);
+	if (cmd->out_fd == -1)
+	{
+		ft_putstr_fd("minishell: ", 2);
+		perror(file_name);
+	}
 }
 
 void	ms_apply_redirection(t_cmd *cmd, t_hash *hash)

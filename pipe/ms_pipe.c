@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/26 15:54:04 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 17:22:45 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,13 @@ static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
 
 	builtin_flag = 0;
 	signal_unlock();
+	if (cmd->in_fd == -1 || cmd->out_fd == -1)
+	{
+		pipe_close(info->head);
+		ms_free_info(info);
+		free_hash(hash);
+		exit(1);
+	}
 	dup_setting(cmd);
 	pipe_close(info->head);
 	builtin_flag = builtin_check(cmd, hash, 0, info);

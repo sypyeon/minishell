@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/26 15:57:36 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 17:34:37 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,18 +44,20 @@ void	process_exitcode_setting(char **argv, char **envp)
 
 void	pipe_close(t_cmd *cmd)
 {
+	if (cmd == NULL)
+		return ;
 	while (cmd != NULL)
 	{
-		if (cmd->in_fd != 0)
+		if (cmd->in_fd > 0)
 			close(cmd->in_fd);
-		if (cmd->out_fd != 0)
+		if (cmd->out_fd > 0)
 			close(cmd->out_fd);
-		if (cmd->pipe_fd[0] != 0)
+		if (cmd->pipe_fd[0] > 0)
 		{
 			close(cmd->pipe_fd[0]);
 			close(cmd->pipe_fd[1]);
 		}
-		if (cmd->hd_pipe_fd[0] != 0)
+		if (cmd->hd_pipe_fd[0] > 0)
 		{
 			close(cmd->hd_pipe_fd[0]);
 			close(cmd->hd_pipe_fd[1]);
