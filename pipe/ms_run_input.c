@@ -3,18 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/26 16:03:25 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 17:01:32 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ms_struct.h"
-#include "ms_builtin.h"
-#include "ms_hash.h"
-#include "libft.h"
-#include <stdlib.h>
+#include "minishell.h"
 
 int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 {
@@ -79,6 +75,11 @@ void	ms_run_input(t_ms_info *info, t_hash *hash)
 	t_cmd	*cmd;
 
 	cmd = info->head;
+	if (cmd == NULL)
+	{
+		ft_printf("SyntaxError : invalid syntax\n");
+		return ;
+	}
 	while (cmd != NULL)
 	{
 		if (cmd->x_cmd[0] == NULL)
@@ -86,7 +87,7 @@ void	ms_run_input(t_ms_info *info, t_hash *hash)
 			ft_printf("SyntaxError : invalid syntax\n");
 			return ;
 		}
-		if (cmd->here_doc == -1)
+		if (cmd->here_doc == -2)
 			return ;
 		cmd = cmd->next;
 	}

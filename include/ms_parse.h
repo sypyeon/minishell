@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_parse.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 17:30:53 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/25 17:15:56 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 17:05:06 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,10 @@
 # define HEREDOC	3
 # define APPEND		4
 
-# include <stdlib.h>
 # include "ms_hash.h"
 # include "ms_struct.h"
+# include "ms_free.h"
+# include "libft.h"
 
 int		ms_is_blank(char c);
 int		ms_is_upper(int c);

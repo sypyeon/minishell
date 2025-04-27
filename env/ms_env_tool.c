@@ -3,13 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_tool.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 17:27:11 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 17:02:26 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ms_parse.h"
 #include "ms_env.h"
 #include "ms_free.h"
 

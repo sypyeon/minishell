@@ -3,25 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 22:33:10 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 18:14:09 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 17:08:00 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MS_PIPE_H
 # define MS_PIPE_H
 
-# include "libft.h"
-# include "ms_env.h"
-# include "ms_free.h"
-# include "ms_hash.h"
 # include "ms_parse.h"
 # include "ms_signal.h"
 # include "ms_struct.h"
+# include <stdio.h>
 # include <errno.h>
 # include <string.h>
+
+# include <sys/stat.h>
+# include <sys/types.h>
+# include <sys/wait.h>
 
 void	main_pipe(t_ms_info *cmd_info, t_hash *hash);
 void	dup_setting(t_cmd *cmd);

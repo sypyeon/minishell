@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ms_signal_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 18:20:54 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 23:24:34 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/27 17:03:03 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_signal.h"
+#include "libft.h"
 
 int	g_ms_signum;
 

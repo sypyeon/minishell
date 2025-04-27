@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_heredoc.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 16:42:45 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 17:31:30 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/27 15:24:39 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,12 @@ static void	ms_hd_pipe_close(t_cmd *cmd)
 	}
 }
 
-static void	hd_pipe_close(char	*heredoc_input, t_cmd *cmd)
+static void	hd_pipe_close(char *heredoc_input, t_cmd *cmd)
 {
 	if (heredoc_input == NULL || g_ms_signum == SIGINT)
 	{
 		ms_hd_pipe_close(cmd);
-		cmd->here_doc = -1;
+		cmd->here_doc = -2;
 	}
 	if (ms_strcmp(heredoc_input, cmd->limiter) == 0)
 		close(cmd->hd_pipe_fd[1]);
