@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/07 00:09:05 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 21:29:46 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:17:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,9 @@ char	*ft_strtrim(char const *s1, char const *set)
 	new_str = (char *)malloc(sizeof(char) * (end_i - start_i + 1));
 	if (!new_str)
 		return (NULL);
-	i = 0;
-	while (i < end_i - start_i && s1[start_i + i])
-	{
+	i = -1;
+	while (++i < end_i - start_i && s1[start_i + i])
 		new_str[i] = s1[start_i + i];
-		i++;
-	}
 	new_str[i] = '\0';
 	return (new_str);
 }

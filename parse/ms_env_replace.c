@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 00:07:07 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:18:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ char	*ms_replace_env_str(char *str, t_hash *hash)
 	{
 		env = ms_get_env(str, dollar_sign, hash);
 		env = ms_insert_env_str(str, env, dollar_sign);
-		return(env);
+		return (env);
 	}
 	return (str);
 }

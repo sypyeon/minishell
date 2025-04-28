@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_heredoc_parse.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/27 23:38:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 01:16:30 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:18:51 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ char	*ms_replace_heredoc_env(char *str, t_hash *hash)
 	{
 		env = ms_get_env(str, dollar_sign, hash);
 		env = ms_insert_env_str(str, env, dollar_sign);
-		return(env);
+		return (env);
 	}
 	return (str);
 }

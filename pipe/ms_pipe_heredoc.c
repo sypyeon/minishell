@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 16:42:45 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 22:44:03 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:19:03 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ static int	ms_heredoc_eof(char *heredoc_input, t_cmd *cmd)
 static void	ms_heredoc_loop(t_cmd *cmd, t_hash *hash)
 {
 	char	*heredoc_input;
-	
+
 	while (1)
 	{
 		heredoc_input = readline("> ");

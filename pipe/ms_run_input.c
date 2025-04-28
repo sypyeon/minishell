@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 22:20:25 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:19:30 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 		return (0);
 	return (1);
 }
+
 static void	cmd_not_found(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 {
 	ft_putstr_fd("minishell: command not found: ", 2);
@@ -42,6 +43,7 @@ static void	cmd_not_found(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 	free_hash(hash);
 	exit(127);
 }
+
 void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 {
 	int		path_idx;
@@ -51,7 +53,7 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 	if (cmd->x_cmd[0][0] == '\0')
 		return ;
 	path_idx = 0;
-	if(cmd->x_cmd[0][0] == '/' && access(cmd->x_cmd[0], X_OK) == 0)
+	if (cmd->x_cmd[0][0] == '/' && access(cmd->x_cmd[0], X_OK) == 0)
 		return ;
 	while (info->path[path_idx] && cmd->x_cmd[0][0] != '/')
 	{

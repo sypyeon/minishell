@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 17:37:07 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:17:37 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,7 @@ void	ms_apply_redirection(t_cmd *cmd, t_hash *hash)
 	{
 		redir = ms_is_redir(cmd->redir_info[i], 0);
 		file_name = ft_strtrim(cmd->redir_info[i], " <>");
-		file_name = ms_heredoc_quote_check(cmd, file_name, redir);	
+		file_name = ms_heredoc_quote_check(cmd, file_name, redir);
 		if (redir == INPUT || redir == HEREDOC)
 			ms_open_in_fd(file_name, cmd, redir, hash);
 		else if (redir == OUTPUT || redir == APPEND)

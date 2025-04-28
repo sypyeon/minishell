@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 21:03:07 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:18:38 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 int	ms_builtin_cd(t_hash *hash, char *command)
 {
-	int	check_cwd;
-	char *temp_pwd;
+	int		check_cwd;
+	char	*temp_pwd;
 
 	if (command == NULL)
 		check_cwd = chdir(get_path(hash, "HOME"));
