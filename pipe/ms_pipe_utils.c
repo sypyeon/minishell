@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 23:02:40 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 17:28:17 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ void	process_exitcode_setting(char **argv, char **envp)
 	ms_free_split(envp);
 	if (errno == 13)
 		exit(126);
+	exit(1);
 }
 
 void	pipe_close(t_cmd *cmd)

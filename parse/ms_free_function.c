@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:43:42 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/27 17:33:46 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:33:38 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,11 @@ void	ms_free_info(t_ms_info *info)
 	t_cmd	*to_free;
 
 	cmd = info->head;
+	if (cmd == NULL)
+	{
+		ms_free_split(info->path);
+		return ;
+	}
 	while (cmd)
 	{
 		to_free = cmd;

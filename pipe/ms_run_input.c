@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/27 23:26:53 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:30:29 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,9 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 	if (cmd->x_cmd[0][0] == '\0')
 		return ;
 	path_idx = 0;
-	while (info->path[path_idx])
+	if(cmd->x_cmd[0][0] == '/' && access(cmd->x_cmd[0], X_OK) == 0)
+		return ;
+	while (info->path[path_idx] && cmd->x_cmd[0][0] != '/')
 	{
 		temp = ft_strjoin("/", cmd->x_cmd[0]);
 		command = ft_strjoin(info->path[path_idx], temp);
@@ -66,8 +68,7 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 			free(command);
 		path_idx++;
 	}
-	if (cmd->x_cmd[0][0] != '/')
-		cmd_not_found(cmd, info, hash);
+	cmd_not_found(cmd, info, hash);
 }
 
 void	ms_run_input(t_ms_info *info, t_hash *hash)
@@ -78,14 +79,14 @@ void	ms_run_input(t_ms_info *info, t_hash *hash)
 	cmd = info->head;
 	if (cmd == NULL)
 	{
-		ft_printf("SyntaxError : invalid syntax\n");
+		ft_printf("minishell: syntax error\n");
 		return ;
 	}
 	while (cmd != NULL)
 	{
 		if (cmd->x_cmd[0] == NULL)
 		{
-			ft_printf("SyntaxError : invalid syntax\n");
+			ft_printf("minishell: syntax error\n");
 			return ;
 		}
 		if (cmd->here_doc == -2)

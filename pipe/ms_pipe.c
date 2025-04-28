@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 23:02:27 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 17:33:53 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,7 @@ static void	parent_process(t_cmd *cmd)
 		close(cmd->prev->pipe_fd[1]);
 	}
 	if (cmd->hd_pipe_fd[0] != 0)
-	{
 		close(cmd->hd_pipe_fd[0]);
-		close(cmd->hd_pipe_fd[1]);
-	}
 }
 
 static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
@@ -69,7 +66,9 @@ static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
 static void	pipe_process(t_ms_info *info, t_hash *hash)
 {
 	t_cmd	*cmd;
+	int		builtin_flag;
 
+	builtin_flag = 0;
 	cmd = info->head;
 	while (cmd != NULL)
 	{
@@ -81,7 +80,7 @@ static void	pipe_process(t_ms_info *info, t_hash *hash)
 			parent_process(cmd);
 		cmd = cmd->next;
 	}
-	pipe_close(cmd);
+	pipe_close(info->head);
 }
 
 void	main_pipe(t_ms_info *info, t_hash *hash)

@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 17:02:26 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:24:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,12 @@ void	add_path(t_hash *hash, char *path)
 	if (ft_strchr(path, '=') != 0)
 	{
 		parse_path = ft_split(path, '=');
+		if (ms_strcmp(get_path(hash, parse_path[0]), "") != 0)
+		{
+			set_path(hash, parse_path[0], ft_strdup(parse_path[1]));
+			ms_free_split(parse_path);
+			return ;
+		}
 		new_node = get_new_node(parse_path[0], parse_path[1]);
 		list_add_back(&(hash->hash_table[get_index(parse_path[0])]), new_node);
 		hash->size++;

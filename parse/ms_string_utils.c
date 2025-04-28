@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_string_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 00:42:52 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:50:16 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	ms_next_quote(char *line, int i)
 	while (line[i])
 	{
 		i++;
-		if (line[i] == quote)
+		if (line[i] == quote || line[i] == '\0')
 			break ;
 	}
 	return (i);
@@ -58,12 +58,16 @@ int	ms_check_pipe(char *input)
 	int	i;
 	int	pipe_line;
 
+	if (!input)
+		return (-1);
 	i = 0;
 	pipe_line = 0;
 	while (input[i])
 	{
 		if (ms_is_quote(input[i]))
 			i = ms_next_quote(input, i);
+		if (input[i] == '\0')
+			break ;
 		if (input[i] == '|')
 			pipe_line++;
 		i++;

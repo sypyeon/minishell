@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 16:46:39 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:54:21 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,12 +49,31 @@ char	*ms_replace_quote_str(char *str, int str_len)
 	{
 		if (str[i + quote] == -1)
 			quote++;
-		new[i] = str[i + quote];
-		i++;
+		else
+		{
+			new[i] = str[i + quote];
+			i++;
+		}
 	}
 	new[i] = '\0';
 	free(str);
 	return (new);
+}
+
+int	ms_strlen_without_quote(char *str)
+{
+	int	i;
+	int	quote;
+
+ 	i = 0;
+	quote = 0;
+	while (str[i])
+	{
+		if (str[i] == -1)
+			quote++;
+		i++;
+	}
+	return (i - quote);
 }
 
 char	*ms_remove_quote(char *str)
@@ -70,19 +89,13 @@ char	*ms_remove_quote(char *str)
 			quote = i;
 			i = ms_next_quote(str, i);
 			str[quote] = -1;
+			if (str[i] == '\0')
+				break ;
 			str[i] = -1;
 		}
 		i++;
 	}
-	i = 0;
-	quote = 0;
-	while (str[i])
-	{
-		if (str[i] == -1)
-			quote++;
-		i++;
-	}
-	str = ms_replace_quote_str(str, i - quote);
+	str = ms_replace_quote_str(str, ms_strlen_without_quote(str));
 	return (str);
 }
 
