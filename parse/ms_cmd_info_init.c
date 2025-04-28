@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 01:20:09 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 16:46:39 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,35 +34,61 @@ char	*ms_convert_tab_to_space(char *str)
 	return (str);
 }
 
-char	*ms_remove_quote(char *str, int quote)
+char	*ms_replace_quote_str(char *str, int str_len)
 {
 	int		i;
-	int		skip;
+	int		quote;
 	char	*new;
-	
-	if (!str)
-		return (NULL);
-	new = (char *)malloc(sizeof(char) * ft_strlen(str) + 1);
+
+	new = (char *)malloc(sizeof(char) * str_len + 1);
 	if (!new)
 		return (NULL);
-	skip = 0;
+	quote = 0;
+	i = 0;
+	while (str[i + quote])
+	{
+		if (str[i + quote] == -1)
+			quote++;
+		new[i] = str[i + quote];
+		i++;
+	}
+	new[i] = '\0';
+	free(str);
+	return (new);
+}
+
+char	*ms_remove_quote(char *str)
+{
+	int	i;
+	int	quote;
+
 	i = 0;
 	while (str[i])
 	{
-		if (i == quote)
-			skip = 1;
-		new[i] = str[i + skip];
+		if (ms_is_quote(str[i]))
+		{
+			quote = i;
+			i = ms_next_quote(str, i);
+			str[quote] = -1;
+			str[i] = -1;
+		}
 		i++;
 	}
-	free(str);
-	new[i + skip] = '\0';
-	return (new);
+	i = 0;
+	quote = 0;
+	while (str[i])
+	{
+		if (str[i] == -1)
+			quote++;
+		i++;
+	}
+	str = ms_replace_quote_str(str, i - quote);
+	return (str);
 }
 
 void	ms_find_quote_and_remove(t_cmd *cmd)
 {
 	int		i;
-	int		q_i;
 	char	*str;
 
 	if (!cmd)
@@ -73,16 +99,7 @@ void	ms_find_quote_and_remove(t_cmd *cmd)
 	while (cmd->x_cmd[i])
 	{
 		str = cmd->x_cmd[i];
-		q_i = 0;
-		while (str[q_i])
-		{
-			if (ms_is_quote(str[q_i]))
-			{
-				str = ms_remove_quote(str, q_i);
-				q_i = -1;	
-			}
-			q_i++;
-		}
+		cmd->x_cmd[i] = ms_remove_quote(str);
 		i++;
 	}
 }
@@ -98,8 +115,8 @@ void	ms_cmd_init(char *cmd_arg, t_hash *hash, t_ms_info *info)
 	ms_apply_redirection(cmd, hash);
 	trimed = ft_strtrim(temp, " \t");
 	cmd->x_cmd = ms_split(trimed, ' ');
-	ms_find_quote_and_remove(cmd);
 	ms_set_env_val(cmd, hash);
+	ms_find_quote_and_remove(cmd);
 	free(temp);
 	free(trimed);
 	ms_cmd_add_back(info, cmd);

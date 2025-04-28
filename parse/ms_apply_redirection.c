@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_apply_redirection.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 16:55:21 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 01:11:59 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 16:52:23 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,10 @@ char	*ms_heredoc_quote_check(t_cmd *cmd, char *file_name, int redir)
 	{
 		if (ms_is_quote(file_name[i]) && redir == HEREDOC)
 			cmd->eof_quote = 1;
-		if (ms_is_quote(file_name[i]))
-			file_name = ms_remove_quote(file_name, i);
 		i++;
 	}
+	if (cmd->eof_quote == 0)
+		file_name = ms_remove_quote(file_name);
 	return (file_name);
 }
 
