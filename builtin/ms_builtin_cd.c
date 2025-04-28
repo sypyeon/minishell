@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/08 23:27:36 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 16:54:49 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 21:03:07 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,6 @@ int	ms_builtin_cd(t_hash *hash, char *command)
 	ft_putstr_fd("minishell: ", 2);
 	ft_putstr_fd("cd: ", 2);
 	ft_putendl_fd(strerror(errno), 2);
-	set_path(hash, MS_EXIT_CODE, ft_itoa(0));
+	set_path(hash, MS_EXIT_CODE, ft_itoa(1));
 	return (0);
 }

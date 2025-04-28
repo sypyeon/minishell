@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 17:33:53 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 22:07:13 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,11 @@ static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
 	builtin_flag = builtin_check(cmd, hash, 0, info);
 	if (builtin_flag == 0)
 	{
-		access_check(cmd, info, hash);
-		process(cmd, hash, builtin_flag, info);
+		if (cmd->x_cmd[0] != NULL)
+		{
+			access_check(cmd, info, hash);
+			process(cmd, hash, builtin_flag, info);
+		}
 	}
 	ms_free_info(info);
 	free_hash(hash);

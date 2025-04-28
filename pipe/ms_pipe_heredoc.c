@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe_heredoc.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/20 16:42:45 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 01:16:13 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 22:44:03 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,10 @@ void	ms_heredoc_process(t_cmd *cmd, t_hash *hash)
 	ms_heredoc_loop(cmd, hash);
 	dup2(in_dup, STDIN_FILENO);
 	close(in_dup);
-	set_path(hash, "?", ft_itoa(128 + g_ms_signum));
+	if (g_ms_signum == 0)
+		set_path(hash, "?", ft_itoa(g_ms_signum));
+	else
+		set_path(hash, "?", ft_itoa(128 + g_ms_signum));
 	g_ms_signum = 0;
 	signal_lock();
 }

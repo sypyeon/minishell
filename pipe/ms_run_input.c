@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 18:30:29 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 22:20:25 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,28 +71,38 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 	cmd_not_found(cmd, info, hash);
 }
 
-void	ms_run_input(t_ms_info *info, t_hash *hash)
+int	ms_check_syntax_error(t_cmd *cmd)
 {
-	int		builtin_flag;
-	t_cmd	*cmd;
-
-	cmd = info->head;
 	if (cmd == NULL)
-	{
-		ft_printf("minishell: syntax error\n");
-		return ;
-	}
+		return (SYNTAX_ERR);
 	while (cmd != NULL)
 	{
 		if (cmd->x_cmd[0] == NULL)
 		{
-			ft_printf("minishell: syntax error\n");
-			return ;
+			if (cmd->hd_pipe_fd[0])
+				close(cmd->hd_pipe_fd[0]);
 		}
 		if (cmd->here_doc == -2)
-			return ;
+			return (HEREDOC_SIG);
 		cmd = cmd->next;
 	}
+	return (0);
+}
+
+void	ms_run_input(t_ms_info *info, t_hash *hash)
+{
+	int	builtin_flag;
+	int	error;
+
+	error = ms_check_syntax_error(info->head);
+	if (error == SYNTAX_ERR)
+	{
+		write(2, "minishell: syntax error\n", 25);
+		set_path(hash, "?", ft_strdup("2"));
+		return ;
+	}
+	if (error == HEREDOC_SIG)
+		return ;
 	if (info->head->next != NULL)
 		builtin_flag = builtin_check(info->head, hash, 1, info);
 	else

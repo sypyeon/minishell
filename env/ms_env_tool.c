@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:14 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 18:24:25 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 20:55:46 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@
 
 void	case_handling(t_hash_list *list, t_hash_node *prev, t_hash_node *cur)
 {
+	if (cur == NULL)
+		return ;
 	if (prev == NULL && cur->next == NULL)
 	{
 		list->head = NULL;
@@ -24,7 +26,10 @@ void	case_handling(t_hash_list *list, t_hash_node *prev, t_hash_node *cur)
 	else if (prev == NULL)
 		list->head = cur->next;
 	else if (cur->next == NULL)
+	{
 		list->tail = prev;
+		list->tail->next = NULL;
+	}
 	else
 		prev->next = cur->next;
 	free(cur);
