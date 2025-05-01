@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 17:34:37 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 17:28:17 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,14 +32,12 @@ void	sigint_exitcode_setting(t_hash *hash, int status)
 
 void	process_exitcode_setting(char **argv, char **envp)
 {
-	char	*code;
-
-	code = NULL;
 	perror(argv[0]);
 	ms_free_split(argv);
 	ms_free_split(envp);
 	if (errno == 13)
 		exit(126);
+	exit(1);
 }
 
 void	pipe_close(t_cmd *cmd)

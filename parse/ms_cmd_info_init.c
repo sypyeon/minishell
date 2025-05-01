@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_cmd_info_init.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/26 16:47:29 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/28 23:22:06 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,19 +37,17 @@ char	*ms_convert_tab_to_space(char *str)
 void	ms_find_quote_and_remove(t_cmd *cmd)
 {
 	int		i;
-	char	*new_str;
+	char	*str;
 
 	if (!cmd)
+		return ;
+	if (!cmd->x_cmd)
 		return ;
 	i = 0;
 	while (cmd->x_cmd[i])
 	{
-		new_str = cmd->x_cmd[i];
-		if (ms_is_quote(new_str[0]))
-		{
-			cmd->x_cmd[i] = ms_strdup_range(new_str, 1, ft_strlen(new_str) - 1);
-			free(new_str);
-		}
+		str = cmd->x_cmd[i];
+		cmd->x_cmd[i] = ms_remove_quote(str);
 		i++;
 	}
 }
@@ -66,9 +64,9 @@ void	ms_cmd_init(char *cmd_arg, t_hash *hash, t_ms_info *info)
 	trimed = ft_strtrim(temp, " \t");
 	cmd->x_cmd = ms_split(trimed, ' ');
 	ms_set_env_val(cmd, hash);
+	ms_find_quote_and_remove(cmd);
 	free(temp);
 	free(trimed);
-	ms_find_quote_and_remove(cmd);
 	ms_cmd_add_back(info, cmd);
 }
 

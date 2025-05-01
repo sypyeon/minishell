@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_string_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 22:48:41 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:50:16 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ int	ms_next_quote(char *line, int i)
 	while (line[i])
 	{
 		i++;
-		if (line[i] == quote)
+		if (line[i] == quote || line[i] == '\0')
 			break ;
 	}
 	return (i);
@@ -58,31 +58,19 @@ int	ms_check_pipe(char *input)
 	int	i;
 	int	pipe_line;
 
+	if (!input)
+		return (-1);
 	i = 0;
 	pipe_line = 0;
 	while (input[i])
 	{
 		if (ms_is_quote(input[i]))
 			i = ms_next_quote(input, i);
+		if (input[i] == '\0')
+			break ;
 		if (input[i] == '|')
 			pipe_line++;
 		i++;
 	}
 	return (pipe_line);
-}
-
-char	*ms_remove_quote(char *str)
-{
-	int		s_len;
-	char	*temp;
-
-	if (!str)
-		return (NULL);
-	s_len = ft_strlen(str);
-	if (ms_is_quote(str[0]) && ms_is_quote(str[s_len - 1]))
-	{
-		temp = ms_strdup_range(str, 1, s_len - 1);
-		return (temp);
-	}
-	return (ft_strdup(str));
 }

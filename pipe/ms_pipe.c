@@ -6,7 +6,7 @@
 /*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/27 23:52:56 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/05/01 18:00:11 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,11 @@ static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
 	builtin_flag = builtin_check(cmd, hash, 0, info);
 	if (builtin_flag == 0)
 	{
-		access_check(cmd, info, hash);
-		process(cmd, hash, builtin_flag, info);
+		if (cmd->x_cmd[0] != NULL)
+		{
+			access_check(cmd, info, hash);
+			process(cmd, hash, builtin_flag, info);
+		}
 	}
 	ms_free_info(info);
 	free_hash(hash);
@@ -80,7 +83,7 @@ static void	pipe_process(t_ms_info *info, t_hash *hash)
 			parent_process(cmd);
 		cmd = cmd->next;
 	}
-	pipe_close(cmd);
+	pipe_close(info->head);
 }
 
 void	main_pipe(t_ms_info *info, t_hash *hash)
