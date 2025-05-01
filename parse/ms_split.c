@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:41:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 21:28:01 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/05/01 20:07:16 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,10 @@ char	**ms_split(char *to_split, char delimiter)
 
 	if (!to_split)
 		return (NULL);
-	split_count = ms_split_count(to_split, delimiter);
+	if (delimiter == '|')
+		split_count = ms_check_pipe(to_split) + 1;
+	else
+		split_count = ms_split_count(to_split, delimiter);
 	result = (char **)malloc(sizeof(char *) * (split_count + 1));
 	if (!result)
 		return (NULL);

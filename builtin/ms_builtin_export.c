@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_builtin_export.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:24:17 by seungsch          #+#    #+#             */
-/*   Updated: 2025/05/01 18:23:52 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:14:40 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,15 @@
 
 static void	ms_export_declare(t_hash *hash)
 {
-	int	i;
-	char **env;
+	int		i;
+	char	**env;
 
 	i = 0;
 	env = change_hash(*hash);
 	while (env[i])
 	{
-		if (ft_strncmp(env[i], "?=", 2) == 0||ft_strncmp(env[i], "0=", 2) == 0)
+		if (ft_strncmp(env[i], "?=", 2) == 0 || \
+		ft_strncmp(env[i], "0=", 2) == 0)
 		{
 			i++;
 			continue ;
@@ -34,7 +35,7 @@ static void	ms_export_declare(t_hash *hash)
 	return ;
 }
 
-static int		check_valied_path(char *path)
+static int	check_valied_path(char *path)
 {
 	char	**parse_path;
 
@@ -56,9 +57,9 @@ void	ms_builtin_export(t_hash *hash, char **path)
 {
 	int		i;
 	int		flag;
+
 	i = 1;
 	flag = 0;
-	
 	if (path[i] == NULL)
 	{
 		ms_export_declare(hash);
@@ -77,6 +78,6 @@ void	ms_builtin_export(t_hash *hash, char **path)
 		i++;
 	}
 	if (flag == 1)
-		set_path(hash, MS_EXIT_CODE, ft_itoa(1));	
+		set_path(hash, MS_EXIT_CODE, ft_itoa(1));
 	return ;
 }

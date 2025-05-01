@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 23:19:30 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/05/01 20:56:05 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,8 @@ int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 
 static void	cmd_not_found(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 {
+	if (ft_strncmp(cmd->x_cmd[0], "./", 2) == 0)
+		return ;
 	ft_putstr_fd("minishell: command not found: ", 2);
 	ft_putendl_fd(cmd->x_cmd[0], 2);
 	ms_free_info(info);
@@ -75,6 +77,9 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 
 int	ms_check_syntax_error(t_cmd *cmd)
 {
+	int	flag;
+
+	flag = 0;
 	if (cmd == NULL)
 		return (SYNTAX_ERR);
 	while (cmd != NULL)
@@ -83,12 +88,14 @@ int	ms_check_syntax_error(t_cmd *cmd)
 		{
 			if (cmd->hd_pipe_fd[0])
 				close(cmd->hd_pipe_fd[0]);
+			if (cmd->redir == 0)
+				flag = SYNTAX_ERR;
 		}
 		if (cmd->here_doc == -2)
 			return (HEREDOC_SIG);
 		cmd = cmd->next;
 	}
-	return (0);
+	return (flag);
 }
 
 void	ms_run_input(t_ms_info *info, t_hash *hash)

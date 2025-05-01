@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/18 21:37:19 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/28 17:28:17 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/05/01 19:31:42 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,10 @@ void	sigint_exitcode_setting(t_hash *hash, int status)
 	}
 	else if (WIFSIGNALED(status))
 	{
+		if (WTERMSIG(status) == 3)
+			write(STDERR_FILENO, "Quit (core dumped)", 19);
 		code = ft_itoa(128 + WTERMSIG(status));
-		write(STDOUT_FILENO, "\n", 1);
+		write(STDERR_FILENO, "\n", 1);
 		set_path(hash, MS_EXIT_CODE, code);
 	}
 }

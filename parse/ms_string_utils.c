@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 18:07:54 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 18:50:16 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:14:52 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,16 +58,14 @@ int	ms_check_pipe(char *input)
 	int	i;
 	int	pipe_line;
 
-	if (!input)
-		return (-1);
 	i = 0;
 	pipe_line = 0;
 	while (input[i])
 	{
+		while (ms_is_blank(input[i]))
+			i++;
 		if (ms_is_quote(input[i]))
 			i = ms_next_quote(input, i);
-		if (input[i] == '\0')
-			break ;
 		if (input[i] == '|')
 			pipe_line++;
 		i++;
