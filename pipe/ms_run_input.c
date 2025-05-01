@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
+/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/28 23:19:30 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/05/01 19:46:27 by seungsch         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,9 @@ void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 
 int	ms_check_syntax_error(t_cmd *cmd)
 {
+	int	flag;
+
+	flag = 0;
 	if (cmd == NULL)
 		return (SYNTAX_ERR);
 	while (cmd != NULL)
@@ -83,11 +86,14 @@ int	ms_check_syntax_error(t_cmd *cmd)
 		{
 			if (cmd->hd_pipe_fd[0])
 				close(cmd->hd_pipe_fd[0]);
+			flag = 1;
 		}
 		if (cmd->here_doc == -2)
 			return (HEREDOC_SIG);
 		cmd = cmd->next;
 	}
+	if (flag == 1)
+		return (SYNTAX_ERR);
 	return (0);
 }
 
