@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_handle_redirection.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 16:01:48 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 22:53:35 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:53:03 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ int	ms_valid_redir(char *str)
 	{
 		if (ms_is_quote(str[i]))
 			i = ms_next_quote(str, i);
+		if (str[i] == '\0')
+			break ;
 		redir = ms_is_redir(str, i);
 		if (redir == -1)
 			return (-1);

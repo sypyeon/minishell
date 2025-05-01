@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env_replace.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/14 15:46:16 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 23:16:55 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:18:22 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,11 @@ static int	ms_search_env_arg(char *str, int i)
 	if (!ms_is_blank(str[i]))
 	{
 		while (str[i] && !ms_is_blank(str[i]))
+		{
+			if (ms_is_quote(str[i]))
+				return (i);
 			i++;
+		}
 		return (i);
 	}
 	return (-1);
@@ -50,7 +54,7 @@ static char	*ms_get_env(char *str, int start, t_hash *hash)
 	return (NULL);
 }
 
-static char	*ms_replace_env_str(char *str, char *env, int env_i)
+static char	*ms_insert_env_str(char *str, char *env, int env_i)
 {
 	char	*front;
 	char	*back;
@@ -69,54 +73,31 @@ static char	*ms_replace_env_str(char *str, char *env, int env_i)
 	return (result);
 }
 
-static int	ms_find_dollar_sign(char *str)
+char	*ms_replace_env_str(char *str, t_hash *hash)
 {
-	int	i;
+	int		dollar_sign;
+	char	*env;
 
-	i = 0;
-	while (str[i])
+	dollar_sign = ms_find_dollar_sign(str);
+	if (dollar_sign != -1)
 	{
-		if (str[i] == '\'')
-			i = ms_skip_single_quote(str, i);
-		else if (str[i] == '\"')
-		{
-			while (str[i])
-			{
-				i++;
-				if (str[i] == '$')
-					return (i);
-				if (str[i] == '\"')
-					break ;
-			}
-		}
-		if (!str[i])
-			break ;
-		if (str[i] == '$' && (!ms_is_blank(str[i + 1]) || str[i + 1]))
-			return (i);
-		i++;
+		env = ms_get_env(str, dollar_sign, hash);
+		env = ms_insert_env_str(str, env, dollar_sign);
+		return (env);
 	}
-	return (-1);
+	return (str);
 }
 
 void	ms_set_env_val(t_cmd *cmd, t_hash *hash)
 {
-	int		dollar_sign;
-	int		i;
-	char	*env;
+	int	i;
 
 	i = 0;
 	while (cmd->x_cmd[i])
 	{
 		if (!cmd->x_cmd[i])
 			return ;
-		dollar_sign = ms_find_dollar_sign(cmd->x_cmd[i]);
-		if (dollar_sign != -1)
-		{
-			env = ms_get_env(cmd->x_cmd[i], dollar_sign, hash);
-			if (ms_is_quote(env[0]))
-				env = ms_remove_quote(env);
-			cmd->x_cmd[i] = ms_replace_env_str(cmd->x_cmd[i], env, dollar_sign);
-		}
+		cmd->x_cmd[i] = ms_replace_env_str(cmd->x_cmd[i], hash);
 		i++;
 	}
 }

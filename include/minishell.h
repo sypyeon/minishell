@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/21 22:01:57 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/25 16:34:15 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/28 21:15:42 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,29 +20,10 @@
 # include "ms_struct.h"
 # include "ms_signal.h"
 # include "ms_pipe.h"
-# include <errno.h>
-# include <fcntl.h>
-# include <unistd.h>
-# include <stdio.h>
-# include <readline/history.h>
-# include <readline/readline.h>
-# include <signal.h>
-# include <stdbool.h>
-# include <stdlib.h>
-# include <string.h>
 
-# include <sys/stat.h>
-# include <sys/types.h>
-# include <sys/wait.h>
-# include <signal.h>
+# define HEREDOC_SIG	1
+# define SYNTAX_ERR		2
 
-int		ms_strcmp(char *str, char *cmp);
-
-
-int		ms_check_pipe(char *input);
 void	ms_cmd_info_init(t_ms_info *info, char *input, t_hash *hash);
-
-void	ms_free_split(char **split);
-void	ms_free_info(t_ms_info *info);
 
 #endif

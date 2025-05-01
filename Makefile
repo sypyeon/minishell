@@ -19,7 +19,8 @@ SOURCES		= 	minishell.c
 SOURCES_OBJ =	$(addprefix $(OBJS_DIR)/, $(SOURCES:.c=.o))
 
 PIPEX_DIR	=	./pipe
-PIPEX_SRC	=	ms_pipe.c ms_pipe_dup.c ms_pipe_utils.c ms_pipe_heredoc.c
+PIPEX_SRC	=	ms_pipe.c			ms_pipe_dup.c	ms_pipe_utils.c	\
+				ms_pipe_heredoc.c	ms_heredoc_parse.c
 PIPEX_OBJ	=	$(addprefix $(OBJS_DIR)/, $(PIPEX_SRC:.c=.o))
 
 BUILTIN_DIR	=	./builtin

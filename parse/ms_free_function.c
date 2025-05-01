@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_free_function.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:43:42 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 22:48:25 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:33:38 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,13 +42,13 @@ static void	ms_free_cmd(t_cmd *cmd)
 
 void	ms_close_fd(t_cmd *cmd)
 {
-	if (cmd->pipe_fd[0] <= 0)
+	if (cmd->pipe_fd[0] > 0)
 		close(cmd->pipe_fd[0]);
-	if (cmd->pipe_fd[1] <= 0)
+	if (cmd->pipe_fd[1] > 0)
 		close(cmd->pipe_fd[1]);
-	if (cmd->in_fd <= 0)
+	if (cmd->in_fd > 0)
 		close(cmd->in_fd);
-	if (cmd->out_fd <= 0)
+	if (cmd->out_fd > 0)
 		close(cmd->out_fd);
 }
 
@@ -58,6 +58,11 @@ void	ms_free_info(t_ms_info *info)
 	t_cmd	*to_free;
 
 	cmd = info->head;
+	if (cmd == NULL)
+	{
+		ms_free_split(info->path);
+		return ;
+	}
 	while (cmd)
 	{
 		to_free = cmd;

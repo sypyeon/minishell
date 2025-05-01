@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_env.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 15:40:30 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 23:26:43 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/27 17:01:50 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define MS_ENV_H
 
 # include "ms_hash.h"
-# include "minishell.h"
 
 void	del_path(t_hash *hash, char *key);
 void	set_path(t_hash *hash, char *key, char *value);

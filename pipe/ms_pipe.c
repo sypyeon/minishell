@@ -3,16 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/25 16:35:52 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/04/28 22:07:13 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ms_pipe.h"
 
-static void parent_process(t_cmd *cmd)
+static void	process(t_cmd *cmd, t_hash *hash, int flag, t_ms_info *info)
+{
+	char	**argv;
+	char	**envp;
+
+	argv = ms_split_dup(cmd->x_cmd);
+	envp = change_hash(*hash);
+	ms_free_info(info);
+	free_hash(hash);
+	(void)flag;
+	if (execve(argv[0], argv, envp) == -1)
+		process_exitcode_setting(argv, envp);
+}
+
+static void	parent_process(t_cmd *cmd)
 {
 	if (cmd->prev != NULL)
 	{
@@ -20,24 +34,32 @@ static void parent_process(t_cmd *cmd)
 		close(cmd->prev->pipe_fd[1]);
 	}
 	if (cmd->hd_pipe_fd[0] != 0)
-	{
 		close(cmd->hd_pipe_fd[0]);
-		close(cmd->hd_pipe_fd[1]);
-	}
 }
-static void child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
+
+static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
 {
 	int	builtin_flag;
 
 	builtin_flag = 0;
 	signal_unlock();
+	if (cmd->in_fd == -1 || cmd->out_fd == -1)
+	{
+		pipe_close(info->head);
+		ms_free_info(info);
+		free_hash(hash);
+		exit(1);
+	}
 	dup_setting(cmd);
 	pipe_close(info->head);
 	builtin_flag = builtin_check(cmd, hash, 0, info);
 	if (builtin_flag == 0)
 	{
-		access_check(cmd, info->path);
-		process(cmd, hash, builtin_flag, info);
+		if (cmd->x_cmd[0] != NULL)
+		{
+			access_check(cmd, info, hash);
+			process(cmd, hash, builtin_flag, info);
+		}
 	}
 	ms_free_info(info);
 	free_hash(hash);
@@ -61,7 +83,7 @@ static void	pipe_process(t_ms_info *info, t_hash *hash)
 			parent_process(cmd);
 		cmd = cmd->next;
 	}
-	pipe_close(cmd);
+	pipe_close(info->head);
 }
 
 void	main_pipe(t_ms_info *info, t_hash *hash)

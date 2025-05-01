@@ -3,18 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ms_run_input.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42gyeongsan.kr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/06 13:00:19 by sipyeon           #+#    #+#             */
-/*   Updated: 2025/04/24 23:10:06 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/28 23:19:30 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ms_struct.h"
-#include "ms_builtin.h"
-#include "ms_hash.h"
-#include "libft.h"
-#include <stdlib.h>
+#include "minishell.h"
 
 int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 {
@@ -31,7 +27,7 @@ int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 	else if (ms_strcmp(cmd->x_cmd[0], "unset") == 0)
 		ms_builtin_unset(hash, cmd->x_cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "echo") == 0)
-		ms_builtin_echo(hash, cmd->x_cmd);
+		ms_builtin_echo(hash, cmd);
 	else if (ms_strcmp(cmd->x_cmd[0], "exit") == 0)
 		ms_builtin_exit(hash, info);
 	else
@@ -39,7 +35,16 @@ int	builtin_check(t_cmd	*cmd, t_hash *hash, int flag, t_ms_info *info)
 	return (1);
 }
 
-void	access_check(t_cmd *cmd, char **path)
+static void	cmd_not_found(t_cmd *cmd, t_ms_info *info, t_hash *hash)
+{
+	ft_putstr_fd("minishell: command not found: ", 2);
+	ft_putendl_fd(cmd->x_cmd[0], 2);
+	ms_free_info(info);
+	free_hash(hash);
+	exit(127);
+}
+
+void	access_check(t_cmd *cmd, t_ms_info *info, t_hash *hash)
 {
 	int		path_idx;
 	char	*command;
@@ -48,10 +53,12 @@ void	access_check(t_cmd *cmd, char **path)
 	if (cmd->x_cmd[0][0] == '\0')
 		return ;
 	path_idx = 0;
-	while (path[path_idx])
+	if (cmd->x_cmd[0][0] == '/' && access(cmd->x_cmd[0], X_OK) == 0)
+		return ;
+	while (info->path[path_idx] && cmd->x_cmd[0][0] != '/')
 	{
 		temp = ft_strjoin("/", cmd->x_cmd[0]);
-		command = ft_strjoin(path[path_idx], temp);
+		command = ft_strjoin(info->path[path_idx], temp);
 		free(temp);
 		if (access(command, X_OK) == 0)
 		{
@@ -63,25 +70,41 @@ void	access_check(t_cmd *cmd, char **path)
 			free(command);
 		path_idx++;
 	}
+	cmd_not_found(cmd, info, hash);
 }
 
-void	ms_run_input(t_ms_info *info, t_hash *hash)
+int	ms_check_syntax_error(t_cmd *cmd)
 {
-	int		builtin_flag;
-	t_cmd	*cmd;
-
-	cmd = info->head;
+	if (cmd == NULL)
+		return (SYNTAX_ERR);
 	while (cmd != NULL)
 	{
 		if (cmd->x_cmd[0] == NULL)
 		{
-			ft_printf("SyntaxError : invalid syntax\n");
-			return ;
+			if (cmd->hd_pipe_fd[0])
+				close(cmd->hd_pipe_fd[0]);
 		}
-		if (cmd->here_doc == -1)
-			return ;
+		if (cmd->here_doc == -2)
+			return (HEREDOC_SIG);
 		cmd = cmd->next;
 	}
+	return (0);
+}
+
+void	ms_run_input(t_ms_info *info, t_hash *hash)
+{
+	int	builtin_flag;
+	int	error;
+
+	error = ms_check_syntax_error(info->head);
+	if (error == SYNTAX_ERR)
+	{
+		write(2, "minishell: syntax error\n", 25);
+		set_path(hash, "?", ft_strdup("2"));
+		return ;
+	}
+	if (error == HEREDOC_SIG)
+		return ;
 	if (info->head->next != NULL)
 		builtin_flag = builtin_check(info->head, hash, 1, info);
 	else

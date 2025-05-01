@@ -6,7 +6,7 @@
 /*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 18:43:05 by seungsch          #+#    #+#             */
-/*   Updated: 2025/04/24 23:25:38 by sipyeon          ###   ########.fr       */
+/*   Updated: 2025/04/27 23:34:02 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ typedef struct s_cmd
 	int				in_fd;
 	int				out_fd;
 	int				here_doc;
+	int				eof_quote;
 	int				append;
 	char			*limiter;
 	struct s_cmd	*next;
