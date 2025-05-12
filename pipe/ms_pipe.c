@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_pipe.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: seungsch <seungsch@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sipyeon <sipyeon@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 13:34:20 by seungsch          #+#    #+#             */
-/*   Updated: 2025/05/01 18:00:11 by seungsch         ###   ########.fr       */
+/*   Updated: 2025/05/12 16:48:05 by sipyeon          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,7 @@ static void	child_process(t_ms_info *info, t_hash *hash, t_cmd *cmd)
 static void	pipe_process(t_ms_info *info, t_hash *hash)
 {
 	t_cmd	*cmd;
-	int		builtin_flag;
 
-	builtin_flag = 0;
 	cmd = info->head;
 	while (cmd != NULL)
 	{
