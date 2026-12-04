@@ -2,7 +2,7 @@
 
 # minishell
 
-A bash-like shell implemented in C. 42 Seoul team project — 2 contributors.
+A bash-like shell implemented in C. 42 Gyeongsan team project — 2 contributors.
 
 ## Features
 
